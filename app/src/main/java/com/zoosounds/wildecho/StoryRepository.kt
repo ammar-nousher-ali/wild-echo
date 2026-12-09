@@ -36,21 +36,40 @@ private fun parseStory(obj: JSONObject): BedtimeStory {
     val featured = obj.getJSONArray("featuredAnimals")
     val featuredList = List(featured.length()) { featured.getString(it) }
 
-    val segmentsArray = obj.getJSONArray("segments")
-    val segments = List(segmentsArray.length()) { i ->
-        val seg = segmentsArray.getJSONObject(i)
-        StorySegment(
-            segmentId = seg.getString("segmentId"),
-            narrationAudioRes = seg.optString("narrationAudioRes").takeIf { it.isNotBlank() && it != "null" },
-            subtitleText = seg.getString("subtitleText"),
-            durationMs = seg.optLong("durationMs", 6500L),
-            animalId = seg.getString("animalId"),
-            animalSoundRes = seg.optString("animalSoundRes").takeIf { it.isNotBlank() && it != "null" },
-            interactionMode = runCatching {
-                StoryInteractionMode.valueOf(seg.getString("interactionMode"))
-            }.getOrDefault(StoryInteractionMode.AUTO_PLAY),
-            promptText = seg.optString("promptText", ""),
-        )
+    val lengthType = runCatching {
+        StoryLengthType.valueOf(obj.optString("storyLengthType", StoryLengthType.LITTLE_TALE.name))
+    }.getOrDefault(StoryLengthType.LITTLE_TALE)
+
+    val chaptersArray = obj.optJSONArray("chapters")
+    val chapters: List<StoryChapter>
+    val segments: List<StorySegment>
+
+    if (chaptersArray != null && chaptersArray.length() > 0) {
+        chapters = List(chaptersArray.length()) { cIdx ->
+            val chapObj = chaptersArray.getJSONObject(cIdx)
+            val chapterIndex = chapObj.optInt("chapterIndex", cIdx)
+            val chapterTitle = chapObj.getString("chapterTitle")
+            val chapSegmentsArray = chapObj.getJSONArray("segments")
+            val chapSegments = List(chapSegmentsArray.length()) { sIdx ->
+                parseSegment(
+                    seg = chapSegmentsArray.getJSONObject(sIdx),
+                    chapterIndex = chapterIndex,
+                    chapterTitle = chapterTitle,
+                )
+            }
+            StoryChapter(
+                chapterIndex = chapterIndex,
+                chapterTitle = chapterTitle,
+                segments = chapSegments,
+            )
+        }
+        segments = chapters.flatMap { it.segments }
+    } else {
+        chapters = emptyList()
+        val segmentsArray = obj.getJSONArray("segments")
+        segments = List(segmentsArray.length()) { i ->
+            parseSegment(segmentsArray.getJSONObject(i), chapterIndex = 0, chapterTitle = null)
+        }
     }
 
     return BedtimeStory(
@@ -62,8 +81,30 @@ private fun parseStory(obj: JSONObject): BedtimeStory {
         cardColor = parseHexColor(obj.optString("cardColorHex", "#DCEAD9")),
         featuredAnimals = featuredList,
         segments = segments,
+        storyLengthType = lengthType,
+        chapters = chapters,
+        ambientSoundscape = obj.optString("ambientSoundscape").takeIf { it.isNotBlank() && it != "null" },
     )
 }
+
+private fun parseSegment(
+    seg: JSONObject,
+    chapterIndex: Int,
+    chapterTitle: String?,
+): StorySegment = StorySegment(
+    segmentId = seg.getString("segmentId"),
+    narrationAudioRes = seg.optString("narrationAudioRes").takeIf { it.isNotBlank() && it != "null" },
+    subtitleText = seg.getString("subtitleText"),
+    durationMs = seg.optLong("durationMs", 6500L),
+    animalId = seg.getString("animalId"),
+    animalSoundRes = seg.optString("animalSoundRes").takeIf { it.isNotBlank() && it != "null" },
+    interactionMode = runCatching {
+        StoryInteractionMode.valueOf(seg.getString("interactionMode"))
+    }.getOrDefault(StoryInteractionMode.AUTO_PLAY),
+    promptText = seg.optString("promptText", ""),
+    chapterIndex = chapterIndex,
+    chapterTitle = chapterTitle,
+)
 
 private fun parseHexColor(hex: String): Color {
     val cleaned = hex.removePrefix("#")

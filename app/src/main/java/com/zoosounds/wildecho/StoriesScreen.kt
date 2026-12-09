@@ -1,6 +1,7 @@
 package com.zoosounds.wildecho
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,29 +11,40 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.PersonOutline
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Spa
 import androidx.compose.material.icons.rounded.WorkspacePremium
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,13 +54,26 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+private enum class StoryFilter(val label: String) {
+    ALL("All"),
+    LITTLE("Little Tales"),
+    LONG("Long Tales"),
+}
+
 @Composable
 fun StoriesScreen(
     stories: List<BedtimeStory>,
+    bookmarks: Map<String, StoryBookmark>,
     isProUnlocked: Boolean,
     onSelectStory: (BedtimeStory) -> Unit,
     onOpenProfile: () -> Unit,
 ) {
+    var filterName by rememberSaveable { mutableStateOf(StoryFilter.ALL.name) }
+    val filter = StoryFilter.valueOf(filterName)
+
+    val littleTales = stories.filter { !it.isLongTale }
+    val longTales = stories.filter { it.isLongTale }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 22.dp, vertical = 14.dp),
@@ -59,7 +84,7 @@ fun StoriesScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 20.dp),
+                        .padding(bottom = 18.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Surface(
@@ -89,32 +114,110 @@ fun StoriesScreen(
                         Icon(Icons.Rounded.PersonOutline, contentDescription = "Open explorer profile", tint = Ink)
                     }
                 }
+
                 Heading(
                     title = "Sleepy little tales.",
-                    subtitle = "Calm read-along stories with interactive animal sounds.",
+                    subtitle = "Short interactive stories and 10–15 minute wind-down journeys.",
                 )
-                Spacer(Modifier.height(6.dp))
+
+                Row(
+                    modifier = Modifier
+                        .horizontalScroll(rememberScrollState())
+                        .padding(top = 14.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    StoryFilter.entries.forEach { option ->
+                        val isSelected = filter == option
+                        FilterChip(
+                            selected = isSelected,
+                            onClick = { filterName = option.name },
+                            label = { Text(option.label, modifier = Modifier.padding(horizontal = 8.dp)) },
+                            modifier = Modifier.heightIn(min = 48.dp),
+                            shape = RoundedCornerShape(24.dp),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = isSelected,
+                                borderColor = Color(0xFFE1E3D8),
+                            ),
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = Forest,
+                                selectedLabelColor = Color.White,
+                                containerColor = Cream,
+                            ),
+                        )
+                    }
+                }
             }
         }
 
-        items(stories, key = { it.id }) { story ->
-            val isLocked = story.isPro && !isProUnlocked
-            StoryCard(
-                story = story,
-                isLocked = isLocked,
-                onClick = { onSelectStory(story) },
-            )
+        if (filter == StoryFilter.ALL || filter == StoryFilter.LITTLE) {
+            item {
+                SectionHeader(
+                    title = "Sleepy Little Tales",
+                    detail = "${littleTales.size} stories · 4–5 min",
+                )
+            }
+            items(littleTales, key = { it.id }) { story ->
+                StoryCard(
+                    story = story,
+                    bookmark = bookmarks[story.id],
+                    isLocked = story.isPro && !isProUnlocked,
+                    onClick = { onSelectStory(story) },
+                )
+            }
         }
 
-        item {
-            Spacer(Modifier.height(10.dp))
+        if (filter == StoryFilter.ALL || filter == StoryFilter.LONG) {
+            item {
+                SectionHeader(
+                    title = "Long Tales (10–15 Min)",
+                    detail = "${longTales.size} chaptered journeys",
+                    modifier = Modifier.padding(top = if (filter == StoryFilter.ALL) 8.dp else 0.dp),
+                )
+            }
+            items(longTales, key = { it.id }) { story ->
+                StoryCard(
+                    story = story,
+                    bookmark = bookmarks[story.id],
+                    isLocked = story.isPro && !isProUnlocked,
+                    onClick = { onSelectStory(story) },
+                )
+            }
         }
+
+        item { Spacer(Modifier.height(10.dp)) }
+    }
+}
+
+@Composable
+private fun SectionHeader(
+    title: String,
+    detail: String,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = title,
+            fontSize = 19.sp,
+            fontWeight = FontWeight.Bold,
+            color = Ink,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            text = detail,
+            fontSize = 12.sp,
+            color = Muted,
+        )
     }
 }
 
 @Composable
 private fun StoryCard(
     story: BedtimeStory,
+    bookmark: StoryBookmark?,
     isLocked: Boolean,
     onClick: () -> Unit,
 ) {
@@ -130,26 +233,15 @@ private fun StoryCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Surface(
-                    color = Color.White.copy(alpha = 0.85f),
-                    shape = CircleShape,
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Schedule,
-                            contentDescription = null,
-                            tint = Forest,
-                            modifier = Modifier.size(14.dp),
-                        )
-                        Spacer(Modifier.width(4.dp))
-                        Text(
-                            text = "${story.durationMinutes} min",
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Forest,
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    InfoPill(
+                        icon = Icons.Rounded.Schedule,
+                        text = "${story.durationMinutes} min",
+                    )
+                    if (story.chapters.isNotEmpty()) {
+                        InfoPill(
+                            icon = Icons.Rounded.AutoStories,
+                            text = "${story.chapters.size} Chapters",
                         )
                     }
                 }
@@ -200,6 +292,62 @@ private fun StoryCard(
                 modifier = Modifier.padding(top = 4.dp),
             )
 
+            if (!story.ambientSoundscape.isNullOrBlank()) {
+                Row(
+                    modifier = Modifier.padding(top = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Spa,
+                        contentDescription = null,
+                        tint = Forest,
+                        modifier = Modifier.size(14.dp),
+                    )
+                    Spacer(Modifier.width(5.dp))
+                    Text(
+                        text = "Ambient bed · ${story.ambientSoundscape}",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Forest,
+                    )
+                }
+            }
+
+            if (bookmark != null && bookmark.isInProgress && !isLocked) {
+                Spacer(Modifier.height(12.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = if (story.chapters.isNotEmpty()) {
+                            "Resume Ch. ${bookmark.lastChapterIndex + 1}"
+                        } else {
+                            "Resume story"
+                        },
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Forest,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        text = "${(bookmark.progressFraction * 100).toInt()}%",
+                        fontSize = 11.sp,
+                        color = Muted,
+                    )
+                }
+                LinearProgressIndicator(
+                    progress = { bookmark.progressFraction },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 5.dp)
+                        .height(5.dp)
+                        .clip(CircleShape),
+                    color = Forest,
+                    trackColor = Color.White.copy(alpha = 0.75f),
+                )
+            }
+
             Spacer(Modifier.height(16.dp))
 
             Row(
@@ -208,18 +356,18 @@ private fun StoryCard(
             ) {
                 Row(
                     modifier = Modifier.weight(1f),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    story.featuredAnimals.take(4).forEach { animalName ->
+                    story.featuredAnimals.take(5).forEach { animalName ->
                         Box(
                             modifier = Modifier
-                                .size(44.dp)
+                                .size(40.dp)
                                 .clip(CircleShape)
                                 .background(Color.White.copy(alpha = 0.85f)),
                             contentAlignment = Alignment.Center,
                         ) {
-                            AnimalArt(name = animalName, modifier = Modifier.size(36.dp))
+                            AnimalArt(name = animalName, modifier = Modifier.size(32.dp))
                         }
                     }
                 }
@@ -238,6 +386,36 @@ private fun StoryCard(
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun InfoPill(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    text: String,
+) {
+    Surface(
+        color = Color.White.copy(alpha = 0.85f),
+        shape = CircleShape,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = Forest,
+                modifier = Modifier.size(14.dp),
+            )
+            Spacer(Modifier.width(4.dp))
+            Text(
+                text = text,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                color = Forest,
+            )
         }
     }
 }

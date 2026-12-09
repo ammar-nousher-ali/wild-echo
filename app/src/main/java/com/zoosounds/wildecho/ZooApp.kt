@@ -123,10 +123,17 @@ fun ZooApp() {
                     state = storyState,
                     onBack = { storyViewModel.closeStoryPlayer() },
                     onTogglePlayPause = { storyViewModel.togglePlayPause() },
-                    onRewindTenSeconds = { storyViewModel.rewindTenSeconds() },
+                    onRewind = {
+                        val sec = if (storyState.activeStory?.isLongTale == true) 15 else 10
+                        storyViewModel.rewindBySeconds(sec)
+                    },
                     onSkipNext = { storyViewModel.skipToNextSegment() },
+                    onPreviousChapter = { storyViewModel.previousChapter() },
+                    onNextChapter = { storyViewModel.nextChapter() },
+                    onSelectChapter = { storyViewModel.goToChapter(it) },
                     onTapAnimalCue = { storyViewModel.onAnimalActionTapped() },
                     onToggleAutoPlayCues = { storyViewModel.toggleAutoPlayCues(it) },
+                    onToggleAmbientBed = { storyViewModel.toggleAmbientBed(it) },
                     onSelectSleepTimer = { storyViewModel.selectSleepTimer(it) },
                 )
 
@@ -153,6 +160,7 @@ fun ZooApp() {
 
                 tab == 2 -> StoriesScreen(
                     stories = storyState.stories,
+                    bookmarks = storyState.bookmarks,
                     isProUnlocked = storyState.isProUnlocked,
                     onSelectStory = { story ->
                         audio.stop()

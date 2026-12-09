@@ -233,5 +233,499 @@
         "promptText": "Drift off under the starry sky"
       }
     ]
+  },
+  {
+    "id": "great_sleepy_jungle_journey",
+    "title": "The Great Sleepy Jungle Journey",
+    "subtitle": "A 4-chapter twilight walk through a warm, rain-kissed canopy.",
+    "durationMinutes": 12,
+    "isPro": false,
+    "storyLengthType": "LONG_TALE",
+    "ambientSoundscape": "Night Jungle Rain",
+    "cardColorHex": "#DCEAD9",
+    "featuredAnimals": [
+      "Monkey",
+      "African Grey Parrot",
+      "Elephant",
+      "Frog",
+      "Leopard",
+      "Owl"
+    ],
+    "chapters": [
+      {
+        "chapterIndex": 0,
+        "chapterTitle": "Chapter 1: The Amber Canopy",
+        "segments": [
+          {
+            "segmentId": "gj_c1_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "Far away, where tall emerald trees stretch up toward a warm apricot sky, the jungle was getting ready for bed. All afternoon, golden sunlight had danced through the broad green leaves, warming the mossy bark and turning every hanging vine into a glowing ribbon. Now the sun was sinking low behind the misty hills, painting the clouds in soft shades of peach, lavender, and deep velvety blue. High in the branches of a giant fig tree, a little Monkey named Milo stretched his long arms wide, gave a big, slow yawn, and felt the cool evening breeze brush softly across his fur. It had been a wonderful day of swinging, leaping, and tasting sweet wild fruit, and now his paws felt wonderfully heavy and calm.",
+            "durationMs": 28000,
+            "animalId": "Monkey",
+            "animalSoundRes": "monkey_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Monkey to hear Milo's twilight chatter"
+          },
+          {
+            "segmentId": "gj_c1_s2",
+            "narrationAudioRes": null,
+            "subtitleText": "Milo curled his tail loosely around a sturdy branch and looked down the winding mossy trail that led toward the heart of the valley. Every evening, before he closed his eyes, Milo liked to walk the quiet lantern path through the jungle to say goodnight to his friends. A warm mist was already drifting between the ferns, smelling of damp earth, sweet blossoms, and gentle rain. One by one, the daytime butterflies folded their bright wings beneath broad banana leaves, and the busy beetles tucked themselves inside hollow logs. Milo took a slow breath in, let a soft breath out, and began his unhurried bedtime stroll along the high wooden walkway of interlocking boughs.",
+            "durationMs": 26000,
+            "animalId": "Monkey",
+            "animalSoundRes": "monkey_2",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Hear Milo hop softly through the leaves"
+          },
+          {
+            "segmentId": "gj_c1_s3",
+            "narrationAudioRes": null,
+            "subtitleText": "Just ahead, perched on a smooth cedar limb where the last pink light of dusk still lingered, sat Pip, the African Grey Parrot. Her silver feathers looked like soft clouds, and the bright red feathers of her tail shone like a tiny ember in the twilight. Pip had spent the whole afternoon listening to the wind and practicing every gentle whistle in the forest. When she saw Milo padding quietly toward her, she fluffed her feathers twice to make a warm pillow around her chest, tilted her head with a sleepy blink, and greeted him with a hushed, musical squawk that floated softly through the still evening air.",
+            "durationMs": 25000,
+            "animalId": "African Grey Parrot",
+            "animalSoundRes": "african_grey_parrot_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Parrot to hear Pip say goodnight"
+          },
+          {
+            "segmentId": "gj_c1_s4",
+            "narrationAudioRes": null,
+            "subtitleText": "Goodnight, Pip, whispered Milo softly. May your dreams be full of calm breezes and warm sunshine. Pip tucked her beak neatly beneath her grey wing, swaying ever so slightly as the giant fig tree rocked in the night wind. Overhead, the first silver stars began to appear between the treetops like tiny droplets of dew on dark velvet. Milo lingered for a quiet moment, listening to the steady hush of the leaves rustling together, before climbing gently down a spiral of mossy roots toward the wide, soft floor of the jungle below.",
+            "durationMs": 22000,
+            "animalId": "African Grey Parrot",
+            "animalSoundRes": "african_grey_parrot_2",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Listen to Pip settle into her branches"
+          }
+        ]
+      },
+      {
+        "chapterIndex": 1,
+        "chapterTitle": "Chapter 2: Footsteps by the Fern Path",
+        "segments": [
+          {
+            "segmentId": "gj_c2_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "Down on the forest floor, the ground was carpeted with soft moss and fallen petals that cushioned every step like a thick bedroom rug. A gentle pitter-patter of warm night rain began to tap against the high canopy far above\u2014never rushing, never loud, just a steady, soothing rhythm that made the whole jungle feel tucked beneath a cozy green blanket. Around a bend in the fern-lined path stood Ella, the gentle Elephant, swaying slowly from side to side beside a shallow, shimmering stream. Her broad ears fanned the cool air in slow, rhythmic waves, and her long trunk rested peacefully against a smooth river stone.",
+            "durationMs": 26000,
+            "animalId": "Elephant",
+            "animalSoundRes": "elephant_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Elephant to hear Ella's gentle trumpet"
+          },
+          {
+            "segmentId": "gj_c2_s2",
+            "narrationAudioRes": null,
+            "subtitleText": "Ella dipped the tip of her trunk into the cool clear water and lifted a tiny, sparkling mist over her shoulders, washing away the warmth of the long afternoon. She smiled at Milo with quiet, steady eyes and let out a low, rumbling sigh of contentment that seemed to travel right through the soft earth beneath their feet. Even the tallest trees seemed to lean closer to listen. In the jungle, everyone knew that when Ella began to sway in slow circles beneath the rain trees, it was truly time to let go of the busy day and welcome the deep quiet of night.",
+            "durationMs": 25000,
+            "animalId": "Elephant",
+            "animalSoundRes": "elephant_2",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Listen to Ella's peaceful bedtime call"
+          },
+          {
+            "segmentId": "gj_c2_s3",
+            "narrationAudioRes": null,
+            "subtitleText": "Beside Ella's broad feet, the stream widened into a mirror-still lily pond where tiny fireflies drifted like floating golden lanterns. Resting comfortably in the very center of the largest green lily pad was Barnaby, a small emerald Frog who loved the sound of rain more than anything in the world. Each time a silver raindrop tapped the surface of the pond, it sent out a slow, widening ring of ripples that rocked Barnaby's leafy boat from side to side. Barnaby blinked slowly, puffed his throat once, and sang a steady, unhurried croak that blended right into the lullaby of the falling rain.",
+            "durationMs": 25000,
+            "animalId": "Frog",
+            "animalSoundRes": "frog_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Frog to hear Barnaby sing by the pond"
+          },
+          {
+            "segmentId": "gj_c2_s4",
+            "narrationAudioRes": null,
+            "subtitleText": "Milo sat on a smooth mossy boulder by the water's edge and watched the ripples fade into glassy stillness. Goodnight, Ella, he murmured. Goodnight, Barnaby. Ella gently curled her trunk and leaned against her family herd beneath the sheltering banyan tree, while Barnaby settled deeper into the cool curve of his lily pad. The rain kept tapping its soft, even beat on the leaves overhead, reminding Milo that everything in the forest was safe, warm, and unhurried.",
+            "durationMs": 21000,
+            "animalId": "Frog",
+            "animalSoundRes": "frog_2",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Hear Barnaby's quiet pond lullaby"
+          }
+        ]
+      },
+      {
+        "chapterIndex": 2,
+        "chapterTitle": "Chapter 3: Shadows of Velvet and Gold",
+        "segments": [
+          {
+            "segmentId": "gj_c3_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "Continuing along the quiet creek, Milo followed a trail of soft silver moonbeams that filtered through the high branches. The air had grown cooler and sweeter, carrying the scent of night-blooming jasmine. Stretched out along a wide, flat limb of an ancient mahogany tree lay Luna, the spotted Leopard. Her golden coat, patterned with dark velvety rosettes, blended seamlessly with the dappled moonlight. All evening she had walked softly along the ridge, and now her paws dangled lazily over the side of the branch as she purred a deep, gentle growl that sounded like distant, cozy thunder.",
+            "durationMs": 25000,
+            "animalId": "Leopard",
+            "animalSoundRes": "leopard_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Leopard to hear Luna's soft purr-growl"
+          },
+          {
+            "segmentId": "gj_c3_s2",
+            "narrationAudioRes": null,
+            "subtitleText": "Luna lowered her chin onto her crossed front paws and closed her eyes halfway. Look how peaceful the valley is tonight, Milo, she seemed to say without even needing words. The wind has slowed to a whisper, the river hums a single quiet note, and every hill is wrapped in silver mist. Milo rested his cheek against a warm patch of moss on a neighboring branch, feeling his own shoulders drop and soften. There was nowhere left to hurry, nothing left to chase\u2014only the gentle rhythm of breathing in the cool night air and breathing out the last bit of daytime energy.",
+            "durationMs": 25000,
+            "animalId": "Leopard",
+            "animalSoundRes": "leopard_2",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Listen to Luna resting on her high branch"
+          },
+          {
+            "segmentId": "gj_c3_s3",
+            "narrationAudioRes": null,
+            "subtitleText": "From a hollow carved high in the oldest tree in the grove, a pair of wide, calm wings glided silently out across the moonlit clearing. It was Oliver, the wise Owl, whose feathered wings were so soft that they made not a single whisper as he floated from branch to branch. Oliver landed lightly beside Milo, folding his speckled wings neatly like a warm cloak. He looked out over the sleeping canopy\u2014past Pip's cedar tree, past Ella's fern path, past Barnaby's lily pond, and past Luna's mahogany bough\u2014and sent a slow, reassuring hoot drifting through the night.",
+            "durationMs": 25000,
+            "animalId": "Owl",
+            "animalSoundRes": "owl_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Owl to hear Oliver's gentle hoot"
+          }
+        ]
+      },
+      {
+        "chapterIndex": 3,
+        "chapterTitle": "Chapter 4: Home in the Moonlit Nest",
+        "segments": [
+          {
+            "segmentId": "gj_c4_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "Guided by Oliver's quiet hoot and the soft glow of the silver moon, Milo climbed slowly back up the familiar branches of his very own fig tree. His cozy leafy nest waited for him in the crook of two strong boughs, lined with dry ferns and soft golden moss that held the warmth of the afternoon sun. Milo stepped gently inside, turned around once, and curled into a snug, comfortable ball with his tail wrapped warmly around his toes.",
+            "durationMs": 22000,
+            "animalId": "Monkey",
+            "animalSoundRes": "monkey_3",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Hear Milo curl up in his leafy nest"
+          },
+          {
+            "segmentId": "gj_c4_s2",
+            "narrationAudioRes": null,
+            "subtitleText": "From across the canopy came one last chorus of sleepy whispers. Far down by the pond, Barnaby gave one final soft croak. Beneath the banyan tree, Ella breathed slowly in her sleep. High above, Oliver hooted once more\u2014low, gentle, and steady\u2014keeping watch over the whole peaceful jungle as the warm night rain sang on and on.",
+            "durationMs": 20000,
+            "animalId": "Owl",
+            "animalSoundRes": "owl_2",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Owl for one last bedtime hoot"
+          },
+          {
+            "segmentId": "gj_c4_s3",
+            "narrationAudioRes": null,
+            "subtitleText": "Milo closed his eyes and listened to the gentle rain tapping on the wide green leaves above him. His paws were warm, his breathing was slow, and his heart was full of calm, happy memories from the day. Goodnight, jungle. Goodnight, stars. Goodnight, little explorer\u2014may your sleep be just as deep, warm, and peaceful as the sleepy jungle tonight.",
+            "durationMs": 20000,
+            "animalId": "Frog",
+            "animalSoundRes": "frog_3",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Drift off to the quiet jungle night"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "voyage_little_humpback_whale",
+    "title": "Voyage of the Little Humpback Whale",
+    "subtitle": "Glide across moonlit currents with whales, dolphins, otters, and penguins.",
+    "durationMinutes": 14,
+    "isPro": true,
+    "storyLengthType": "LONG_TALE",
+    "ambientSoundscape": "Soft Ocean Waves",
+    "cardColorHex": "#D7EBEF",
+    "featuredAnimals": [
+      "Humpback Whale",
+      "Dolphin",
+      "Bowhead Whale",
+      "Penguin",
+      "Otter"
+    ],
+    "chapters": [
+      {
+        "chapterIndex": 0,
+        "chapterTitle": "Chapter 1: The Silver Surface",
+        "segments": [
+          {
+            "segmentId": "vw_c1_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "Beneath a wide sky dusted with silver stars, a little Humpback Whale named Kai floated gently beside his mother in the warm twilight sea. Every slow wave rose and fell like a quiet breath, rocking him softly toward bedtime as he hummed his first sleepy ocean song.",
+            "durationMs": 14000,
+            "animalId": "Humpback Whale",
+            "animalSoundRes": "humpback_whale_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap to hear Kai's evening whale song"
+          },
+          {
+            "segmentId": "vw_c1_s2",
+            "narrationAudioRes": null,
+            "subtitleText": "Beside them, a sleek Dolphin traced glowing ribbons of moonlight through the calm water, slowing from daytime leaps into a peaceful, unhurried glide across the bay.",
+            "durationMs": 12000,
+            "animalId": "Dolphin",
+            "animalSoundRes": null,
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Glide gently with the Dolphin"
+          }
+        ]
+      },
+      {
+        "chapterIndex": 1,
+        "chapterTitle": "Chapter 2: Songs of the Deep",
+        "segments": [
+          {
+            "segmentId": "vw_c2_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "Drifting down into the tranquil blue stillness, Kai heard the deep, ancient melody of a Bowhead Whale echoing softly from the northern currents\u2014a lullaby passed down through generations of ocean travelers.",
+            "durationMs": 13000,
+            "animalId": "Bowhead Whale",
+            "animalSoundRes": "bowhead_whale_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap to hear the Bowhead Whale's deep song"
+          },
+          {
+            "segmentId": "vw_c2_s2",
+            "narrationAudioRes": null,
+            "subtitleText": "Kai answered with a soft, echoing note of his own, feeling the calm vibration wrap around him like a warm blanket beneath the quiet waves.",
+            "durationMs": 12000,
+            "animalId": "Humpback Whale",
+            "animalSoundRes": "humpback_whale_2",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Listen to Kai answer softly"
+          }
+        ]
+      },
+      {
+        "chapterIndex": 2,
+        "chapterTitle": "Chapter 3: The Cozy Kelp Cove",
+        "segments": [
+          {
+            "segmentId": "vw_c3_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "Near the sheltered cove, a sleepy Otter wrapped a ribbon of soft kelp around its paws so it wouldn't drift away, floating on its back and chirping a quiet goodnight to the stars.",
+            "durationMs": 13000,
+            "animalId": "Otter",
+            "animalSoundRes": "otter_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Otter to hear a cozy bedtime chirp"
+          },
+          {
+            "segmentId": "vw_c3_s2",
+            "narrationAudioRes": null,
+            "subtitleText": "Along the quiet rocky shore, a little Penguin tucked its flippers close and nestled beside its family as the gentle tide washed softly over the pebbles.",
+            "durationMs": 12000,
+            "animalId": "Penguin",
+            "animalSoundRes": null,
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Rest calmly with the Penguin"
+          }
+        ]
+      },
+      {
+        "chapterIndex": 3,
+        "chapterTitle": "Chapter 4: Drifting Under Starlight",
+        "segments": [
+          {
+            "segmentId": "vw_c4_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "Back in the calm lagoon, Kai nestled close to his mother's side. The waves rocked slow and steady, the stars shimmered above, and the whole wide ocean drifted peacefully into dreams.",
+            "durationMs": 13000,
+            "animalId": "Humpback Whale",
+            "animalSoundRes": "humpback_whale_3",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Listen to the ocean's final lullaby"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "starlight_train_whispering_farm",
+    "title": "The Starlight Train Across Whispering Farm",
+    "subtitle": "Chug softly past lantern-lit meadows and sleepy barnyard friends.",
+    "durationMinutes": 13,
+    "isPro": true,
+    "storyLengthType": "LONG_TALE",
+    "ambientSoundscape": "Quiet Farm Crickets",
+    "cardColorHex": "#F4DFD2",
+    "featuredAnimals": [
+      "Horse",
+      "Cow",
+      "Alpaca",
+      "Pig",
+      "Chicken",
+      "Dog"
+    ],
+    "chapters": [
+      {
+        "chapterIndex": 0,
+        "chapterTitle": "Chapter 1: All Aboard at Dusk",
+        "segments": [
+          {
+            "segmentId": "st_c1_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "As golden lanterns flickered on across Whispering Farm, the quiet little Starlight Train rolled gently out of the wooden station. By the meadow fence, a gentle Horse nodded its head and gave a soft evening neigh.",
+            "durationMs": 13000,
+            "animalId": "Horse",
+            "animalSoundRes": "horse_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Horse to neigh goodnight"
+          },
+          {
+            "segmentId": "st_c1_s2",
+            "narrationAudioRes": null,
+            "subtitleText": "Just past the clover field, a sleepy Cow rested in the cool evening grass and answered the train's gentle hum with a warm, unhurried moo.",
+            "durationMs": 12000,
+            "animalId": "Cow",
+            "animalSoundRes": "cow_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Cow to moo goodnight"
+          }
+        ]
+      },
+      {
+        "chapterIndex": 1,
+        "chapterTitle": "Chapter 2: The Hillside Pasture",
+        "segments": [
+          {
+            "segmentId": "st_c2_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "Climbing softly over the low mossy hill, the Starlight Train passed a fluffy Alpaca tucked into the soft straw, humming a low, soothing bedtime tune.",
+            "durationMs": 12000,
+            "animalId": "Alpaca",
+            "animalSoundRes": "alpaca_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Alpaca to hear its gentle hum"
+          },
+          {
+            "segmentId": "st_c2_s2",
+            "narrationAudioRes": null,
+            "subtitleText": "Down in the cozy wooden pen, a round little Pig burrowed deep into clean golden hay and let out a contented, sleepy oink.",
+            "durationMs": 12000,
+            "animalId": "Pig",
+            "animalSoundRes": "pig_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Pig to hear a sleepy oink"
+          }
+        ]
+      },
+      {
+        "chapterIndex": 2,
+        "chapterTitle": "Chapter 3: The Quiet Red Barn",
+        "segments": [
+          {
+            "segmentId": "st_c3_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "Inside the warm red barn, the hens fluffed their feathers on the high wooden perch. One cozy Chicken gave a soft, hushed cluck as the barn lights dimmed for the night.",
+            "durationMs": 12000,
+            "animalId": "Chicken",
+            "animalSoundRes": "chicken_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Chicken for a quiet bedtime cluck"
+          }
+        ]
+      },
+      {
+        "chapterIndex": 3,
+        "chapterTitle": "Chapter 4: Last Stop, Dreamland",
+        "segments": [
+          {
+            "segmentId": "st_c4_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "At the farmhouse porch, the loyal farm Dog curled onto its warm rug, gave one quiet, reassuring bark to the moon, and watched the Starlight Train coast gently into sleep.",
+            "durationMs": 13000,
+            "animalId": "Dog",
+            "animalSoundRes": "dog_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Dog to say goodnight to the farm"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goodnight_valley_gentle_dinosaurs",
+    "title": "Goodnight, Valley of the Gentle Dinosaurs",
+    "subtitle": "Wander through ancient ferns and starlit peaks before drifting off.",
+    "durationMinutes": 15,
+    "isPro": true,
+    "storyLengthType": "LONG_TALE",
+    "ambientSoundscape": "Starry Valley Breeze",
+    "cardColorHex": "#E5E0EF",
+    "featuredAnimals": [
+      "Dinosaur",
+      "Wolf",
+      "Moose",
+      "Yak",
+      "Owl"
+    ],
+    "chapters": [
+      {
+        "chapterIndex": 0,
+        "chapterTitle": "Chapter 1: Twilight Over the Fern Valley",
+        "segments": [
+          {
+            "segmentId": "gd_c1_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "In a quiet ancient valley ringed by misty purple peaks, a little Dinosaur padded slowly along a soft mossy trail. The stars were waking one by one as the little Dinosaur yawned a tiny, sleepy roar.",
+            "durationMs": 13000,
+            "animalId": "Dinosaur",
+            "animalSoundRes": "dinosaur_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Dinosaur for a sleepy roar"
+          }
+        ]
+      },
+      {
+        "chapterIndex": 1,
+        "chapterTitle": "Chapter 2: Echoes on the Ridge",
+        "segments": [
+          {
+            "segmentId": "gd_c2_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "High on the moonlit ridge, a silver Wolf lifted its chin to the calm night sky and sang a long, peaceful howl that drifted gently across the valley.",
+            "durationMs": 13000,
+            "animalId": "Wolf",
+            "animalSoundRes": "wolf_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Wolf to hear its moonlit howl"
+          },
+          {
+            "segmentId": "gd_c2_s2",
+            "narrationAudioRes": null,
+            "subtitleText": "Beside the still mirror lake, a tall Moose lowered its broad antlers to drink the cool water and answered with a quiet, steady evening bellow.",
+            "durationMs": 12000,
+            "animalId": "Moose",
+            "animalSoundRes": "moose_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Moose by the quiet lake"
+          }
+        ]
+      },
+      {
+        "chapterIndex": 2,
+        "chapterTitle": "Chapter 3: The Warm Mountain Meadow",
+        "segments": [
+          {
+            "segmentId": "gd_c3_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "Wrapped in its thick shaggy coat, a peaceful Yak settled into a sheltered hollow of soft grass and breathed out a low, warm bedtime grunt.",
+            "durationMs": 12000,
+            "animalId": "Yak",
+            "animalSoundRes": "yak_1",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Yak in the mountain meadow"
+          }
+        ]
+      },
+      {
+        "chapterIndex": 3,
+        "chapterTitle": "Chapter 4: Beneath the Shooting Stars",
+        "segments": [
+          {
+            "segmentId": "gd_c4_s1",
+            "narrationAudioRes": null,
+            "subtitleText": "Above the quiet valley, a calm Owl glided silently to the highest pine and sent one final gentle hoot into the starry breeze. Goodnight, valley. Goodnight, gentle dinosaurs. Sweet dreams.",
+            "durationMs": 13000,
+            "animalId": "Owl",
+            "animalSoundRes": "owl_3",
+            "interactionMode": "AUTO_PLAY",
+            "promptText": "Tap the Owl to wish the valley goodnight"
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -45,6 +45,7 @@ dependencies {
     implementation("androidx.compose.ui:ui-tooling-preview")
     debugImplementation("androidx.compose.ui:ui-tooling")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+    implementation("androidx.media:media:1.7.0")
     implementation("com.revenuecat.purchases:purchases:8.17.1")
 
     implementation(libs.androidx.appcompat)

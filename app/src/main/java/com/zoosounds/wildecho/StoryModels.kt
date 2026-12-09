@@ -2,6 +2,11 @@ package com.zoosounds.wildecho
 
 import androidx.compose.ui.graphics.Color
 
+enum class StoryLengthType {
+    LITTLE_TALE,
+    LONG_TALE,
+}
+
 enum class StoryInteractionMode {
     AUTO_PLAY,
     TAP_TO_PLAY,
@@ -11,7 +16,8 @@ enum class SleepTimerOption(val label: String, val minutes: Int) {
     OFF("Off", 0),
     TEN_MIN("10 min", 10),
     FIFTEEN_MIN("15 min", 15),
-    THIRTY_MIN("30 min", 30),
+    END_OF_CHAPTER("End of Chapter", -1),
+    END_OF_STORY("End of Story", -2),
 }
 
 data class StorySegment(
@@ -23,7 +29,33 @@ data class StorySegment(
     val animalSoundRes: String?,
     val interactionMode: StoryInteractionMode,
     val promptText: String,
+    val chapterIndex: Int = 0,
+    val chapterTitle: String? = null,
 )
+
+data class StoryChapter(
+    val chapterIndex: Int,
+    val chapterTitle: String,
+    val segments: List<StorySegment>,
+)
+
+data class StoryBookmark(
+    val storyId: String,
+    val lastChapterIndex: Int,
+    val lastSegmentIndex: Int,
+    val totalSegments: Int,
+    val completed: Boolean = false,
+) {
+    val progressFraction: Float
+        get() = when {
+            completed -> 1f
+            totalSegments <= 0 -> 0f
+            else -> ((lastSegmentIndex + 1).toFloat() / totalSegments.toFloat()).coerceIn(0f, 1f)
+        }
+
+    val isInProgress: Boolean
+        get() = !completed && lastSegmentIndex > 0 && lastSegmentIndex < totalSegments
+}
 
 data class BedtimeStory(
     val id: String,
@@ -34,4 +66,17 @@ data class BedtimeStory(
     val cardColor: Color,
     val featuredAnimals: List<String>,
     val segments: List<StorySegment>,
-)
+    val storyLengthType: StoryLengthType = StoryLengthType.LITTLE_TALE,
+    val chapters: List<StoryChapter> = emptyList(),
+    val ambientSoundscape: String? = null,
+) {
+    val isLongTale: Boolean get() = storyLengthType == StoryLengthType.LONG_TALE
+
+    fun chapterForSegment(flatSegmentIndex: Int): StoryChapter? {
+        val seg = segments.getOrNull(flatSegmentIndex) ?: return null
+        return chapters.firstOrNull { it.chapterIndex == seg.chapterIndex }
+    }
+
+    fun firstSegmentIndexOfChapter(chapterIndex: Int): Int =
+        segments.indexOfFirst { it.chapterIndex == chapterIndex }.coerceAtLeast(0)
+}

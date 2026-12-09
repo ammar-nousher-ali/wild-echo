@@ -24,24 +24,31 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Replay10
 import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.material.icons.rounded.Spa
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -64,20 +71,27 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StoryPlayerScreen(
     state: StoryUiState,
     onBack: () -> Unit,
     onTogglePlayPause: () -> Unit,
-    onRewindTenSeconds: () -> Unit,
+    onRewind: () -> Unit,
     onSkipNext: () -> Unit,
+    onPreviousChapter: () -> Unit,
+    onNextChapter: () -> Unit,
+    onSelectChapter: (Int) -> Unit,
     onTapAnimalCue: () -> Unit,
     onToggleAutoPlayCues: (Boolean) -> Unit,
+    onToggleAmbientBed: (Boolean) -> Unit,
     onSelectSleepTimer: (SleepTimerOption) -> Unit,
 ) {
     val story = state.activeStory ?: return
     val segment = state.currentSegment ?: return
+    val currentChapter = state.currentChapter
     var showTimerDialog by remember { mutableStateOf(false) }
+    var showChapterSheet by remember { mutableStateOf(false) }
 
     val pulseTransition = rememberInfiniteTransition(label = "Animal cue pulse")
     val pulseScale by pulseTransition.animateFloat(
@@ -107,14 +121,18 @@ fun StoryPlayerScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    text = "BEDTIME STORY",
+                    text = if (story.isLongTale) "LONG BEDTIME TALE" else "BEDTIME STORY",
                     fontSize = 10.sp,
                     letterSpacing = 2.sp,
                     fontWeight = FontWeight.Bold,
                     color = Muted,
                 )
                 Text(
-                    text = "Scene ${state.currentSegmentIndex + 1} of ${story.segments.size}",
+                    text = if (currentChapter != null) {
+                        "Chapter ${currentChapter.chapterIndex + 1} of ${story.chapters.size}"
+                    } else {
+                        "Scene ${state.currentSegmentIndex + 1} of ${story.segments.size}"
+                    },
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = Forest,
@@ -137,10 +155,11 @@ fun StoryPlayerScreen(
                     )
                     Spacer(Modifier.width(4.dp))
                     Text(
-                        text = if (state.sleepTimerRemainingSec > 0) {
-                            formatCountdown(state.sleepTimerRemainingSec)
-                        } else {
-                            "Timer"
+                        text = when {
+                            state.sleepTimerRemainingSec > 0 -> formatCountdown(state.sleepTimerRemainingSec)
+                            state.sleepTimerOption == SleepTimerOption.END_OF_CHAPTER -> "Ch. End"
+                            state.sleepTimerOption == SleepTimerOption.END_OF_STORY -> "End"
+                            else -> "Timer"
                         },
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
@@ -163,42 +182,95 @@ fun StoryPlayerScreen(
         Text(
             text = story.title,
             modifier = Modifier.align(Alignment.CenterHorizontally),
-            fontSize = 24.sp,
+            fontSize = 23.sp,
             fontFamily = FontFamily.Serif,
             fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             color = Ink,
         )
 
-        Spacer(Modifier.height(16.dp))
+        if (story.isLongTale && currentChapter != null) {
+            Spacer(Modifier.height(10.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+            ) {
+                IconButton(
+                    onClick = onPreviousChapter,
+                    enabled = currentChapter.chapterIndex > 0,
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.SkipPrevious,
+                        contentDescription = "Previous chapter",
+                        tint = if (currentChapter.chapterIndex > 0) Forest else Muted,
+                    )
+                }
+                Surface(
+                    onClick = { showChapterSheet = true },
+                    color = Color(0xFFF1ECDD),
+                    shape = CircleShape,
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.List,
+                            contentDescription = "Choose chapter",
+                            tint = Forest,
+                            modifier = Modifier.size(16.dp),
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            text = currentChapter.chapterTitle,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = Ink,
+                        )
+                    }
+                }
+                IconButton(
+                    onClick = onNextChapter,
+                    enabled = currentChapter.chapterIndex < story.chapters.lastIndex,
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.SkipNext,
+                        contentDescription = "Next chapter",
+                        tint = if (currentChapter.chapterIndex < story.chapters.lastIndex) Forest else Muted,
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(12.dp))
 
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(210.dp),
+                .height(198.dp),
             contentAlignment = Alignment.Center,
         ) {
             if (state.waitingForAnimalTap || state.animalCuePlaying) {
                 Box(
                     modifier = Modifier
-                        .size(204.dp)
+                        .size(192.dp)
                         .scale(pulseScale)
                         .background(Forest.copy(alpha = 0.14f), CircleShape),
                 )
             }
             Box(
                 modifier = Modifier
-                    .size(184.dp)
+                    .size(174.dp)
                     .background(story.cardColor, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                AnimalArt(name = segment.animalId, modifier = Modifier.size(168.dp))
+                AnimalArt(name = segment.animalId, modifier = Modifier.size(158.dp))
             }
         }
 
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(12.dp))
 
-        // Read-Along Subtitle Card
         ElevatedCard(
             shape = RoundedCornerShape(22.dp),
             colors = CardDefaults.elevatedCardColors(containerColor = Color.White),
@@ -220,8 +292,8 @@ fun StoryPlayerScreen(
                     } else {
                         segment.subtitleText
                     },
-                    fontSize = 16.sp,
-                    lineHeight = 24.sp,
+                    fontSize = 15.sp,
+                    lineHeight = 23.sp,
                     color = Ink,
                 )
             }
@@ -229,14 +301,13 @@ fun StoryPlayerScreen(
 
         Spacer(Modifier.height(14.dp))
 
-        // Interactive Animal Action Button
         if (!state.storyCompleted) {
             Button(
                 onClick = onTapAnimalCue,
                 modifier = Modifier
                     .fillMaxWidth()
                     .scale(if (state.waitingForAnimalTap) pulseScale else 1f)
-                    .height(56.dp),
+                    .height(54.dp),
                 shape = RoundedCornerShape(18.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (state.waitingForAnimalTap || state.animalCuePlaying) {
@@ -271,7 +342,6 @@ fun StoryPlayerScreen(
 
         Spacer(Modifier.height(16.dp))
 
-        // Playback Controls Card
         Card(
             shape = RoundedCornerShape(24.dp),
             colors = CardDefaults.cardColors(containerColor = Color(0xFFF4F3EC)),
@@ -286,10 +356,10 @@ fun StoryPlayerScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceEvenly,
                 ) {
-                    IconButton(onClick = onRewindTenSeconds) {
+                    IconButton(onClick = onRewind) {
                         Icon(
                             imageVector = Icons.Rounded.Replay10,
-                            contentDescription = "Rewind 10 seconds",
+                            contentDescription = if (story.isLongTale) "Rewind 15 seconds" else "Rewind 10 seconds",
                             tint = Forest,
                             modifier = Modifier.size(28.dp),
                         )
@@ -333,13 +403,13 @@ fun StoryPlayerScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Auto-Play Cues",
+                            text = if (story.isLongTale) "Hands-Free Sleep Mode" else "Auto-Play Cues",
                             fontWeight = FontWeight.SemiBold,
                             fontSize = 14.sp,
                             color = Ink,
                         )
                         Text(
-                            text = "Hands-free mode for sleepy kids",
+                            text = "Play animal sounds inline without pausing",
                             fontSize = 12.sp,
                             color = Muted,
                         )
@@ -350,6 +420,43 @@ fun StoryPlayerScreen(
                         modifier = Modifier.semantics { contentDescription = "Auto-Play Cues" },
                     )
                 }
+
+                if (story.isLongTale && !story.ambientSoundscape.isNullOrBlank()) {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 10.dp),
+                        color = Color(0xFFE4E4D8),
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Spa,
+                            contentDescription = null,
+                            tint = Forest,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = story.ambientSoundscape,
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 14.sp,
+                                color = Ink,
+                            )
+                            Text(
+                                text = "Soft background nature soundscape",
+                                fontSize = 12.sp,
+                                color = Muted,
+                            )
+                        }
+                        Switch(
+                            checked = state.ambientEnabled,
+                            onCheckedChange = onToggleAmbientBed,
+                            modifier = Modifier.semantics { contentDescription = "Ambient soundscape" },
+                        )
+                    }
+                }
             }
         }
     }
@@ -357,6 +464,7 @@ fun StoryPlayerScreen(
     if (showTimerDialog) {
         SleepTimerDialog(
             selected = state.sleepTimerOption,
+            showEndOfChapter = story.chapters.isNotEmpty(),
             onSelect = {
                 onSelectSleepTimer(it)
                 showTimerDialog = false
@@ -364,14 +472,78 @@ fun StoryPlayerScreen(
             onDismiss = { showTimerDialog = false },
         )
     }
+
+    if (showChapterSheet && story.chapters.isNotEmpty()) {
+        ModalBottomSheet(
+            onDismissRequest = { showChapterSheet = false },
+            containerColor = Cream,
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 22.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = "Chapters",
+                    fontSize = 22.sp,
+                    fontFamily = FontFamily.Serif,
+                    fontWeight = FontWeight.Bold,
+                    color = Ink,
+                )
+                story.chapters.forEach { chapter ->
+                    val isCurrent = chapter.chapterIndex == currentChapter?.chapterIndex
+                    Surface(
+                        onClick = {
+                            onSelectChapter(chapter.chapterIndex)
+                            showChapterSheet = false
+                        },
+                        shape = RoundedCornerShape(16.dp),
+                        color = if (isCurrent) Color(0xFFE4EFDE) else Color(0xFFF6F4EA),
+                        border = BorderStroke(1.dp, if (isCurrent) Forest else Color(0xFFE1E3D8)),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = chapter.chapterTitle,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 15.sp,
+                                    color = if (isCurrent) Forest else Ink,
+                                )
+                                Text(
+                                    text = "${chapter.segments.size} scenes",
+                                    fontSize = 12.sp,
+                                    color = Muted,
+                                )
+                            }
+                            if (isCurrent) {
+                                Icon(Icons.Rounded.CheckCircle, contentDescription = "Current chapter", tint = Forest)
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(20.dp))
+            }
+        }
+    }
 }
 
 @Composable
 private fun SleepTimerDialog(
     selected: SleepTimerOption,
+    showEndOfChapter: Boolean,
     onSelect: (SleepTimerOption) -> Unit,
     onDismiss: () -> Unit,
 ) {
+    val options = SleepTimerOption.entries.filter {
+        showEndOfChapter || it != SleepTimerOption.END_OF_CHAPTER
+    }
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = Cream,
@@ -386,11 +558,11 @@ private fun SleepTimerDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Volume will gently fade out over the final 10 seconds before pausing.",
+                    text = "Audio smoothly fades out over the final 15 seconds before pausing.",
                     color = Muted,
                     fontSize = 13.sp,
                 )
-                SleepTimerOption.entries.forEach { option ->
+                options.forEach { option ->
                     val isSelected = option == selected
                     Surface(
                         onClick = { onSelect(option) },

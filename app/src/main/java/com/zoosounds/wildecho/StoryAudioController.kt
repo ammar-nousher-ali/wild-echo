@@ -42,6 +42,7 @@ class StoryAudioController(
 
     private var narrationPlayer: MediaPlayer? = null
     private var animalCuePlayer: MediaPlayer? = null
+    private val ambientPlayer = AmbientSoundscapePlayer()
     private var tts: TextToSpeech? = null
     private var ttsReady = false
     private var pendingTtsAction: (() -> Unit)? = null
@@ -169,10 +170,24 @@ class StoryAudioController(
         return true
     }
 
+    fun startAmbientBed(soundscape: String?) {
+        if (soundscape.isNullOrBlank()) {
+            ambientPlayer.stop()
+            return
+        }
+        ambientPlayer.setVolume(masterVolume)
+        ambientPlayer.start(soundscape)
+    }
+
+    fun stopAmbientBed() {
+        ambientPlayer.stop()
+    }
+
     fun setMasterVolume(volume: Float) {
         masterVolume = volume.coerceIn(0f, 1f)
         narrationPlayer?.setVolume(masterVolume, masterVolume)
         animalCuePlayer?.setVolume(masterVolume, masterVolume)
+        ambientPlayer.setVolume(masterVolume)
     }
 
     fun pauseAll() {
@@ -181,6 +196,7 @@ class StoryAudioController(
         if (narrationPlayer?.isPlaying == true) narrationPlayer?.pause()
         if (animalCuePlayer?.isPlaying == true) animalCuePlayer?.pause()
         if (usingTtsForCurrentSegment) tts?.stop()
+        ambientPlayer.stop()
         audioManager.abandonAudioFocusRequest(focusRequest)
     }
 
@@ -197,6 +213,7 @@ class StoryAudioController(
     fun stopAll() {
         stopNarration()
         stopAnimalCue()
+        ambientPlayer.stop()
         audioManager.abandonAudioFocusRequest(focusRequest)
     }
 
