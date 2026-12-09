@@ -1,3 +1,70 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-<path android:fillColor="#F6D05A" android:pathData="M30,45a4,4 0,0 1,8 0v18a4,4 0,0 1,-8 0zM43,34a4,4 0,0 1,8 0v40a4,4 0,0 1,-8 0zM57,40a4,4 0,0 1,8 0v28a4,4 0,0 1,-8 0zM70,47a4,4 0,0 1,8 0v14a4,4 0,0 1,-8 0z"/>
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Soft ground shadow beneath the sitting lion -->
+    <path
+        android:fillColor="#2E000000"
+        android:pathData="M27.00,77.50a22.00,3.50 0,1 0,44.00,0a22.00,3.50 0,1 0,-44.00,0z" />
+
+    <!-- Curved tail resting up on the right -->
+    <path
+        android:pathData="M60,70 C73,71 75,56 69,59"
+        android:strokeColor="#905132"
+        android:strokeLineCap="round"
+        android:strokeWidth="2.8" />
+    <path
+        android:fillColor="#905132"
+        android:pathData="M66.30,58.20a3.20,3.20 0,1 0,6.40,0a3.20,3.20 0,1 0,-6.40,0z" />
+
+    <!-- Sitting lion body -->
+    <path
+        android:fillColor="#E8AB45"
+        android:pathData="M34.50,63.50a13.50,14.50 0,1 0,27.00,0a13.50,14.50 0,1 0,-27.00,0z" />
+
+    <!-- Warm belly highlight -->
+    <path
+        android:fillColor="#F5CA6F"
+        android:pathData="M40.20,65.50a7.80,9.50 0,1 0,15.60,0a7.80,9.50 0,1 0,-15.60,0z" />
+
+    <!-- Scalloped mane -->
+    <path
+        android:fillColor="#B96935"
+        android:pathData="M55.60,46.00a7.60,7.60 0,1 0,15.20,0a7.60,7.60 0,1 0,-15.20,0z M52.70,54.93a7.60,7.60 0,1 0,15.20,0a7.60,7.60 0,1 0,-15.20,0z M45.10,60.46a7.60,7.60 0,1 0,15.20,0a7.60,7.60 0,1 0,-15.20,0z M35.70,60.46a7.60,7.60 0,1 0,15.20,0a7.60,7.60 0,1 0,-15.20,0z M28.10,54.93a7.60,7.60 0,1 0,15.20,0a7.60,7.60 0,1 0,-15.20,0z M25.20,46.00a7.60,7.60 0,1 0,15.20,0a7.60,7.60 0,1 0,-15.20,0z M28.10,37.07a7.60,7.60 0,1 0,15.20,0a7.60,7.60 0,1 0,-15.20,0z M35.70,31.54a7.60,7.60 0,1 0,15.20,0a7.60,7.60 0,1 0,-15.20,0z M45.10,31.54a7.60,7.60 0,1 0,15.20,0a7.60,7.60 0,1 0,-15.20,0z M52.70,37.07a7.60,7.60 0,1 0,15.20,0a7.60,7.60 0,1 0,-15.20,0z" />
+
+    <!-- Ears -->
+    <path
+        android:fillColor="#E8AB45"
+        android:pathData="M32.30,35.00a5.20,5.20 0,1 0,10.40,0a5.20,5.20 0,1 0,-10.40,0z M53.30,35.00a5.20,5.20 0,1 0,10.40,0a5.20,5.20 0,1 0,-10.40,0z" />
+    <path
+        android:fillColor="#D48B36"
+        android:pathData="M34.80,35.00a2.70,2.70 0,1 0,5.40,0a2.70,2.70 0,1 0,-5.40,0z M55.80,35.00a2.70,2.70 0,1 0,5.40,0a2.70,2.70 0,1 0,-5.40,0z" />
+
+    <!-- Eyeless lion head -->
+    <path
+        android:fillColor="#E8AB45"
+        android:pathData="M34.20,46.00a13.80,14.00 0,1 0,27.60,0a13.80,14.00 0,1 0,-27.60,0z" />
+
+    <!-- Soft cream muzzle -->
+    <path
+        android:fillColor="#FFE7B4"
+        android:pathData="M39.80,51.60a8.20,5.20 0,1 0,16.40,0a8.20,5.20 0,1 0,-16.40,0z" />
+
+    <!-- Geometric nose triangle (intentionally eyeless) -->
+    <path
+        android:fillColor="#65432E"
+        android:pathData="M45.00,48.60 L51.00,48.60 L48.00,52.60 Z" />
+
+    <!-- Sitting paws resting on the ground -->
+    <path
+        android:fillColor="#E8AB45"
+        android:pathData="M35.50,75.50a5.00,3.80 0,1 0,10.00,0a5.00,3.80 0,1 0,-10.00,0z M50.50,75.50a5.00,3.80 0,1 0,10.00,0a5.00,3.80 0,1 0,-10.00,0z" />
+
+    <!-- Little golden sound wave icon -->
+    <path
+        android:fillColor="#F6D05A"
+        android:pathData="M70.50,32.75a1.50,1.50 0,0 1,3.00,0v4.50a1.50,1.50 0,0 1,-3.00,0z M75.50,29.25a1.50,1.50 0,0 1,3.00,0v11.50a1.50,1.50 0,0 1,-3.00,0z M80.50,31.75a1.50,1.50 0,0 1,3.00,0v6.50a1.50,1.50 0,0 1,-3.00,0z" />
 </vector>
