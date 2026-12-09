@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.zoosounds.wildecho"
+    namespace = "com.noustudio.wildecho"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.optiks.wildecho"
+        applicationId = "com.noustudio.wildecho"
         minSdk = 29
         targetSdk = 37
         versionCode = 1

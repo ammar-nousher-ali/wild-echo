@@ -3,7 +3,7 @@
 A Kotlin / Jetpack Compose Android app with Material 3, original eyeless Canvas illustrations, and offline audio, including the supplied animal clips.
 
 ## Run
-Open this project in Android Studio, sync Gradle, and run `app` on Android 10 (API 29) or newer. The existing package ID is `com.optiks.wildecho`; the installed app is named **ZooSounds**.
+Open this project in Android Studio, sync Gradle, and run `app` on Android 10 (API 29) or newer. The package ID is `com.noustudio.wildecho`; the installed app is named **ZooSounds**.
 
 ```sh
 ./gradlew :app:assembleDebug :app:lintDebug
