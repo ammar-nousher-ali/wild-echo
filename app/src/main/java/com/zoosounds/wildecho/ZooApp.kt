@@ -17,6 +17,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
 
 @Composable
@@ -25,6 +26,8 @@ fun ZooApp() {
     val prefs = remember { context.getSharedPreferences("zoosounds", Context.MODE_PRIVATE) }
     val progressStore = remember { ExplorerProgressStore(prefs) }
     var explorerProgress by remember { mutableStateOf(progressStore.load()) }
+    val storyViewModel: StoryViewModel = viewModel()
+    val storyState by storyViewModel.uiState.collectAsState()
     val audio = remember {
         SoundEngine(context).apply {
             volume = prefs.getFloat("volume", .8f); loop = prefs.getBoolean("loop", false)
@@ -50,8 +53,12 @@ fun ZooApp() {
     }
     var profile by remember { mutableStateOf(false) }
     DisposableEffect(Unit) {
-        val observer =
-            LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) audio.pause() }
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) {
+                audio.pause()
+                storyViewModel.onAppBackgrounded()
+            }
+        }
         (context as ComponentActivity).lifecycle.addObserver(observer)
         onDispose { context.lifecycle.removeObserver(observer); audio.stop() }
     }
@@ -67,22 +74,33 @@ fun ZooApp() {
         favorites = if (name in favorites) favorites - name else favorites + name; prefs.edit()
             .putStringSet("favorites", favorites).apply()
     }
-    BackHandler(selected != null || tab != 0) {
-        audio.stop(); if (selected != null) selected = null else tab = 0
+    BackHandler(storyState.activeStory != null || selected != null || tab != 0) {
+        audio.stop()
+        when {
+            storyState.activeStory != null -> storyViewModel.closeStoryPlayer()
+            selected != null -> selected = null
+            else -> tab = 0
+        }
     }
     Scaffold(containerColor = Cream, bottomBar = {
         NavigationBar(containerColor = Cream, tonalElevation = 0.dp) {
-            val labels = listOf("Home", "Favorites", "Quiz", "Settings")
+            val labels = listOf("Home", "Favorites", "Stories", "Quiz", "Settings")
             val icons = listOf(
                 Icons.Rounded.Home,
                 Icons.Rounded.FavoriteBorder,
+                Icons.Rounded.AutoStories,
                 Icons.Rounded.Extension,
                 Icons.Rounded.Settings
             )
             labels.forEachIndexed { index, label ->
                 NavigationBarItem(
                     selected = tab == index,
-                    onClick = { audio.stop(); selected = null; tab = index },
+                    onClick = {
+                        audio.stop()
+                        storyViewModel.closeStoryPlayer()
+                        selected = null
+                        tab = index
+                    },
                     icon = { Icon(icons[index], null) },
                     label = { Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
                     colors = NavigationBarItemDefaults.colors(
@@ -101,6 +119,17 @@ fun ZooApp() {
             .padding(padding)) {
             val animal = animals.find { it.name == selected }
             when {
+                storyState.activeStory != null -> StoryPlayerScreen(
+                    state = storyState,
+                    onBack = { storyViewModel.closeStoryPlayer() },
+                    onTogglePlayPause = { storyViewModel.togglePlayPause() },
+                    onRewindTenSeconds = { storyViewModel.rewindTenSeconds() },
+                    onSkipNext = { storyViewModel.skipToNextSegment() },
+                    onTapAnimalCue = { storyViewModel.onAnimalActionTapped() },
+                    onToggleAutoPlayCues = { storyViewModel.toggleAutoPlayCues(it) },
+                    onSelectSleepTimer = { storyViewModel.selectSleepTimer(it) },
+                )
+
                 animal != null -> PlayerScreen(
                     animal,
                     audio,
@@ -122,7 +151,17 @@ fun ZooApp() {
                     { favorite(it) },
                     { profile = true })
 
-                tab == 2 -> QuizScreen(
+                tab == 2 -> StoriesScreen(
+                    stories = storyState.stories,
+                    isProUnlocked = storyState.isProUnlocked,
+                    onSelectStory = { story ->
+                        audio.stop()
+                        storyViewModel.onStoryClicked(story)
+                    },
+                    onOpenProfile = { profile = true },
+                )
+
+                tab == 3 -> QuizScreen(
                     audio = audio,
                     onQuizCompleted = { score, _, mode, difficulty ->
                         val updated = explorerProgress.copy(
@@ -141,6 +180,21 @@ fun ZooApp() {
                 else -> SettingsScreen(audio, favorites.size)
             }
         }
+    }
+    storyState.pendingLockedStory?.let { lockedStory ->
+        ParentalGateDialog(
+            storyTitle = lockedStory.title,
+            onDismiss = { storyViewModel.dismissParentalGate() },
+            onVerified = { storyViewModel.onParentalGatePassed() },
+        )
+    }
+    if (storyState.showPaywallDialog) {
+        ProPaywallDialog(
+            message = storyState.paywallMessage,
+            onRestorePurchases = { storyViewModel.restoreProPurchases() },
+            onPreviewUnlock = { storyViewModel.unlockProLocallyForPreview() },
+            onDismiss = { storyViewModel.dismissPaywall() },
+        )
     }
     if (profile) {
         StickerBookDialog(

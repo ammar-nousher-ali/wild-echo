@@ -1,0 +1,237 @@
+[
+  {
+    "id": "sleepy_jungle_lullaby",
+    "title": "The Sleepy Jungle Lullaby",
+    "subtitle": "Drift off under a canopy of soft leaves and gentle night calls.",
+    "durationMinutes": 4,
+    "isPro": false,
+    "cardColorHex": "#DCEAD9",
+    "featuredAnimals": [
+      "Monkey",
+      "Owl",
+      "Frog",
+      "African Grey Parrot"
+    ],
+    "segments": [
+      {
+        "segmentId": "jungle_1",
+        "narrationAudioRes": null,
+        "subtitleText": "Golden twilight settles over the tall emerald trees. Up in the branches, a little Monkey tucks its tail tight and gives one last sleepy chatter.",
+        "durationMs": 7500,
+        "animalId": "Monkey",
+        "animalSoundRes": "monkey_1",
+        "interactionMode": "TAP_TO_PLAY",
+        "promptText": "Tap the Monkey to chatter goodnight"
+      },
+      {
+        "segmentId": "jungle_2",
+        "narrationAudioRes": null,
+        "subtitleText": "High on a mossy bough, a soft-feathered Owl blinks into the silver moonlight and sends a gentle hoot across the treetops.",
+        "durationMs": 7000,
+        "animalId": "Owl",
+        "animalSoundRes": "owl_1",
+        "interactionMode": "TAP_TO_PLAY",
+        "promptText": "Tap the Owl to hoot goodnight"
+      },
+      {
+        "segmentId": "jungle_3",
+        "narrationAudioRes": null,
+        "subtitleText": "Down by the quiet lily pond, a tiny green Frog rests on a cool leaf and sings a steady bedtime croak.",
+        "durationMs": 6800,
+        "animalId": "Frog",
+        "animalSoundRes": "frog_1",
+        "interactionMode": "AUTO_PLAY",
+        "promptText": "Listen to the Frog by the pond"
+      },
+      {
+        "segmentId": "jungle_4",
+        "narrationAudioRes": null,
+        "subtitleText": "Before tucking its head beneath its grey wing, the African Grey Parrot whispers a soft squawk: sweet dreams, little jungle.",
+        "durationMs": 7200,
+        "animalId": "African Grey Parrot",
+        "animalSoundRes": "african_grey_parrot_1",
+        "interactionMode": "TAP_TO_PLAY",
+        "promptText": "Tap the Parrot to whisper goodnight"
+      }
+    ]
+  },
+  {
+    "id": "whispers_ocean_waves",
+    "title": "Whispers Beneath the Ocean Waves",
+    "subtitle": "Float gently with ocean friends beneath a glowing moonlit sea.",
+    "durationMinutes": 5,
+    "isPro": true,
+    "cardColorHex": "#D7EBEF",
+    "featuredAnimals": [
+      "Dolphin",
+      "Humpback Whale",
+      "Otter",
+      "Penguin"
+    ],
+    "segments": [
+      {
+        "segmentId": "ocean_1",
+        "narrationAudioRes": null,
+        "subtitleText": "Warm waves rock like a cradle under the stars. A playful Dolphin glides slowly through the silver water, slowing down for sleep.",
+        "durationMs": 7200,
+        "animalId": "Dolphin",
+        "animalSoundRes": null,
+        "interactionMode": "AUTO_PLAY",
+        "promptText": "Float gently with the Dolphin"
+      },
+      {
+        "segmentId": "ocean_2",
+        "narrationAudioRes": null,
+        "subtitleText": "Deep below the quiet surface, a gentle Humpback Whale hums a slow, echoing lullaby that carries across the whole ocean.",
+        "durationMs": 7500,
+        "animalId": "Humpback Whale",
+        "animalSoundRes": "humpback_whale_1",
+        "interactionMode": "TAP_TO_PLAY",
+        "promptText": "Tap to hear the Humpback Whale sing"
+      },
+      {
+        "segmentId": "ocean_3",
+        "narrationAudioRes": null,
+        "subtitleText": "Near the kelp bed, a cozy Otter floats on its back, wraps up in a ribbon of seaweed, and lets out a happy bedtime chirp.",
+        "durationMs": 7200,
+        "animalId": "Otter",
+        "animalSoundRes": "otter_1",
+        "interactionMode": "TAP_TO_PLAY",
+        "promptText": "Tap the Otter to chirp goodnight"
+      },
+      {
+        "segmentId": "ocean_4",
+        "narrationAudioRes": null,
+        "subtitleText": "On the snowy shore nearby, a sleepy Penguin huddles close with its family as the cool ocean breeze hushes the night.",
+        "durationMs": 6800,
+        "animalId": "Penguin",
+        "animalSoundRes": null,
+        "interactionMode": "AUTO_PLAY",
+        "promptText": "Rest softly with the Penguin"
+      }
+    ]
+  },
+  {
+    "id": "moonlight_quiet_farm",
+    "title": "Moonlight on the Quiet Farm",
+    "subtitle": "Say goodnight to every cozy friend in the lantern-lit barn.",
+    "durationMinutes": 5,
+    "isPro": true,
+    "cardColorHex": "#F4DFD2",
+    "featuredAnimals": [
+      "Cow",
+      "Sheep",
+      "Horse",
+      "Cat",
+      "Dog"
+    ],
+    "segments": [
+      {
+        "segmentId": "farm_1",
+        "narrationAudioRes": null,
+        "subtitleText": "The red barn doors swing softly shut for the night. In the warm hay, the gentle Cow settles down with a low, peaceful moo.",
+        "durationMs": 7000,
+        "animalId": "Cow",
+        "animalSoundRes": "cow_1",
+        "interactionMode": "TAP_TO_PLAY",
+        "promptText": "Tap the Cow to moo goodnight"
+      },
+      {
+        "segmentId": "farm_2",
+        "narrationAudioRes": null,
+        "subtitleText": "Curled together like fluffy clouds, the Sheep nestle into the straw and answer with a quiet bedtime baa.",
+        "durationMs": 6800,
+        "animalId": "Sheep",
+        "animalSoundRes": "sheep_1",
+        "interactionMode": "TAP_TO_PLAY",
+        "promptText": "Tap the Sheep to baa goodnight"
+      },
+      {
+        "segmentId": "farm_3",
+        "narrationAudioRes": null,
+        "subtitleText": "In the corner stall, the tall Horse lowers its head and gives a soft, sleepy neigh as the barn grows still.",
+        "durationMs": 6800,
+        "animalId": "Horse",
+        "animalSoundRes": "horse_1",
+        "interactionMode": "AUTO_PLAY",
+        "promptText": "Listen to the Horse settle in"
+      },
+      {
+        "segmentId": "farm_4",
+        "narrationAudioRes": null,
+        "subtitleText": "Up on the hayloft beams, the cozy barn Cat curls into a round ball and lets out a gentle little meow.",
+        "durationMs": 6800,
+        "animalId": "Cat",
+        "animalSoundRes": "cat_1",
+        "interactionMode": "TAP_TO_PLAY",
+        "promptText": "Tap the Cat to meow goodnight"
+      },
+      {
+        "segmentId": "farm_5",
+        "narrationAudioRes": null,
+        "subtitleText": "By the farmhouse porch, the loyal Dog yawns wide, gives one reassuring bark to the stars, and closes its eyes.",
+        "durationMs": 7000,
+        "animalId": "Dog",
+        "animalSoundRes": "dog_1",
+        "interactionMode": "TAP_TO_PLAY",
+        "promptText": "Tap the Dog to say goodnight"
+      }
+    ]
+  },
+  {
+    "id": "little_dinosaur_starry_night",
+    "title": "The Little Dinosaur's Starry Night",
+    "subtitle": "Wander through a peaceful ancient valley under shooting stars.",
+    "durationMinutes": 4,
+    "isPro": true,
+    "cardColorHex": "#E5E0EF",
+    "featuredAnimals": [
+      "Dinosaur",
+      "Wolf",
+      "Hedgehog",
+      "Bat"
+    ],
+    "segments": [
+      {
+        "segmentId": "dino_1",
+        "narrationAudioRes": null,
+        "subtitleText": "Long, long ago, a little Dinosaur watched the purple sky fill with twinkling stars and let out a tiny, sleepy roar.",
+        "durationMs": 7200,
+        "animalId": "Dinosaur",
+        "animalSoundRes": "dinosaur_1",
+        "interactionMode": "TAP_TO_PLAY",
+        "promptText": "Tap the Dinosaur for a sleepy roar"
+      },
+      {
+        "segmentId": "dino_2",
+        "narrationAudioRes": null,
+        "subtitleText": "Across the quiet ridge, a silver Wolf lifted its chin to the moon and sang a long, soothing bedtime howl.",
+        "durationMs": 7200,
+        "animalId": "Wolf",
+        "animalSoundRes": "wolf_1",
+        "interactionMode": "TAP_TO_PLAY",
+        "promptText": "Tap the Wolf to howl at the moon"
+      },
+      {
+        "segmentId": "dino_3",
+        "narrationAudioRes": null,
+        "subtitleText": "Under a fern leaf, a round little Hedgehog snuffled softly into a bed of dry moss, safe and warm.",
+        "durationMs": 6800,
+        "animalId": "Hedgehog",
+        "animalSoundRes": "hedgehog_1",
+        "interactionMode": "AUTO_PLAY",
+        "promptText": "Listen to the cozy Hedgehog snuffle"
+      },
+      {
+        "segmentId": "dino_4",
+        "narrationAudioRes": null,
+        "subtitleText": "Overhead, a tiny Bat fluttered silently past the glowing moon, wishing the whole sleepy valley a peaceful night.",
+        "durationMs": 6800,
+        "animalId": "Bat",
+        "animalSoundRes": null,
+        "interactionMode": "AUTO_PLAY",
+        "promptText": "Drift off under the starry sky"
+      }
+    ]
+  }
+]

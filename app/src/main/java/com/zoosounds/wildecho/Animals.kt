@@ -94,12 +94,12 @@ fun AnimalArt(name: String, modifier: Modifier = Modifier) {
                     drawPath(Path().apply { moveTo(87f,94f); quadraticTo(100f,105f,114f,94f) },brown,style=Stroke(3f))
                     shape(brown,91f to 30f,103f to 13f,109f to 35f)
                 }
-//                "Dolphin" -> {
-//                    val blue=Color(0xFF6DADB7)
-//                    drawPath(Path().apply { moveTo(30f,104f); cubicTo(72f,35f,131f,55f,156f,98f); lineTo(180f,106f); quadraticTo(160f,119f,133f,111f); quadraticTo(82f,143f,30f,104f); close() },blue)
-//                    shape(blue,85f to 65f,108f to 30f,117f to 77f); shape(blue,100f to 108f,110f to 147f,132f to 110f)
-//                    shape(blue,35f to 103f,12f to 77f,16f to 112f,8f to 136f,44f to 113f)
-//                }
+                "Dolphin" -> {
+                    val blue=Color(0xFF6DADB7)
+                    drawPath(Path().apply { moveTo(30f,104f); cubicTo(72f,35f,131f,55f,156f,98f); lineTo(180f,106f); quadraticTo(160f,119f,133f,111f); quadraticTo(82f,143f,30f,104f); close() },blue)
+                    shape(blue,85f to 65f,108f to 30f,117f to 77f); shape(blue,100f to 108f,110f to 147f,132f to 110f)
+                    shape(blue,35f to 103f,12f to 77f,16f to 112f,8f to 136f,44f to 113f)
+                }
                 else -> drawExtendedAnimal(name)
             }
         }
