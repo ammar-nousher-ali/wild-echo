@@ -21,6 +21,7 @@ class SoundEngine(private val context: Context) {
     var progress by mutableFloatStateOf(0f); private set
     var loop by mutableStateOf(false)
     var volume by mutableFloatStateOf(.8f)
+    var onAnimalPlayed: ((Animal) -> Unit)? = null
     fun toggle(animal: Animal, clip: SoundClip? = clipsFor(animal).firstOrNull()) {
         if (clip == null) return
         if (!playing && audioManager.requestAudioFocus(focusRequest) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return
@@ -37,6 +38,7 @@ class SoundEngine(private val context: Context) {
             start()
         }
         current=animal.name; currentResource=clip.resource; playing=player != null; durationMs=player?.duration ?: 0
+        if (playing) onAnimalPlayed?.invoke(animal)
     }
     fun update() { player?.let { progress = if(it.duration>0) it.currentPosition.toFloat()/it.duration else 0f; it.isLooping=loop; it.setVolume(volume,volume) } }
     fun seek(value: Float) { player?.let { it.seekTo((it.duration*value).toInt()); progress=value } }

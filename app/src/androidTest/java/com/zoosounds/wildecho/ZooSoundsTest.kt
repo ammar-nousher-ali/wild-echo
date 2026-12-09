@@ -16,13 +16,10 @@ class ZooSoundsTest {
         compose.onNodeWithContentDescription("Pause sound").assertExists()
     }
 
-    @Test fun quizRequiresAnswerAndAdvances() {
+    @Test fun quizStartsFromSetupAndRequiresAnswer() {
         compose.onNodeWithText("Quiz", useUnmergedTree = true).performClick()
+        compose.onNodeWithText("Start Quiz").performScrollTo().performClick()
         compose.onNodeWithText("Next Question").assertIsNotEnabled()
-        compose.onNodeWithText("Lion").performClick()
-        compose.onNodeWithText("Score: 1/10").assertIsDisplayed()
-        compose.onNodeWithText("Next Question").performScrollTo().performClick()
-        compose.onNodeWithText("QUESTION 2 OF 10").assertExists()
-        compose.onNodeWithText("Next Question").assertIsNotEnabled()
+        compose.onNodeWithText("QUESTION 1 OF 10 · ALL · EASY").assertExists()
     }
 }

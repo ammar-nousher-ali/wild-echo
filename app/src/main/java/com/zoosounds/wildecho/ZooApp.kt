@@ -23,9 +23,22 @@ import kotlinx.coroutines.delay
 fun ZooApp() {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("zoosounds", Context.MODE_PRIVATE) }
+    val progressStore = remember { ExplorerProgressStore(prefs) }
+    var explorerProgress by remember { mutableStateOf(progressStore.load()) }
     val audio = remember {
         SoundEngine(context).apply {
             volume = prefs.getFloat("volume", .8f); loop = prefs.getBoolean("loop", false)
+        }
+    }
+    LaunchedEffect(audio) {
+        audio.onAnimalPlayed = { played ->
+            if (played.name !in explorerProgress.listenedAnimals) {
+                val updated = explorerProgress.copy(
+                    listenedAnimals = explorerProgress.listenedAnimals + played.name,
+                )
+                explorerProgress = updated
+                progressStore.save(updated)
+            }
         }
     }
     var tab by rememberSaveable { mutableIntStateOf(0) }
@@ -109,20 +122,32 @@ fun ZooApp() {
                     { favorite(it) },
                     { profile = true })
 
-                tab == 2 -> QuizScreen(audio) { audio.stop(); tab = 0 }
+                tab == 2 -> QuizScreen(
+                    audio = audio,
+                    onQuizCompleted = { score, _, mode, difficulty ->
+                        val updated = explorerProgress.copy(
+                            bestQuizScore = maxOf(explorerProgress.bestQuizScore, score),
+                            quizzesCompleted = explorerProgress.quizzesCompleted + 1,
+                            reverseQuizzesCompleted = explorerProgress.reverseQuizzesCompleted +
+                                if (mode == QuizMode.FIND_VOICE) 1 else 0,
+                            hardQuizzesCompleted = explorerProgress.hardQuizzesCompleted +
+                                if (difficulty == QuizDifficulty.HARD) 1 else 0,
+                        )
+                        explorerProgress = updated
+                        progressStore.save(updated)
+                    },
+                    close = { audio.stop(); tab = 0 },
+                )
                 else -> SettingsScreen(audio, favorites.size)
             }
         }
     }
-    if (profile) AlertDialog(
-        onDismissRequest = { profile = false },
-        icon = { Icon(Icons.Rounded.PersonOutline, null) },
-        title = { Text("Your little safari") },
-        text = { Text("Explorer profile\n\n${favorites.size} favorite sounds saved on this device. Discover animals, collect favorites, and test your ears in Quiz Mode.") },
-        confirmButton = {
-            TextButton(onClick = {
-                profile = false; tab = 1
-            }) { Text("View favorites") }
-        },
-        dismissButton = { TextButton(onClick = { profile = false }) { Text("Close") } })
+    if (profile) {
+        StickerBookDialog(
+            progress = explorerProgress,
+            favorites = favorites,
+            onViewFavorites = { profile = false; tab = 1 },
+            onDismiss = { profile = false },
+        )
+    }
 }
