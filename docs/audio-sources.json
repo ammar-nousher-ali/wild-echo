@@ -1,0 +1,1618 @@
+[
+  {
+    "original": "African_grey_parrot_1.mp3",
+    "renamed": "african_grey_parrot_1.mp3",
+    "animal": "African Grey Parrot",
+    "label": "Squawk 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "African_grey_parrot_2.mp3",
+    "renamed": "african_grey_parrot_2.mp3",
+    "animal": "African Grey Parrot",
+    "label": "Squawk 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "African_grey_parrot_3.mp3",
+    "renamed": "african_grey_parrot_3.mp3",
+    "animal": "African Grey Parrot",
+    "label": "Squawk 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "African_grey_parrot_4.mp3",
+    "renamed": "african_grey_parrot_4.mp3",
+    "animal": "African Grey Parrot",
+    "label": "Squawk 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Alligator_1.mp3",
+    "renamed": "alligator_1.mp3",
+    "animal": "Alligator",
+    "label": "Bellow 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Alligator_2.mp3",
+    "renamed": "alligator_2.mp3",
+    "animal": "Alligator",
+    "label": "Bellow 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Alligator_3.mp3",
+    "renamed": "alligator_3.mp3",
+    "animal": "Alligator",
+    "label": "Bellow 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Alligator_4.mp3",
+    "renamed": "alligator_4.mp3",
+    "animal": "Alligator",
+    "label": "Bellow 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Alpaca_1.mp3",
+    "renamed": "alpaca_1.mp3",
+    "animal": "Alpaca",
+    "label": "Hum 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Alpaca_2.mp3",
+    "renamed": "alpaca_2.mp3",
+    "animal": "Alpaca",
+    "label": "Hum 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Alpaca_3.mp3",
+    "renamed": "alpaca_3.mp3",
+    "animal": "Alpaca",
+    "label": "Hum 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Alpaca_4.mp3",
+    "renamed": "alpaca_4.mp3",
+    "animal": "Alpaca",
+    "label": "Hum 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Anteater_1.mp3",
+    "renamed": "anteater_1.mp3",
+    "animal": "Anteater",
+    "label": "Snuffle 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Anteater_2.mp3",
+    "renamed": "anteater_2.mp3",
+    "animal": "Anteater",
+    "label": "Snuffle 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Anteater_3.mp3",
+    "renamed": "anteater_3.mp3",
+    "animal": "Anteater",
+    "label": "Snuffle 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Anteater_4.mp3",
+    "renamed": "anteater_4.mp3",
+    "animal": "Anteater",
+    "label": "Snuffle 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Great_ape_1.mp3",
+    "renamed": "ape_1.mp3",
+    "animal": "Ape",
+    "label": "Whoop 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Great_ape_2.mp3",
+    "renamed": "ape_2.mp3",
+    "animal": "Ape",
+    "label": "Whoop 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Great_ape_3.mp3",
+    "renamed": "ape_3.mp3",
+    "animal": "Ape",
+    "label": "Whoop 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Great_ape_4.mp3",
+    "renamed": "ape_4.mp3",
+    "animal": "Ape",
+    "label": "Whoop 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Honeybee_1.mp3",
+    "renamed": "bee_1.mp3",
+    "animal": "Bee",
+    "label": "Buzz 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Honeybee_2.mp3",
+    "renamed": "bee_2.mp3",
+    "animal": "Bee",
+    "label": "Buzz 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Honeybee_3.mp3",
+    "renamed": "bee_3.mp3",
+    "animal": "Bee",
+    "label": "Buzz 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Honeybee_4.mp3",
+    "renamed": "bee_4.mp3",
+    "animal": "Bee",
+    "label": "Buzz 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Bowhead_whale_1.mp3",
+    "renamed": "bowhead_whale_1.mp3",
+    "animal": "Bowhead Whale",
+    "label": "Song 1",
+    "kind": "Supplied audio",
+    "durationMs": 4032
+  },
+  {
+    "original": "Bowhead_whale_2.mp3",
+    "renamed": "bowhead_whale_2.mp3",
+    "animal": "Bowhead Whale",
+    "label": "Song 2",
+    "kind": "Supplied audio",
+    "durationMs": 4032
+  },
+  {
+    "original": "Bowhead_whale_3.mp3",
+    "renamed": "bowhead_whale_3.mp3",
+    "animal": "Bowhead Whale",
+    "label": "Song 3",
+    "kind": "Supplied audio",
+    "durationMs": 4032
+  },
+  {
+    "original": "Bowhead_whale_4.mp3",
+    "renamed": "bowhead_whale_4.mp3",
+    "animal": "Bowhead Whale",
+    "label": "Song 4",
+    "kind": "Supplied audio",
+    "durationMs": 4032
+  },
+  {
+    "original": "Buffalo_1.mp3",
+    "renamed": "buffalo_1.mp3",
+    "animal": "Buffalo",
+    "label": "Grunt 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Buffalo_2.mp3",
+    "renamed": "buffalo_2.mp3",
+    "animal": "Buffalo",
+    "label": "Grunt 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Buffalo_3.mp3",
+    "renamed": "buffalo_3.mp3",
+    "animal": "Buffalo",
+    "label": "Grunt 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Buffalo_4.mp3",
+    "renamed": "buffalo_4.mp3",
+    "animal": "Buffalo",
+    "label": "Grunt 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Butterfly_1.mp3",
+    "renamed": "butterfly_1.mp3",
+    "animal": "Butterfly",
+    "label": "Wing flutter 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Butterfly_2.mp3",
+    "renamed": "butterfly_2.mp3",
+    "animal": "Butterfly",
+    "label": "Wing flutter 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Butterfly_3.mp3",
+    "renamed": "butterfly_3.mp3",
+    "animal": "Butterfly",
+    "label": "Wing flutter 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Butterfly_4.mp3",
+    "renamed": "butterfly_4.mp3",
+    "animal": "Butterfly",
+    "label": "Wing flutter 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Camel_1.mp3",
+    "renamed": "camel_1.mp3",
+    "animal": "Camel",
+    "label": "Grumble 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Camel_2.mp3",
+    "renamed": "camel_2.mp3",
+    "animal": "Camel",
+    "label": "Grumble 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Camel_3.mp3",
+    "renamed": "camel_3.mp3",
+    "animal": "Camel",
+    "label": "Grumble 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Camel_4.mp3",
+    "renamed": "camel_4.mp3",
+    "animal": "Camel",
+    "label": "Grumble 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Cat_1.mp3",
+    "renamed": "cat_1.mp3",
+    "animal": "Cat",
+    "label": "Meow 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Cat_2.mp3",
+    "renamed": "cat_2.mp3",
+    "animal": "Cat",
+    "label": "Meow 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Cat_3.mp3",
+    "renamed": "cat_3.mp3",
+    "animal": "Cat",
+    "label": "Meow 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Cat_4.mp3",
+    "renamed": "cat_4.mp3",
+    "animal": "Cat",
+    "label": "Meow 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Hen_1.mp3",
+    "renamed": "chicken_1.mp3",
+    "animal": "Chicken",
+    "label": "Cluck 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Hen_2.mp3",
+    "renamed": "chicken_2.mp3",
+    "animal": "Chicken",
+    "label": "Cluck 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Hen_3.mp3",
+    "renamed": "chicken_3.mp3",
+    "animal": "Chicken",
+    "label": "Cluck 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Hen_4.mp3",
+    "renamed": "chicken_4.mp3",
+    "animal": "Chicken",
+    "label": "Cluck 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Cow_1.mp3",
+    "renamed": "cow_1.mp3",
+    "animal": "Cow",
+    "label": "Moo 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Cow_2.mp3",
+    "renamed": "cow_2.mp3",
+    "animal": "Cow",
+    "label": "Moo 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Cow_3.mp3",
+    "renamed": "cow_3.mp3",
+    "animal": "Cow",
+    "label": "Moo 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Cow_4.mp3",
+    "renamed": "cow_4.mp3",
+    "animal": "Cow",
+    "label": "Moo 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Crow_1.mp3",
+    "renamed": "crow_1.mp3",
+    "animal": "Crow",
+    "label": "Caw 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Crow_2.mp3",
+    "renamed": "crow_2.mp3",
+    "animal": "Crow",
+    "label": "Caw 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Crow_3.mp3",
+    "renamed": "crow_3.mp3",
+    "animal": "Crow",
+    "label": "Caw 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Crow_4.mp3",
+    "renamed": "crow_4.mp3",
+    "animal": "Crow",
+    "label": "Caw 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Dinosaur_1.mp3",
+    "renamed": "dinosaur_1.mp3",
+    "animal": "Dinosaur",
+    "label": "Imagined roar 1",
+    "kind": "Fantasy effect",
+    "durationMs": 3024
+  },
+  {
+    "original": "Dinosaur_2.mp3",
+    "renamed": "dinosaur_2.mp3",
+    "animal": "Dinosaur",
+    "label": "Imagined roar 2",
+    "kind": "Fantasy effect",
+    "durationMs": 3024
+  },
+  {
+    "original": "Dinosaur_3.mp3",
+    "renamed": "dinosaur_3.mp3",
+    "animal": "Dinosaur",
+    "label": "Imagined roar 3",
+    "kind": "Fantasy effect",
+    "durationMs": 3024
+  },
+  {
+    "original": "Dinosaur_4.mp3",
+    "renamed": "dinosaur_4.mp3",
+    "animal": "Dinosaur",
+    "label": "Imagined roar 4",
+    "kind": "Fantasy effect",
+    "durationMs": 3024
+  },
+  {
+    "original": "Dog_1.mp3",
+    "renamed": "dog_1.mp3",
+    "animal": "Dog",
+    "label": "Bark 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Dog_2.mp3",
+    "renamed": "dog_2.mp3",
+    "animal": "Dog",
+    "label": "Bark 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Dog_3.mp3",
+    "renamed": "dog_3.mp3",
+    "animal": "Dog",
+    "label": "Bark 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Dog_4.mp3",
+    "renamed": "dog_4.mp3",
+    "animal": "Dog",
+    "label": "Bark 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Mourning_dove_1.mp3",
+    "renamed": "dove_1.mp3",
+    "animal": "Dove",
+    "label": "Coo 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Mourning_dove_2.mp3",
+    "renamed": "dove_2.mp3",
+    "animal": "Dove",
+    "label": "Coo 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Mourning_dove_3.mp3",
+    "renamed": "dove_3.mp3",
+    "animal": "Dove",
+    "label": "Coo 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Mourning_dove_4.mp3",
+    "renamed": "dove_4.mp3",
+    "animal": "Dove",
+    "label": "Coo 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Mallard_duck_1.mp3",
+    "renamed": "duck_1.mp3",
+    "animal": "Duck",
+    "label": "Quack 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Mallard_duck_2.mp3",
+    "renamed": "duck_2.mp3",
+    "animal": "Duck",
+    "label": "Quack 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Mallard_duck_3.mp3",
+    "renamed": "duck_3.mp3",
+    "animal": "Duck",
+    "label": "Quack 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Mallard_duck_4.mp3",
+    "renamed": "duck_4.mp3",
+    "animal": "Duck",
+    "label": "Quack 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "African_elephant_1.mp3",
+    "renamed": "elephant_1.mp3",
+    "animal": "Elephant",
+    "label": "Trumpet 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "African_elephant_2.mp3",
+    "renamed": "elephant_2.mp3",
+    "animal": "Elephant",
+    "label": "Trumpet 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "African_elephant_3.mp3",
+    "renamed": "elephant_3.mp3",
+    "animal": "Elephant",
+    "label": "Trumpet 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "African_elephant_4.mp3",
+    "renamed": "elephant_4.mp3",
+    "animal": "Elephant",
+    "label": "Trumpet 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Peregrine_falcon_1.mp3",
+    "renamed": "falcon_1.mp3",
+    "animal": "Falcon",
+    "label": "Screech 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Peregrine_falcon_2.mp3",
+    "renamed": "falcon_2.mp3",
+    "animal": "Falcon",
+    "label": "Screech 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Peregrine_falcon_3.mp3",
+    "renamed": "falcon_3.mp3",
+    "animal": "Falcon",
+    "label": "Screech 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Peregrine_falcon_4.mp3",
+    "renamed": "falcon_4.mp3",
+    "animal": "Falcon",
+    "label": "Screech 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Ferret_1.mp3",
+    "renamed": "ferret_1.mp3",
+    "animal": "Ferret",
+    "label": "Chatter 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Ferret_2.mp3",
+    "renamed": "ferret_2.mp3",
+    "animal": "Ferret",
+    "label": "Chatter 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Ferret_3.mp3",
+    "renamed": "ferret_3.mp3",
+    "animal": "Ferret",
+    "label": "Chatter 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Frog_1.mp3",
+    "renamed": "frog_1.mp3",
+    "animal": "Frog",
+    "label": "Croak 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Frog_2.mp3",
+    "renamed": "frog_2.mp3",
+    "animal": "Frog",
+    "label": "Croak 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Frog_3.mp3",
+    "renamed": "frog_3.mp3",
+    "animal": "Frog",
+    "label": "Croak 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Frog_4.mp3",
+    "renamed": "frog_4.mp3",
+    "animal": "Frog",
+    "label": "Croak 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Giraffe_1.mp3",
+    "renamed": "giraffe_1.mp3",
+    "animal": "Giraffe",
+    "label": "Hum 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Giraffe_2.mp3",
+    "renamed": "giraffe_2.mp3",
+    "animal": "Giraffe",
+    "label": "Hum 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Giraffe_3.mp3",
+    "renamed": "giraffe_3.mp3",
+    "animal": "Giraffe",
+    "label": "Hum 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Giraffe_4.mp3",
+    "renamed": "giraffe_4.mp3",
+    "animal": "Giraffe",
+    "label": "Hum 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Giraffe_5.mp3",
+    "renamed": "giraffe_5.mp3",
+    "animal": "Giraffe",
+    "label": "Hum 5",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Giraffe_6.mp3",
+    "renamed": "giraffe_6.mp3",
+    "animal": "Giraffe",
+    "label": "Hum 6",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Giraffe_7.mp3",
+    "renamed": "giraffe_7.mp3",
+    "animal": "Giraffe",
+    "label": "Hum 7",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Giraffe_8.mp3",
+    "renamed": "giraffe_8.mp3",
+    "animal": "Giraffe",
+    "label": "Hum 8",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Guinea_pig_1.mp3",
+    "renamed": "guinea_pig_1.mp3",
+    "animal": "Guinea Pig",
+    "label": "Wheek 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Guinea_pig_2.mp3",
+    "renamed": "guinea_pig_2.mp3",
+    "animal": "Guinea Pig",
+    "label": "Wheek 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Guinea_pig_3.mp3",
+    "renamed": "guinea_pig_3.mp3",
+    "animal": "Guinea Pig",
+    "label": "Wheek 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Guinea_pig_4.mp3",
+    "renamed": "guinea_pig_4.mp3",
+    "animal": "Guinea Pig",
+    "label": "Wheek 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Hedgehog_1.mp3",
+    "renamed": "hedgehog_1.mp3",
+    "animal": "Hedgehog",
+    "label": "Snuffle 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Hedgehog_2.mp3",
+    "renamed": "hedgehog_2.mp3",
+    "animal": "Hedgehog",
+    "label": "Snuffle 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Hedgehog_3.mp3",
+    "renamed": "hedgehog_3.mp3",
+    "animal": "Hedgehog",
+    "label": "Snuffle 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Hedgehog_4.mp3",
+    "renamed": "hedgehog_4.mp3",
+    "animal": "Hedgehog",
+    "label": "Snuffle 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Hippopotamus_1.mp3",
+    "renamed": "hippopotamus_1.mp3",
+    "animal": "Hippopotamus",
+    "label": "Grunt 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Hippopotamus_2.mp3",
+    "renamed": "hippopotamus_2.mp3",
+    "animal": "Hippopotamus",
+    "label": "Grunt 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Hippopotamus_3.mp3",
+    "renamed": "hippopotamus_3.mp3",
+    "animal": "Hippopotamus",
+    "label": "Grunt 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Horse_1.mp3",
+    "renamed": "horse_1.mp3",
+    "animal": "Horse",
+    "label": "Neigh 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Horse_2.mp3",
+    "renamed": "horse_2.mp3",
+    "animal": "Horse",
+    "label": "Neigh 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Horse_3.mp3",
+    "renamed": "horse_3.mp3",
+    "animal": "Horse",
+    "label": "Neigh 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Horse_4.mp3",
+    "renamed": "horse_4.mp3",
+    "animal": "Horse",
+    "label": "Neigh 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Humpback_whale_1.mp3",
+    "renamed": "humpback_whale_1.mp3",
+    "animal": "Humpback Whale",
+    "label": "Song 1",
+    "kind": "Supplied audio",
+    "durationMs": 4032
+  },
+  {
+    "original": "Humpback_whale_2.mp3",
+    "renamed": "humpback_whale_2.mp3",
+    "animal": "Humpback Whale",
+    "label": "Song 2",
+    "kind": "Supplied audio",
+    "durationMs": 4032
+  },
+  {
+    "original": "Humpback_whale_3.mp3",
+    "renamed": "humpback_whale_3.mp3",
+    "animal": "Humpback Whale",
+    "label": "Song 3",
+    "kind": "Supplied audio",
+    "durationMs": 4032
+  },
+  {
+    "original": "Humpback_whale_4.mp3",
+    "renamed": "humpback_whale_4.mp3",
+    "animal": "Humpback Whale",
+    "label": "Song 4",
+    "kind": "Supplied audio",
+    "durationMs": 4032
+  },
+  {
+    "original": "Spotted_hyena_1.mp3",
+    "renamed": "hyena_1.mp3",
+    "animal": "Hyena",
+    "label": "Whoop 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Spotted_hyena_2.mp3",
+    "renamed": "hyena_2.mp3",
+    "animal": "Hyena",
+    "label": "Whoop 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Spotted_hyena_3.mp3",
+    "renamed": "hyena_3.mp3",
+    "animal": "Hyena",
+    "label": "Whoop 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Spotted_hyena_4.mp3",
+    "renamed": "hyena_4.mp3",
+    "animal": "Hyena",
+    "label": "Whoop 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Komodo_dragon_1.mp3",
+    "renamed": "komodo_dragon_1.mp3",
+    "animal": "Komodo Dragon",
+    "label": "Hiss 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Komodo_dragon_2.mp3",
+    "renamed": "komodo_dragon_2.mp3",
+    "animal": "Komodo Dragon",
+    "label": "Hiss 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Komodo_dragon_3.mp3",
+    "renamed": "komodo_dragon_3.mp3",
+    "animal": "Komodo Dragon",
+    "label": "Hiss 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Komodo_dragon_4.mp3",
+    "renamed": "komodo_dragon_4.mp3",
+    "animal": "Komodo Dragon",
+    "label": "Hiss 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Leopard_1.mp3",
+    "renamed": "leopard_1.mp3",
+    "animal": "Leopard",
+    "label": "Growl 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Leopard_2.mp3",
+    "renamed": "leopard_2.mp3",
+    "animal": "Leopard",
+    "label": "Growl 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Leopard_3.mp3",
+    "renamed": "leopard_3.mp3",
+    "animal": "Leopard",
+    "label": "Growl 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Leopard_4.mp3",
+    "renamed": "leopard_4.mp3",
+    "animal": "Leopard",
+    "label": "Growl 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "African_lion_1.mp3",
+    "renamed": "lion_1.mp3",
+    "animal": "Lion",
+    "label": "Roar 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "African_lion_2.mp3",
+    "renamed": "lion_2.mp3",
+    "animal": "Lion",
+    "label": "Roar 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "African_lion_3.mp3",
+    "renamed": "lion_3.mp3",
+    "animal": "Lion",
+    "label": "Roar 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "African_lion_4.mp3",
+    "renamed": "lion_4.mp3",
+    "animal": "Lion",
+    "label": "Roar 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Capuchin_monkey_1.mp3",
+    "renamed": "monkey_1.mp3",
+    "animal": "Monkey",
+    "label": "Chatter 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Capuchin_monkey_2.mp3",
+    "renamed": "monkey_2.mp3",
+    "animal": "Monkey",
+    "label": "Chatter 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Capuchin_monkey_3.mp3",
+    "renamed": "monkey_3.mp3",
+    "animal": "Monkey",
+    "label": "Chatter 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Capuchin_monkey_4.mp3",
+    "renamed": "monkey_4.mp3",
+    "animal": "Monkey",
+    "label": "Chatter 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Moose_1.mp3",
+    "renamed": "moose_1.mp3",
+    "animal": "Moose",
+    "label": "Bellow 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Moose_2.mp3",
+    "renamed": "moose_2.mp3",
+    "animal": "Moose",
+    "label": "Bellow 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Moose_3.mp3",
+    "renamed": "moose_3.mp3",
+    "animal": "Moose",
+    "label": "Bellow 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Moose_4.mp3",
+    "renamed": "moose_4.mp3",
+    "animal": "Moose",
+    "label": "Bellow 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "River_otter_1.mp3",
+    "renamed": "otter_1.mp3",
+    "animal": "Otter",
+    "label": "Chirp 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "River_otter_2.mp3",
+    "renamed": "otter_2.mp3",
+    "animal": "Otter",
+    "label": "Chirp 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "River_otter_3.mp3",
+    "renamed": "otter_3.mp3",
+    "animal": "Otter",
+    "label": "Chirp 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "River_otter_4.mp3",
+    "renamed": "otter_4.mp3",
+    "animal": "Otter",
+    "label": "Chirp 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Great_horned_owl_1.mp3",
+    "renamed": "owl_1.mp3",
+    "animal": "Owl",
+    "label": "Hoot 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Great_horned_owl_2.mp3",
+    "renamed": "owl_2.mp3",
+    "animal": "Owl",
+    "label": "Hoot 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Great_horned_owl_3.mp3",
+    "renamed": "owl_3.mp3",
+    "animal": "Owl",
+    "label": "Hoot 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Great_horned_owl_4.mp3",
+    "renamed": "owl_4.mp3",
+    "animal": "Owl",
+    "label": "Hoot 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Pig_1.mp3",
+    "renamed": "pig_1.mp3",
+    "animal": "Pig",
+    "label": "Oink 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Pig_2.mp3",
+    "renamed": "pig_2.mp3",
+    "animal": "Pig",
+    "label": "Oink 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Pig_3.mp3",
+    "renamed": "pig_3.mp3",
+    "animal": "Pig",
+    "label": "Oink 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Pig_4.mp3",
+    "renamed": "pig_4.mp3",
+    "animal": "Pig",
+    "label": "Oink 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rat_1.mp3",
+    "renamed": "rat_1.mp3",
+    "animal": "Rat",
+    "label": "Squeak 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rat_2.mp3",
+    "renamed": "rat_2.mp3",
+    "animal": "Rat",
+    "label": "Squeak 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rat_3.mp3",
+    "renamed": "rat_3.mp3",
+    "animal": "Rat",
+    "label": "Squeak 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rat_4.mp3",
+    "renamed": "rat_4.mp3",
+    "animal": "Rat",
+    "label": "Squeak 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rattlesnake_1.mp3",
+    "renamed": "rattlesnake_1.mp3",
+    "animal": "Rattlesnake",
+    "label": "Rattle 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rattlesnake_2.mp3",
+    "renamed": "rattlesnake_2.mp3",
+    "animal": "Rattlesnake",
+    "label": "Rattle 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rattlesnake_3.mp3",
+    "renamed": "rattlesnake_3.mp3",
+    "animal": "Rattlesnake",
+    "label": "Rattle 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rattlesnake_4.mp3",
+    "renamed": "rattlesnake_4.mp3",
+    "animal": "Rattlesnake",
+    "label": "Rattle 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rhinoceros_1.mp3",
+    "renamed": "rhinoceros_1.mp3",
+    "animal": "Rhinoceros",
+    "label": "Snort 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rhinoceros_2.mp3",
+    "renamed": "rhinoceros_2.mp3",
+    "animal": "Rhinoceros",
+    "label": "Snort 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rhinoceros_3.mp3",
+    "renamed": "rhinoceros_3.mp3",
+    "animal": "Rhinoceros",
+    "label": "Snort 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rhinoceros_4.mp3",
+    "renamed": "rhinoceros_4.mp3",
+    "animal": "Rhinoceros",
+    "label": "Snort 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "American_robin_1.mp3",
+    "renamed": "robin_1.mp3",
+    "animal": "Robin",
+    "label": "Chirp 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "American_robin_2.mp3",
+    "renamed": "robin_2.mp3",
+    "animal": "Robin",
+    "label": "Chirp 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "American_robin_3.mp3",
+    "renamed": "robin_3.mp3",
+    "animal": "Robin",
+    "label": "Chirp 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "American_robin_4.mp3",
+    "renamed": "robin_4.mp3",
+    "animal": "Robin",
+    "label": "Chirp 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rooster_1.mp3",
+    "renamed": "rooster_1.mp3",
+    "animal": "Rooster",
+    "label": "Crow 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rooster_2.mp3",
+    "renamed": "rooster_2.mp3",
+    "animal": "Rooster",
+    "label": "Crow 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rooster_3.mp3",
+    "renamed": "rooster_3.mp3",
+    "animal": "Rooster",
+    "label": "Crow 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Rooster_4.mp3",
+    "renamed": "rooster_4.mp3",
+    "animal": "Rooster",
+    "label": "Crow 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Shark_1.mp3",
+    "renamed": "shark_1.mp3",
+    "animal": "Shark",
+    "label": "Water swish 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Shark_2.mp3",
+    "renamed": "shark_2.mp3",
+    "animal": "Shark",
+    "label": "Water swish 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Shark_3.mp3",
+    "renamed": "shark_3.mp3",
+    "animal": "Shark",
+    "label": "Water swish 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Shark_4.mp3",
+    "renamed": "shark_4.mp3",
+    "animal": "Shark",
+    "label": "Water swish 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Sheep_1.mp3",
+    "renamed": "sheep_1.mp3",
+    "animal": "Sheep",
+    "label": "Baa 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Sheep_2.mp3",
+    "renamed": "sheep_2.mp3",
+    "animal": "Sheep",
+    "label": "Baa 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Sheep_3.mp3",
+    "renamed": "sheep_3.mp3",
+    "animal": "Sheep",
+    "label": "Baa 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Sheep_4.mp3",
+    "renamed": "sheep_4.mp3",
+    "animal": "Sheep",
+    "label": "Baa 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Mute_swan_1.mp3",
+    "renamed": "swan_1.mp3",
+    "animal": "Swan",
+    "label": "Honk 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Mute_swan_2.mp3",
+    "renamed": "swan_2.mp3",
+    "animal": "Swan",
+    "label": "Honk 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Mute_swan_3.mp3",
+    "renamed": "swan_3.mp3",
+    "animal": "Swan",
+    "label": "Honk 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Mute_swan_4.mp3",
+    "renamed": "swan_4.mp3",
+    "animal": "Swan",
+    "label": "Honk 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Bengal_tiger_1.mp3",
+    "renamed": "tiger_1.mp3",
+    "animal": "Tiger",
+    "label": "Growl 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Bengal_tiger_2.mp3",
+    "renamed": "tiger_2.mp3",
+    "animal": "Tiger",
+    "label": "Growl 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Bengal_tiger_3.mp3",
+    "renamed": "tiger_3.mp3",
+    "animal": "Tiger",
+    "label": "Growl 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Bengal_tiger_4.mp3",
+    "renamed": "tiger_4.mp3",
+    "animal": "Tiger",
+    "label": "Growl 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Wild_turkey_1.mp3",
+    "renamed": "turkey_1.mp3",
+    "animal": "Turkey",
+    "label": "Gobble 1",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Wild_turkey_2.mp3",
+    "renamed": "turkey_2.mp3",
+    "animal": "Turkey",
+    "label": "Gobble 2",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Wild_turkey_3.mp3",
+    "renamed": "turkey_3.mp3",
+    "animal": "Turkey",
+    "label": "Gobble 3",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Wild_turkey_4.mp3",
+    "renamed": "turkey_4.mp3",
+    "animal": "Turkey",
+    "label": "Gobble 4",
+    "kind": "Supplied audio",
+    "durationMs": 3024
+  },
+  {
+    "original": "Gray_wolf_1.mp3",
+    "renamed": "wolf_1.mp3",
+    "animal": "Wolf",
+    "label": "Howl 1",
+    "kind": "Supplied audio",
+    "durationMs": 4032
+  },
+  {
+    "original": "Gray_wolf_2.mp3",
+    "renamed": "wolf_2.mp3",
+    "animal": "Wolf",
+    "label": "Howl 2",
+    "kind": "Supplied audio",
+    "durationMs": 4032
+  },
+  {
+    "original": "Gray_wolf_3.mp3",
+    "renamed": "wolf_3.mp3",
+    "animal": "Wolf",
+    "label": "Howl 3",
+    "kind": "Supplied audio",
+    "durationMs": 4032
+  },
+  {
+    "original": "Gray_wolf_4.mp3",
+    "renamed": "wolf_4.mp3",
+    "animal": "Wolf",
+    "label": "Howl 4",
+    "kind": "Supplied audio",
+    "durationMs": 4032
+  },
+  {
+    "original": "Tibetan_yak_1.mp3",
+    "renamed": "yak_1.mp3",
+    "animal": "Yak",
+    "label": "Grunt 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Tibetan_yak_2.mp3",
+    "renamed": "yak_2.mp3",
+    "animal": "Yak",
+    "label": "Grunt 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Tibetan_yak_3.mp3",
+    "renamed": "yak_3.mp3",
+    "animal": "Yak",
+    "label": "Grunt 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Tibetan_yak_4.mp3",
+    "renamed": "yak_4.mp3",
+    "animal": "Yak",
+    "label": "Grunt 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Zebra_1.mp3",
+    "renamed": "zebra_1.mp3",
+    "animal": "Zebra",
+    "label": "Bray 1",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Zebra_2.mp3",
+    "renamed": "zebra_2.mp3",
+    "animal": "Zebra",
+    "label": "Bray 2",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Zebra_3.mp3",
+    "renamed": "zebra_3.mp3",
+    "animal": "Zebra",
+    "label": "Bray 3",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  },
+  {
+    "original": "Zebra_4.mp3",
+    "renamed": "zebra_4.mp3",
+    "animal": "Zebra",
+    "label": "Bray 4",
+    "kind": "Supplied audio",
+    "durationMs": 2040
+  }
+]

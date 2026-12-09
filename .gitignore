@@ -1,0 +1,50 @@
+# Gradle and Kotlin caches; build outputs from every module
+.gradle/
+.kotlin/
+**/build/
+
+# Machine-specific Android SDK settings
+local.properties
+
+# Android Studio / IntelliJ and local editor settings
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Android native build artifacts and profiler captures
+.externalNativeBuild/
+.cxx/
+captures/
+*.hprof
+
+# Generated application packages
+*.apk
+*.aab
+*.ap_
+
+# Signing keys and local credentials
+*.jks
+*.keystore
+keystore.properties
+key.properties
+signing.properties
+secrets.properties
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# OS metadata and temporary editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+*.swp
+*.swo
+
+# Local logs
+*.log
+
+# Keep Gradle wrapper files, source assets, and documentation tracked.
