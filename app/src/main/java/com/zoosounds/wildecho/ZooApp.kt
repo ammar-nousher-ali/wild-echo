@@ -134,6 +134,7 @@ fun ZooApp() {
                     onTapAnimalCue = { storyViewModel.onAnimalActionTapped() },
                     onToggleAutoPlayCues = { storyViewModel.toggleAutoPlayCues(it) },
                     onToggleAmbientBed = { storyViewModel.toggleAmbientBed(it) },
+                    onSelectNarrationStyle = { storyViewModel.selectNarrationStyle(it) },
                     onSelectSleepTimer = { storyViewModel.selectSleepTimer(it) },
                 )
 

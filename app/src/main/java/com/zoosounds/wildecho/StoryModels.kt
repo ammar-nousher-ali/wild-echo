@@ -20,6 +20,17 @@ enum class SleepTimerOption(val label: String, val minutes: Int) {
     END_OF_STORY("End of Story", -2),
 }
 
+enum class NarrationStyle(
+    val label: String,
+    val speechRate: Float,
+    val pitch: Float,
+    val sentencePauseMs: Long,
+) {
+    STORYTELLER("Storyteller", speechRate = 0.76f, pitch = 0.92f, sentencePauseMs = 550L),
+    EXTRA_SLOW("Extra Slow", speechRate = 0.66f, pitch = 0.88f, sentencePauseMs = 750L),
+    CLASSIC("Classic", speechRate = 0.90f, pitch = 0.98f, sentencePauseMs = 350L),
+}
+
 data class StorySegment(
     val segmentId: String,
     val narrationAudioRes: String?,

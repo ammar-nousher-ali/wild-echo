@@ -43,6 +43,8 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -85,6 +87,7 @@ fun StoryPlayerScreen(
     onTapAnimalCue: () -> Unit,
     onToggleAutoPlayCues: (Boolean) -> Unit,
     onToggleAmbientBed: (Boolean) -> Unit,
+    onSelectNarrationStyle: (NarrationStyle) -> Unit,
     onSelectSleepTimer: (SleepTimerOption) -> Unit,
 ) {
     val story = state.activeStory ?: return
@@ -419,6 +422,39 @@ fun StoryPlayerScreen(
                         onCheckedChange = onToggleAutoPlayCues,
                         modifier = Modifier.semantics { contentDescription = "Auto-Play Cues" },
                     )
+                }
+
+                HorizontalDivider(
+                    modifier = Modifier.padding(vertical = 10.dp),
+                    color = Color(0xFFE4E4D8),
+                )
+
+                Text(
+                    text = "Storyteller voice pace",
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 14.sp,
+                    color = Ink,
+                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    NarrationStyle.entries.forEach { style ->
+                        val isSelected = state.narrationStyle == style
+                        FilterChip(
+                            selected = isSelected,
+                            onClick = { onSelectNarrationStyle(style) },
+                            label = { Text(style.label, fontSize = 12.sp) },
+                            shape = RoundedCornerShape(20.dp),
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = Forest,
+                                selectedLabelColor = Color.White,
+                                containerColor = Cream,
+                            ),
+                        )
+                    }
                 }
 
                 if (story.isLongTale && !story.ambientSoundscape.isNullOrBlank()) {

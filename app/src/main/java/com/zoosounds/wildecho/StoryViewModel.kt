@@ -23,6 +23,7 @@ data class StoryUiState(
     val animalCuePlaying: Boolean = false,
     val autoPlayCues: Boolean = false,
     val ambientEnabled: Boolean = true,
+    val narrationStyle: NarrationStyle = NarrationStyle.STORYTELLER,
     val storyCompleted: Boolean = false,
     val sleepTimerOption: SleepTimerOption = SleepTimerOption.OFF,
     val sleepTimerRemainingSec: Int = 0,
@@ -267,6 +268,15 @@ class StoryViewModel(application: Application) : AndroidViewModel(application) {
             audioController.startAmbientBed(story.ambientSoundscape)
         } else {
             audioController.stopAmbientBed()
+        }
+    }
+
+    fun selectNarrationStyle(style: NarrationStyle) {
+        _uiState.update { it.copy(narrationStyle = style) }
+        audioController.setNarrationStyle(style)
+        // Restart current sentence/segment cleanly if currently narrating so the new pace applies right away.
+        if (_uiState.value.isPlaying && !_uiState.value.waitingForAnimalTap && !_uiState.value.animalCuePlaying) {
+            playCurrentSegment()
         }
     }
 

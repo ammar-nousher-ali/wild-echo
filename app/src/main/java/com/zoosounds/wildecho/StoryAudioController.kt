@@ -5,17 +5,21 @@ import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.media.MediaPlayer
+import android.media.PlaybackParams
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import android.speech.tts.Voice
 import java.util.Locale
 
 /**
  * Dual-track audio controller for bedtime stories:
- * - Track 1: Story narration via MediaPlayer (or calm TextToSpeech fallback when no narration file is bundled).
+ * - Track 1: Story narration via MediaPlayer (or slow, steady storyteller TextToSpeech with
+ *   sentence-level breathing pauses when no narration MP3 is bundled).
  * - Track 2: Synchronized interactive animal sound cue from res/raw.
+ * - Ambient Bed: Continuous low-volume procedural nature soundscape.
  */
 class StoryAudioController(
     private val context: Context,
@@ -49,17 +53,29 @@ class StoryAudioController(
     private var fallbackTimer: Runnable? = null
 
     private var masterVolume = 1f
+    private var narrationStyle = NarrationStyle.STORYTELLER
     private var usingTtsForCurrentSegment = false
 
     init {
         tts = TextToSpeech(context.applicationContext) { status ->
             ttsReady = status == TextToSpeech.SUCCESS
             if (ttsReady) {
-                tts?.language = Locale.US
-                tts?.setSpeechRate(0.85f)
-                tts?.setPitch(0.95f)
+                configureStorytellerVoice(tts)
                 pendingTtsAction?.invoke()
                 pendingTtsAction = null
+            }
+        }
+    }
+
+    fun setNarrationStyle(style: NarrationStyle) {
+        narrationStyle = style
+        tts?.let {
+            it.setSpeechRate(style.speechRate)
+            it.setPitch(style.pitch)
+        }
+        narrationPlayer?.let { player ->
+            runCatching {
+                player.playbackParams = PlaybackParams().setSpeed(style.speechRate.coerceIn(0.6f, 1.0f))
             }
         }
     }
@@ -80,6 +96,9 @@ class StoryAudioController(
             usingTtsForCurrentSegment = false
             narrationPlayer = MediaPlayer.create(context, narrationResId)?.apply {
                 setVolume(masterVolume, masterVolume)
+                runCatching {
+                    playbackParams = PlaybackParams().setSpeed(narrationStyle.speechRate.coerceIn(0.6f, 1.0f))
+                }
                 setOnCompletionListener {
                     mainHandler.post(onComplete)
                 }
@@ -88,30 +107,49 @@ class StoryAudioController(
             if (narrationPlayer != null) return
         }
 
-        // Calm TextToSpeech fallback so stories narrate out loud even before MP3 narration is bundled.
+        // Slow, steady storyteller TextToSpeech with gentle pauses between sentences.
         usingTtsForCurrentSegment = true
         val speakNow: () -> Unit = {
             val engine = tts
             if (ttsReady && engine != null) {
+                engine.setSpeechRate(narrationStyle.speechRate)
+                engine.setPitch(narrationStyle.pitch)
+
+                val sentences = splitIntoStorySentences(subtitleText)
+                val finalUtteranceId = "${utteranceId}_end"
+
                 engine.setOnUtteranceProgressListener(
                     object : UtteranceProgressListener() {
                         override fun onStart(id: String?) = Unit
                         override fun onDone(id: String?) {
-                            if (id == utteranceId) mainHandler.post(onComplete)
+                            if (id == finalUtteranceId) mainHandler.post(onComplete)
                         }
 
                         @Deprecated("Deprecated in Android API")
                         override fun onError(id: String?) {
-                            if (id == utteranceId) mainHandler.post(onComplete)
+                            if (id == finalUtteranceId) mainHandler.post(onComplete)
                         }
                     },
                 )
+
                 val params = Bundle().apply {
                     putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, masterVolume)
                 }
-                engine.speak(subtitleText, TextToSpeech.QUEUE_FLUSH, params, utteranceId)
+
+                sentences.forEachIndexed { index, sentence ->
+                    val isLast = index == sentences.lastIndex
+                    val queueMode = if (index == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
+                    val id = if (isLast) finalUtteranceId else "${utteranceId}_s$index"
+                    engine.speak(sentence, queueMode, params, id)
+                    if (!isLast && narrationStyle.sentencePauseMs > 0L) {
+                        engine.playSilentUtterance(
+                            narrationStyle.sentencePauseMs,
+                            TextToSpeech.QUEUE_ADD,
+                            "${utteranceId}_p$index",
+                        )
+                    }
+                }
             } else {
-                // Silent read-along timer fallback if TTS is unavailable on the device.
                 val runnable = Runnable { onComplete() }
                 fallbackTimer = runnable
                 mainHandler.postDelayed(runnable, fallbackDurationMs.coerceAtLeast(3000L))
@@ -146,7 +184,6 @@ class StoryAudioController(
             onComplete()
             return
         }
-        // Gently duck narration while the animal voice plays.
         narrationPlayer?.setVolume(masterVolume * 0.35f, masterVolume * 0.35f)
         animalCuePlayer = MediaPlayer.create(context, soundResId)?.apply {
             setVolume(masterVolume, masterVolume)
@@ -224,6 +261,26 @@ class StoryAudioController(
         ttsReady = false
     }
 
+    private fun configureStorytellerVoice(engine: TextToSpeech?) {
+        engine ?: return
+        engine.language = Locale.US
+        // Pick the highest-quality local English voice available on the device for warmer narration.
+        val preferredVoice = runCatching {
+            engine.voices
+                ?.filter { !it.isNetworkConnectionRequired && it.locale.language == "en" }
+                ?.sortedWith(
+                    compareByDescending<Voice> { it.locale.country == "US" || it.locale.country == "GB" }
+                        .thenByDescending { it.quality },
+                )
+                ?.firstOrNull()
+        }.getOrNull()
+        if (preferredVoice != null) {
+            engine.voice = preferredVoice
+        }
+        engine.setSpeechRate(narrationStyle.speechRate)
+        engine.setPitch(narrationStyle.pitch)
+    }
+
     private fun stopNarration() {
         cancelFallbackTimer()
         pendingTtsAction = null
@@ -242,3 +299,10 @@ class StoryAudioController(
         fallbackTimer = null
     }
 }
+
+internal fun splitIntoStorySentences(text: String): List<String> =
+    text.trim()
+        .split(Regex("(?<=[.!?])\\s+"))
+        .map { it.trim() }
+        .filter { it.isNotEmpty() }
+        .ifEmpty { listOf(text) }
