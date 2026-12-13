@@ -23,6 +23,7 @@ import androidx.compose.material.icons.rounded.Forest
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Hearing
 import androidx.compose.material.icons.rounded.PersonOutline
+import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledIconButton
@@ -47,6 +48,7 @@ fun PlayHubScreen(
     isProUnlocked: Boolean,
     onOpenSoundMemory: () -> Unit,
     onOpenHabitatSorter: () -> Unit,
+    onOpenHideAndSeek: () -> Unit,
     onOpenSoundQuiz: () -> Unit,
     onOpenProfile: () -> Unit,
 ) {
@@ -117,6 +119,18 @@ fun PlayHubScreen(
             icon = Icons.Rounded.Forest,
             previewAnimals = listOf("Cow", "Monkey", "Humpback Whale"),
             onClick = onOpenHabitatSorter,
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        MiniGameCard(
+            badgeText = if (isProUnlocked) "3 Scenes Unlocked" else "Free Meadow · Pro Jungle & Reef",
+            title = "Who's Hiding?",
+            subtitle = "Listen for a hidden voice, watch the gentle rustle, and peek behind 3 spots.",
+            containerColor = Color(0xFFF4DFD2),
+            icon = Icons.Rounded.Visibility,
+            previewAnimals = listOf("Leopard", "Sheep", "Otter"),
+            onClick = onOpenHideAndSeek,
         )
 
         Spacer(Modifier.height(16.dp))

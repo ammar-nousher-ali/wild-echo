@@ -7,6 +7,7 @@ import com.noustudio.wildecho.audio.SoundEngine
 import com.noustudio.wildecho.audio.StoryAudioController
 import com.noustudio.wildecho.data.ExplorerProgressStore
 import com.noustudio.wildecho.data.HabitatSorterMode
+import com.noustudio.wildecho.data.HideAndSeekScene
 import com.noustudio.wildecho.data.MemoryDifficulty
 import com.noustudio.wildecho.data.ProEntitlementRepository
 import com.noustudio.wildecho.data.QuizDifficulty
@@ -15,6 +16,7 @@ import com.noustudio.wildecho.data.StoryBookmarkStore
 import com.noustudio.wildecho.data.StoryRepository
 import com.noustudio.wildecho.data.animals
 import com.noustudio.wildecho.viewmodel.HabitatSorterViewModel
+import com.noustudio.wildecho.viewmodel.HideAndSeekViewModel
 import com.noustudio.wildecho.viewmodel.SoundMemoryViewModel
 import com.noustudio.wildecho.viewmodel.StoryViewModel
 import androidx.compose.foundation.layout.*
@@ -66,6 +68,8 @@ fun ZooApp() {
     val memoryState by memoryViewModel.uiState.collectAsState()
     val habitatViewModel: HabitatSorterViewModel = viewModel()
     val habitatState by habitatViewModel.uiState.collectAsState()
+    val hideAndSeekViewModel: HideAndSeekViewModel = viewModel()
+    val hideAndSeekState by hideAndSeekViewModel.uiState.collectAsState()
     val audio = remember {
         SoundEngine(context).apply {
             volume = prefs.getFloat("volume", .8f); loop = prefs.getBoolean("loop", false)
@@ -290,6 +294,40 @@ fun ZooApp() {
                     },
                 )
 
+                tab == 3 && activeMiniGame == "hide_and_seek" -> HideAndSeekScreen(
+                    state = hideAndSeekState,
+                    audio = audio,
+                    isProUnlocked = storyState.isProUnlocked,
+                    onSelectScene = { scene ->
+                        audio.stop()
+                        if (scene.isPro && !storyState.isProUnlocked) {
+                            pendingProFeatureTitle = "Who's Hiding? · ${scene.label}"
+                        } else {
+                            hideAndSeekViewModel.startScene(scene)
+                        }
+                    },
+                    onPlayClue = { animal -> audio.play(animal) },
+                    onReplayClueClick = { hideAndSeekViewModel.replayClue() },
+                    onSpotTapped = { index ->
+                        hideAndSeekViewModel.onSpotTapped(
+                            spotIndex = index,
+                            onPlayAnimalSound = { animal -> audio.play(animal) },
+                        )
+                    },
+                    onNextRound = {
+                        audio.stop()
+                        hideAndSeekViewModel.nextRound()
+                    },
+                    onPlayAgain = {
+                        audio.stop()
+                        hideAndSeekViewModel.startScene(hideAndSeekState.scene)
+                    },
+                    onBack = {
+                        audio.stop()
+                        activeMiniGame = null
+                    },
+                )
+
                 tab == 3 && activeMiniGame == "quiz" -> QuizScreen(
                     audio = audio,
                     onQuizCompleted = { score, _, mode, difficulty ->
@@ -318,6 +356,11 @@ fun ZooApp() {
                         audio.stop()
                         habitatViewModel.startMode(HabitatSorterMode.STANDARD)
                         activeMiniGame = "habitat"
+                    },
+                    onOpenHideAndSeek = {
+                        audio.stop()
+                        hideAndSeekViewModel.startScene(HideAndSeekScene.SUNNY_MEADOW)
+                        activeMiniGame = "hide_and_seek"
                     },
                     onOpenSoundQuiz = {
                         audio.stop()
