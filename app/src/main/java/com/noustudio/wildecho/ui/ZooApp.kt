@@ -6,6 +6,7 @@ import com.noustudio.wildecho.audio.AndroidStoryNotificationController
 import com.noustudio.wildecho.audio.SoundEngine
 import com.noustudio.wildecho.audio.StoryAudioController
 import com.noustudio.wildecho.data.ExplorerProgressStore
+import com.noustudio.wildecho.data.HabitatSorterMode
 import com.noustudio.wildecho.data.MemoryDifficulty
 import com.noustudio.wildecho.data.ProEntitlementRepository
 import com.noustudio.wildecho.data.QuizDifficulty
@@ -13,6 +14,7 @@ import com.noustudio.wildecho.data.QuizMode
 import com.noustudio.wildecho.data.StoryBookmarkStore
 import com.noustudio.wildecho.data.StoryRepository
 import com.noustudio.wildecho.data.animals
+import com.noustudio.wildecho.viewmodel.HabitatSorterViewModel
 import com.noustudio.wildecho.viewmodel.SoundMemoryViewModel
 import com.noustudio.wildecho.viewmodel.StoryViewModel
 import androidx.compose.foundation.layout.*
@@ -62,6 +64,8 @@ fun ZooApp() {
     val storyState by storyViewModel.uiState.collectAsState()
     val memoryViewModel: SoundMemoryViewModel = viewModel()
     val memoryState by memoryViewModel.uiState.collectAsState()
+    val habitatViewModel: HabitatSorterViewModel = viewModel()
+    val habitatState by habitatViewModel.uiState.collectAsState()
     val audio = remember {
         SoundEngine(context).apply {
             volume = prefs.getFloat("volume", .8f); loop = prefs.getBoolean("loop", false)
@@ -249,6 +253,43 @@ fun ZooApp() {
                     },
                 )
 
+                tab == 3 && activeMiniGame == "habitat" -> HabitatSorterScreen(
+                    state = habitatState,
+                    audio = audio,
+                    isProUnlocked = storyState.isProUnlocked,
+                    onSelectMode = { mode ->
+                        audio.stop()
+                        if (mode.isPro && !storyState.isProUnlocked) {
+                            pendingProFeatureTitle = "Habitat Sorter · Endless Safari Mode"
+                        } else {
+                            habitatViewModel.startMode(mode)
+                        }
+                    },
+                    onReplaySound = { animal -> audio.play(animal) },
+                    onSubmitHabitat = { habitat ->
+                        habitatViewModel.submitHabitat(
+                            chosen = habitat,
+                            onPlayAnimalSound = { animal -> audio.play(animal) },
+                        )
+                    },
+                    onPlayAnotherRound = {
+                        audio.stop()
+                        habitatViewModel.startMode(habitatState.mode)
+                    },
+                    onStartEndlessMode = {
+                        audio.stop()
+                        if (storyState.isProUnlocked) {
+                            habitatViewModel.startMode(HabitatSorterMode.ENDLESS_STREAK)
+                        } else {
+                            pendingProFeatureTitle = "Habitat Sorter · Endless Safari Mode"
+                        }
+                    },
+                    onBack = {
+                        audio.stop()
+                        activeMiniGame = null
+                    },
+                )
+
                 tab == 3 && activeMiniGame == "quiz" -> QuizScreen(
                     audio = audio,
                     onQuizCompleted = { score, _, mode, difficulty ->
@@ -272,6 +313,11 @@ fun ZooApp() {
                         audio.stop()
                         memoryViewModel.startNewGame(MemoryDifficulty.EASY)
                         activeMiniGame = "memory"
+                    },
+                    onOpenHabitatSorter = {
+                        audio.stop()
+                        habitatViewModel.startMode(HabitatSorterMode.STANDARD)
+                        activeMiniGame = "habitat"
                     },
                     onOpenSoundQuiz = {
                         audio.stop()

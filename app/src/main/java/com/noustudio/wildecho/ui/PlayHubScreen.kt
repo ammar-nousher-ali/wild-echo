@@ -19,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Extension
+import androidx.compose.material.icons.rounded.Forest
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Hearing
 import androidx.compose.material.icons.rounded.PersonOutline
@@ -45,6 +46,7 @@ import androidx.compose.ui.unit.sp
 fun PlayHubScreen(
     isProUnlocked: Boolean,
     onOpenSoundMemory: () -> Unit,
+    onOpenHabitatSorter: () -> Unit,
     onOpenSoundQuiz: () -> Unit,
     onOpenProfile: () -> Unit,
 ) {
@@ -103,6 +105,18 @@ fun PlayHubScreen(
             icon = Icons.Rounded.GridView,
             previewAnimals = listOf("Lion", "Elephant", "Owl"),
             onClick = onOpenSoundMemory,
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        MiniGameCard(
+            badgeText = if (isProUnlocked) "8-Animal & Endless Unlocked" else "Free Round · Pro Endless",
+            title = "Habitat Sorter",
+            subtitle = "Drag or tap each animal home to the Farm, Jungle, or Ocean.",
+            containerColor = Color(0xFFD7EBEF),
+            icon = Icons.Rounded.Forest,
+            previewAnimals = listOf("Cow", "Monkey", "Humpback Whale"),
+            onClick = onOpenHabitatSorter,
         )
 
         Spacer(Modifier.height(16.dp))
