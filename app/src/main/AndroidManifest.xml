@@ -24,7 +24,7 @@
         </activity>
 
         <service
-            android:name=".StoryPlaybackService"
+            android:name=".audio.StoryPlaybackService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
     </application>

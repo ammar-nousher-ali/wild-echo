@@ -1,5 +1,8 @@
 package com.noustudio.wildecho
 
+import com.noustudio.wildecho.data.StoryBookmark
+import com.noustudio.wildecho.data.parseStoriesJson
+import com.noustudio.wildecho.ui.generateParentalChallenge
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

@@ -1,5 +1,10 @@
 package com.noustudio.wildecho
 
+import com.noustudio.wildecho.data.MemoryCardKind
+import com.noustudio.wildecho.data.MemoryDifficulty
+import com.noustudio.wildecho.data.clipsFor
+import com.noustudio.wildecho.data.generateMemoryDeck
+import com.noustudio.wildecho.viewmodel.SoundMemoryViewModel
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

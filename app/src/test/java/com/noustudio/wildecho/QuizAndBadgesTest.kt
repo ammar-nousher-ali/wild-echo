@@ -1,5 +1,13 @@
 package com.noustudio.wildecho
 
+import com.noustudio.wildecho.data.ExplorerProgress
+import com.noustudio.wildecho.data.QuizDifficulty
+import com.noustudio.wildecho.data.QuizHabitat
+import com.noustudio.wildecho.data.QuizMode
+import com.noustudio.wildecho.data.clipsFor
+import com.noustudio.wildecho.data.evaluateBadges
+import com.noustudio.wildecho.data.generateQuizQuestions
+import com.noustudio.wildecho.data.playableAnimalsIn
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
