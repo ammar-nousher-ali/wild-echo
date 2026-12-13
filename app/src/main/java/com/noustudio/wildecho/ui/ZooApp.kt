@@ -14,6 +14,7 @@ import com.noustudio.wildecho.data.NightExpedition
 import com.noustudio.wildecho.data.ProEntitlementRepository
 import com.noustudio.wildecho.data.QuizDifficulty
 import com.noustudio.wildecho.data.QuizMode
+import com.noustudio.wildecho.data.SpeciesInfoRepository
 import com.noustudio.wildecho.data.StoryBookmarkStore
 import com.noustudio.wildecho.data.StoryRepository
 import com.noustudio.wildecho.data.animals
@@ -48,6 +49,7 @@ fun ZooApp() {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("zoosounds", Context.MODE_PRIVATE) }
     val progressStore = remember { ExplorerProgressStore(prefs) }
+    val speciesInfoRepository = remember(context) { SpeciesInfoRepository(context.applicationContext) }
     var explorerProgress by remember { mutableStateOf(progressStore.load()) }
     val storyViewModel: StoryViewModel = viewModel(
         factory = remember(context) {
@@ -195,11 +197,18 @@ fun ZooApp() {
                 )
 
                 animal != null -> PlayerScreen(
-                    animal,
-                    audio,
-                    animal.name in favorites,
-                    { favorite(animal.name) },
-                    { selected = null })
+                    animal = animal,
+                    audio = audio,
+                    speciesInfo = remember(animal.name) { speciesInfoRepository.getInfoFor(animal) },
+                    isProUnlocked = storyState.isProUnlocked,
+                    saved = animal.name in favorites,
+                    favorite = { favorite(animal.name) },
+                    onUnlockProFact = {
+                        audio.stop()
+                        pendingProFeatureTitle = "Junior Field Guide · ${animal.name} Deep-Dive"
+                    },
+                    back = { selected = null },
+                )
 
                 tab == 0 -> HomeScreen(
                     favorites,

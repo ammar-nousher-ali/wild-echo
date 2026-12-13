@@ -1,7 +1,9 @@
 package com.noustudio.wildecho.ui
 
+import com.noustudio.wildecho.audio.FactReadAloudController
 import com.noustudio.wildecho.audio.SoundEngine
 import com.noustudio.wildecho.data.Animal
+import com.noustudio.wildecho.data.SpeciesInfo
 import com.noustudio.wildecho.data.clipsFor
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -33,11 +35,21 @@ import androidx.compose.ui.text.font.FontFamily
 fun PlayerScreen(
     animal: Animal,
     audio: SoundEngine,
+    speciesInfo: SpeciesInfo,
+    isProUnlocked: Boolean,
     saved: Boolean,
     favorite: () -> Unit,
+    onUnlockProFact: () -> Unit,
     back: () -> Unit
 ) {
     val context = LocalContext.current
+    val readAloud = remember(context) { FactReadAloudController(context) }
+    DisposableEffect(Unit) {
+        onDispose { readAloud.release() }
+    }
+    LaunchedEffect(animal.name) {
+        readAloud.stop()
+    }
     val clips = remember(animal.name) { clipsFor(animal) }
     var clipIndex by rememberSaveable(animal.name) { mutableIntStateOf(0) }
     val clip = clips.getOrNull(clipIndex)
@@ -198,7 +210,10 @@ fun PlayerScreen(
                     }
                     FilledIconButton(
                         enabled = clip != null,
-                        onClick = { audio.toggle(animal, clip) },
+                        onClick = {
+                            readAloud.stop()
+                            audio.toggle(animal, clip)
+                        },
                         modifier = Modifier.size(76.dp)
                     ) {
                         Icon(
@@ -241,31 +256,20 @@ fun PlayerScreen(
                 }
             }
         }
-        Surface(
-            color = Color(0xFFF5EBCB),
-            shape = RoundedCornerShape(22.dp),
-            modifier = Modifier.padding(top = 20.dp, bottom = 26.dp)
-        ) {
-            Row(Modifier.padding(20.dp)) {
-                Icon(
-                    Icons.Rounded.Lightbulb,
-                    null,
-                    tint = Color(0xFFA57B21)
-                ); Column(Modifier.padding(start = 14.dp)) {
-                Text(
-                    "Fun Fact",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp
-                ); Text(
-                animal.fact,
-                Modifier.padding(top = 6.dp),
-                fontSize = 14.sp,
-                lineHeight = 21.sp,
-                color = Ink
-            )
-            }
-            }
-        }
+        JuniorFieldGuideSection(
+            animalName = animal.name,
+            speciesInfo = speciesInfo,
+            isProUnlocked = isProUnlocked,
+            speakingCardIndex = readAloud.speakingCardIndex,
+            onToggleReadAloud = { cardIndex, text ->
+                if (audio.playing) audio.pause()
+                readAloud.toggleReadAloud(cardIndex, text)
+            },
+            onUnlockProFact = {
+                readAloud.stop()
+                onUnlockProFact()
+            },
+        )
     }
 }
 

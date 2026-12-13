@@ -1,0 +1,739 @@
+{
+  "African Grey Parrot": {
+    "animalClass": "Bird",
+    "region": "Central Africa",
+    "superpowerBadge": "Mimics 1,000+ human words",
+    "factCards": [
+      "African grey parrots have soft silver-grey feathers and a bright red tail.",
+      "They are super clever birds that love copying whistles, chimes, and friendly words.",
+      "They use their strong curved beaks to crack open tasty nuts and seeds.",
+      "Deep-dive: Scientists say African grey parrots can count objects and sort shapes and colors just like young kids!"
+    ]
+  },
+  "Alligator": {
+    "animalClass": "Reptile",
+    "region": "Warm Wetlands",
+    "superpowerBadge": "Glides silently like a log",
+    "factCards": [
+      "Alligators have long, muscular tails that swish side to side to help them swim.",
+      "They love sunbathing on warm riverbanks to stay cozy.",
+      "Mother alligators carry their tiny babies gently in their mouths to keep them safe.",
+      "Deep-dive: An alligator can grow up to 3,000 teeth over its lifetime because new ones grow in whenever old ones fall out!"
+    ]
+  },
+  "Alpaca": {
+    "animalClass": "Mammal",
+    "region": "Andes Mountains",
+    "superpowerBadge": "Cozy cloud-soft warm fleece",
+    "factCards": [
+      "Alpacas are fluffy, gentle animals that live high up in cool mountain meadows.",
+      "They hum softly to say hello to their friends and babies.",
+      "People spin their super soft fleece into warm sweaters and blankets.",
+      "Deep-dive: Alpacas have soft padded feet instead of hard hooves, which keeps delicate mountain grass healthy!"
+    ]
+  },
+  "Anteater": {
+    "animalClass": "Mammal",
+    "region": "Central & South America",
+    "superpowerBadge": "Two-foot sticky super tongue",
+    "factCards": [
+      "Anteaters have very long snouts and sticky tongues made for sipping up tiny ants.",
+      "They walk carefully on their front knuckles to keep their digging claws sharp.",
+      "A giant anteater uses its big bushy tail like a cozy blanket when it naps.",
+      "Deep-dive: Anteaters have no teeth at all\u2014their tongue flicks up to 150 times a minute to scoop up thousands of ants!"
+    ]
+  },
+  "Antelope": {
+    "animalClass": "Mammal",
+    "region": "African Savanna",
+    "superpowerBadge": "Leaps high over tall grass",
+    "factCards": [
+      "Antelopes are swift, graceful runners with slender legs and curved horns.",
+      "They travel together in big herds so many ears can listen for danger.",
+      "They nibble on fresh savanna grass, tender leaves, and juicy shoots.",
+      "Deep-dive: Some antelopes can spring ten feet straight into the air in a bouncy jump called pronking!"
+    ]
+  },
+  "Ape": {
+    "animalClass": "Mammal",
+    "region": "Tropical Forests",
+    "superpowerBadge": "Builds leafy treetop beds",
+    "factCards": [
+      "Apes are smart forest mammals that do not have tails, unlike most monkeys.",
+      "They use long, strong arms to swing gracefully between high branches.",
+      "Every evening, apes weave fresh leaves and twigs into a cozy sleeping nest.",
+      "Deep-dive: Apes share food, comfort their friends with hugs, and even use sticks as simple tools!"
+    ]
+  },
+  "Bat": {
+    "animalClass": "Mammal",
+    "region": "Forests & Caves",
+    "superpowerBadge": "Sees the dark with echoes",
+    "factCards": [
+      "Bats are the only mammals in the world that can truly fly through the sky.",
+      "They love hanging upside down in cozy caves or hollow trees while they sleep.",
+      "At twilight, bats flutter out to snack on mosquitoes or sweet forest fruit.",
+      "Deep-dive: Bats send out tiny squeaks and listen to the bouncing echoes\u2014a superpower called echolocation!"
+    ]
+  },
+  "Bee": {
+    "animalClass": "Insect / Arachnid",
+    "region": "Gardens & Meadows",
+    "superpowerBadge": "Dances to share flower maps",
+    "factCards": [
+      "Busy bees buzz from flower to flower collecting sweet nectar to make honey.",
+      "Fuzzy pollen sticks to their legs and helps new flowers and fruits grow.",
+      "Bees live together in neat six-sided honeycomb rooms inside their hive.",
+      "Deep-dive: Honeybees do a special waggle dance in the hive to tell their friends the exact direction of the best flowers!"
+    ]
+  },
+  "Bowhead Whale": {
+    "animalClass": "Marine Mammal",
+    "region": "Arctic & Oceans",
+    "superpowerBadge": "Breaks through thick sea ice",
+    "factCards": [
+      "Bowhead whales swim happily in chilly Arctic waters wrapped in a thick warm coat.",
+      "Instead of teeth, they have feathery plates called baleen to filter tiny sea snacks.",
+      "They sing deep, gentle songs that travel for miles beneath the frozen sea.",
+      "Deep-dive: Bowhead whales are among the longest-living mammals on Earth\u2014some can live for over 200 years!"
+    ]
+  },
+  "Buffalo": {
+    "animalClass": "Mammal",
+    "region": "Grasslands & Plains",
+    "superpowerBadge": "Strong herd protectors",
+    "factCards": [
+      "Buffalo are big, sturdy grazers with wide curved horns and thick coats.",
+      "They love cooling off by splashing in shallow mud puddles on sunny days.",
+      "Herd members stick close together to keep young calves safe and warm.",
+      "Deep-dive: Even though buffalo look heavy, they can gallop faster than a racing bicycle across open grasslands!"
+    ]
+  },
+  "Butterfly": {
+    "animalClass": "Insect / Arachnid",
+    "region": "Gardens & Meadows",
+    "superpowerBadge": "Tastes flowers with its feet",
+    "factCards": [
+      "Every butterfly starts its life as a tiny, hungry caterpillar munching leaves.",
+      "It curls inside a smooth chrysalis and emerges with colorful patterned wings.",
+      "Butterflies sip sweet nectar using a curled-up straw-like tongue.",
+      "Deep-dive: Butterflies have tiny taste sensors on their feet, so they know a flower is yummy the moment they land!"
+    ]
+  },
+  "Camel": {
+    "animalClass": "Mammal",
+    "region": "Sunny Deserts",
+    "superpowerBadge": "Sandstorm-proof double eyelashes",
+    "factCards": [
+      "Camels are desert travelers with wide padded feet that never sink in soft sand.",
+      "Their humps store energy-rich fat so they can walk long journeys happily.",
+      "When the wind blows, camels can close their nostrils to keep out dusty sand.",
+      "Deep-dive: Camels have two rows of extra-long eyelashes that act like built-in sunglasses in the bright desert!"
+    ]
+  },
+  "Cat": {
+    "animalClass": "Mammal",
+    "region": "Cozy Homes",
+    "superpowerBadge": "Always lands softly on paws",
+    "factCards": [
+      "Cats use their long whiskers to measure narrow spaces in the dark.",
+      "A happy cat makes a gentle vibrating purr when it curls up for a nap.",
+      "Soft padded paws let cats tiptoe almost silently across the floor.",
+      "Deep-dive: Cats have flexible spines and an inner balance superpower that helps them twist mid-air and land gently on their feet!"
+    ]
+  },
+  "Chicken": {
+    "animalClass": "Bird",
+    "region": "Backyard & Farm",
+    "superpowerBadge": "Speaks 20+ barnyard calls",
+    "factCards": [
+      "Chickens scratch the soft soil with their feet to discover seeds and bugs.",
+      "Mother hens keep their eggs warm and tuck fluffy baby chicks under their wings.",
+      "Instead of water baths, chickens love fluffing cool dust through their feathers.",
+      "Deep-dive: Mother hens actually cluck softly to their unhatched eggs, and the baby chicks peep right back from inside!"
+    ]
+  },
+  "Cow": {
+    "animalClass": "Mammal",
+    "region": "Backyard & Farm",
+    "superpowerBadge": "Remembers best farm friends",
+    "factCards": [
+      "Cows are peaceful meadow grazers that spend hours munching sweet green grass.",
+      "They have a wonderful sense of smell and can sniff out fresh clover far away.",
+      "Every cow has its own unique pattern of patches and spots.",
+      "Deep-dive: Cows form close friendships and feel happiest and calmest when grazing right next to their best friend!"
+    ]
+  },
+  "Crow": {
+    "animalClass": "Bird",
+    "region": "Forests & Parks",
+    "superpowerBadge": "Solves clever puzzles easily",
+    "factCards": [
+      "Crows are glossy black birds known for their loud, cheerful caw calls.",
+      "They belong to the clever corvid family along with ravens and jays.",
+      "Crows love collecting shiny pebbles and hiding snacks for later.",
+      "Deep-dive: Crows remember kind human faces for years and can even bend twigs into hooks to reach treats!"
+    ]
+  },
+  "Dinosaur": {
+    "animalClass": "Prehistoric",
+    "region": "Ancient Earth",
+    "superpowerBadge": "Ruled Earth for 165M years",
+    "factCards": [
+      "Dinosaurs roamed lush ancient forests and valleys millions of years ago.",
+      "Some dinosaurs were taller than a house, while others were as small as a chicken!",
+      "Scientists learn about dinosaurs by studying fossil bones and giant footprints.",
+      "Deep-dive: Because soft vocal cords don't fossilize, scientists think some dinosaurs boomed like giant birds or crocodilians!"
+    ]
+  },
+  "Dog": {
+    "animalClass": "Mammal",
+    "region": "Cozy Homes",
+    "superpowerBadge": "Super nose smells 10,000x better",
+    "factCards": [
+      "Dogs wag their tails to show excitement when they see their favorite people.",
+      "They explore the whole world with their damp, super-sensitive noses.",
+      "Just like human fingerprints, every dog's nose print is one of a kind.",
+      "Deep-dive: Dogs can hear soft sounds four times farther away than humans and even learn hundreds of spoken words!"
+    ]
+  },
+  "Dove": {
+    "animalClass": "Bird",
+    "region": "Gardens & Parks",
+    "superpowerBadge": "Always finds its way home",
+    "factCards": [
+      "Doves are gentle birds known for their soft, soothing coo-coo melodies.",
+      "They build tidy twig nests high in leafy trees and sunny ledges.",
+      "Doves sip water smoothly through their beaks without lifting their heads.",
+      "Deep-dive: Doves have a built-in compass sense that helps them navigate hundreds of miles straight back to their home!"
+    ]
+  },
+  "Duck": {
+    "animalClass": "Bird",
+    "region": "Ponds & Farms",
+    "superpowerBadge": "Waterproof feathers stay dry",
+    "factCards": [
+      "Ducks paddle effortlessly across calm ponds using their flat webbed feet.",
+      "Baby ducklings follow their mother in a neat little line everywhere she swims.",
+      "Ducks love tipping upside down in shallow water to nibble pond plants.",
+      "Deep-dive: Duck feathers have a natural waterproof oil coat so water rolls right off and keeps them warm underneath!"
+    ]
+  },
+  "Dunkleosteus": {
+    "animalClass": "Prehistoric",
+    "region": "Ancient Oceans",
+    "superpowerBadge": "Armored bony head shield",
+    "factCards": [
+      "Dunkleosteus was a giant armored fish that swam in ancient oceans before dinosaurs.",
+      "Instead of regular teeth, it had tough bony jaw plates that worked like shears.",
+      "Its head and shoulders were covered in thick protective armor plates.",
+      "Deep-dive: Scientists think Dunkleosteus could open its mouth in a blink to create a strong water suction pull!"
+    ]
+  },
+  "Elephant": {
+    "animalClass": "Mammal",
+    "region": "Africa & Asia",
+    "superpowerBadge": "40,000-muscle multi-tool trunk",
+    "factCards": [
+      "Elephants are the largest land animals and travel together in loving family herds.",
+      "They use their long trunks to breathe, smell, drink water, and hug each other.",
+      "Flapping their big broad ears acts like built-in fans on hot sunny days.",
+      "Deep-dive: Elephants can listen to deep rumbles from other herds miles away through the sensitive pads of their feet!"
+    ]
+  },
+  "Falcon": {
+    "animalClass": "Bird",
+    "region": "Cliffs & Skies",
+    "superpowerBadge": "Fastest animal on planet Earth",
+    "factCards": [
+      "Falcons have sleek pointed wings built for soaring high above cliffs and valleys.",
+      "Their sharp eyes can spot tiny movement from way up in the clouds.",
+      "They call out with a crisp, echoing screech as they glide on the wind.",
+      "Deep-dive: When a peregrine falcon dives through the sky, it can zoom faster than a high-speed bullet train\u2014over 200 mph!"
+    ]
+  },
+  "Ferret": {
+    "animalClass": "Mammal",
+    "region": "Cozy Homes",
+    "superpowerBadge": "Wiggles through tiny tunnels",
+    "factCards": [
+      "Ferrets have long, slinky bodies and love exploring cardboard tubes and blankets.",
+      "When ferrets feel extra playful, they make happy little chattering dook sounds.",
+      "They love curling up in dark hammocks for long, cozy naps.",
+      "Deep-dive: Ferrets are so flexible they can turn completely around inside a narrow tunnel just slightly wider than their nose!"
+    ]
+  },
+  "Frog": {
+    "animalClass": "Amphibian",
+    "region": "Ponds & Wetlands",
+    "superpowerBadge": "Leaps 20x its own body length",
+    "factCards": [
+      "Most frogs begin life as wiggly little tadpoles swimming in calm pond water.",
+      "Frogs puff out their throats like tiny balloons to sing evening croak songs.",
+      "Strong back legs let frogs spring gracefully from one lily pad to another.",
+      "Deep-dive: Frogs don't drink with their mouths\u2014they absorb cool fresh water right through their soft belly skin!"
+    ]
+  },
+  "Giraffe": {
+    "animalClass": "Mammal",
+    "region": "African Savanna",
+    "superpowerBadge": "Tallest animal with purple tongue",
+    "factCards": [
+      "Giraffes are the tallest land animals, reaching tasty leaves at the very tops of trees.",
+      "Every giraffe has its own unique patchwork of golden-brown spots.",
+      "Baby giraffes can stand up and walk just an hour after they are born!",
+      "Deep-dive: A giraffe's long tongue is dark purple to help protect it from getting sunburned while munching treetop leaves!"
+    ]
+  },
+  "Guinea Pig": {
+    "animalClass": "Mammal",
+    "region": "Cozy Homes",
+    "superpowerBadge": "Happy popcorn jumps for veggies",
+    "factCards": [
+      "Guinea pigs are friendly little pets that love crunchy carrots and leafy greens.",
+      "They greet their favorite people with cheerful squeaks and whistles called wheeks.",
+      "Guinea pigs love having cozy hideout tunnels and soft hay beds.",
+      "Deep-dive: When guinea pigs are super excited, they do cute little twists in the air called popcorning!"
+    ]
+  },
+  "Hedgehog": {
+    "animalClass": "Mammal",
+    "region": "Forests & Gardens",
+    "superpowerBadge": "Curls into a cozy spiky ball",
+    "factCards": [
+      "Hedgehogs are gentle night explorers that snuffle through fallen leaves for snacks.",
+      "Their soft-tipped spines are made of keratin\u2014the same material as our fingernails.",
+      "When startled, a hedgehog curls neatly into a snug, round protective ball.",
+      "Deep-dive: Hedgehogs are great swimmers and climbers, and can stroll over a mile every single night exploring gardens!"
+    ]
+  },
+  "Hippopotamus": {
+    "animalClass": "Mammal",
+    "region": "African Rivers",
+    "superpowerBadge": "Makes its own pink sunscreen",
+    "factCards": [
+      "Hippos spend sunny afternoons relaxing in cool rivers with just their noses peeking out.",
+      "At dusk, they stroll onto grassy riverbanks to enjoy a peaceful nighttime feast.",
+      "Hippos communicate with deep rumbles and grunts both above and underwater.",
+      "Deep-dive: Hippo skin makes a natural pinkish moisture that acts like built-in sunscreen and keeps their skin healthy!"
+    ]
+  },
+  "Horse": {
+    "animalClass": "Mammal",
+    "region": "Meadows & Farms",
+    "superpowerBadge": "Can snooze while standing up",
+    "factCards": [
+      "Horses are strong, gentle grazers that love galloping across wide green pastures.",
+      "They wiggle their expressive ears to listen in almost every direction at once.",
+      "Horses greet friends with soft nickers, whinnies, and happy neighs.",
+      "Deep-dive: Horses have a clever leg-locking trick that lets them take quick standing naps without ever falling over!"
+    ]
+  },
+  "Humpback Whale": {
+    "animalClass": "Marine Mammal",
+    "region": "Arctic & Oceans",
+    "superpowerBadge": "Sings ocean songs heard miles away",
+    "factCards": [
+      "Humpback whales have huge graceful pectoral fins as long as a small school bus.",
+      "They love leaping playfully out of the ocean waves in giant splashes.",
+      "They sing haunting, peaceful songs that echo for miles through deep blue water.",
+      "Deep-dive: Humpback whales work together to blow shimmering rings of bubbles\u2014called bubble nets\u2014to gather tiny fish!"
+    ]
+  },
+  "Hyena": {
+    "animalClass": "Mammal",
+    "region": "African Savanna",
+    "superpowerBadge": "Laughs & whoops across miles",
+    "factCards": [
+      "Spotted hyenas live in big, cooperative family groups called clans.",
+      "They talk to each other across the night savanna with echoing whoops and giggles.",
+      "Hyenas are super playful and love splashing in shallow water holes.",
+      "Deep-dive: A spotted hyena's whoop call is so clear it can travel more than three miles across the quiet savanna!"
+    ]
+  },
+  "Komodo Dragon": {
+    "animalClass": "Reptile",
+    "region": "Indonesian Islands",
+    "superpowerBadge": "Smells with its forked tongue",
+    "factCards": [
+      "Komodo dragons are the largest living lizards in the whole world.",
+      "They live on warm, sunny tropical islands with sandy beaches and rocky hills.",
+      "Young Komodo dragons are great climbers and spend lots of time safe in trees.",
+      "Deep-dive: Just like snakes, Komodo dragons flick their yellow forked tongues to taste scents carried on the breeze!"
+    ]
+  },
+  "Leopard": {
+    "animalClass": "Mammal",
+    "region": "Africa & Asia",
+    "superpowerBadge": "Climbs tall trees with ease",
+    "factCards": [
+      "Leopards have golden coats decorated with rose-shaped spots called rosettes.",
+      "Their spots help them blend softly into dappled sunlight and leafy shadows.",
+      "Leopards love stretching out on high tree branches for peaceful afternoon naps.",
+      "Deep-dive: Leopards are so strong they can climb straight up a tall tree trunk even while carrying their lunch!"
+    ]
+  },
+  "Lion": {
+    "animalClass": "Mammal",
+    "region": "African Savanna",
+    "superpowerBadge": "Roar echoes five miles away",
+    "factCards": [
+      "Lions are the only big cats that live together in cozy family groups called prides.",
+      "Male lions grow big fluffy manes around their faces as they grow up.",
+      "Lions love taking long, sunny naps\u2014sometimes up to 20 hours a day!",
+      "Deep-dive: A lion's mighty roar can be heard five miles away, helping pride family members find each other at sunset!"
+    ]
+  },
+  "Lizard": {
+    "animalClass": "Reptile",
+    "region": "Warm Forests & Deserts",
+    "superpowerBadge": "Basks in sun for energy",
+    "factCards": [
+      "Lizards are quick reptiles with smooth or bumpy scaly skin in many colors.",
+      "They love warming up on sun-baked stones before darting off to explore.",
+      "Many lizards have tiny gripping toes that let them scamper up walls and branches.",
+      "Deep-dive: Some clever lizards can regrow a brand-new tail if they ever leave their old one behind to escape!"
+    ]
+  },
+  "Megalodon": {
+    "animalClass": "Prehistoric",
+    "region": "Ancient Oceans",
+    "superpowerBadge": "Teeth as big as a human hand",
+    "factCards": [
+      "Megalodon was a giant ancient shark that glided through warm prehistoric seas.",
+      "Its name means 'big tooth' because its fossil teeth are larger than a grown-up's hand!",
+      "Like modern sharks, its skeleton was made of light, bendy cartilage.",
+      "Deep-dive: Scientists estimate Megalodon grew as long as a city bus\u2014nearly three times longer than a great white shark!"
+    ]
+  },
+  "Meganeura": {
+    "animalClass": "Prehistoric",
+    "region": "Ancient Swamp Forests",
+    "superpowerBadge": "Hawk-sized ancient dragonfly",
+    "factCards": [
+      "Meganeura was a giant prehistoric dragonfly-like insect with four wide wings.",
+      "It hovered swiftly over ancient fern swamps millions of years before dinosaurs.",
+      "Its slender body shimmered as it darted between giant prehistoric trees.",
+      "Deep-dive: Ancient Earth had extra oxygen in the air, which helped insects like Meganeura grow wings over two feet wide!"
+    ]
+  },
+  "Monkey": {
+    "animalClass": "Mammal",
+    "region": "Tropical Jungles",
+    "superpowerBadge": "Swings using a grasping tail",
+    "factCards": [
+      "Monkeys are lively treetop acrobats that love leaping from branch to branch.",
+      "They chat with their friends using chirps, hoots, chatter, and silly faces.",
+      "Monkeys enjoy snacking on sweet jungle fruits, tender leaves, and nuts.",
+      "Deep-dive: Many jungle monkeys have prehensile tails that act like a fifth hand to hold onto branches while eating!"
+    ]
+  },
+  "Moose": {
+    "animalClass": "Mammal",
+    "region": "Northern Forests",
+    "superpowerBadge": "Dives underwater for pond plants",
+    "factCards": [
+      "Moose are the largest members of the deer family, with super long legs.",
+      "Male moose grow wide, flat antlers that shed and grow back fresh every year.",
+      "They love wading into cool forest lakes to munch on tasty water lilies.",
+      "Deep-dive: Moose are surprisingly great swimmers and can even dive underwater to reach juicy plants on the lake floor!"
+    ]
+  },
+  "Mosasaurus": {
+    "animalClass": "Prehistoric",
+    "region": "Ancient Oceans",
+    "superpowerBadge": "Four flippers & mighty tail",
+    "factCards": [
+      "Mosasaurus was a giant prehistoric marine reptile that lived in ancient oceans.",
+      "It swam smoothly using four broad paddle-like flippers and a strong tail fin.",
+      "Even though it lived in the sea, Mosasaurus rose to the surface to breathe air.",
+      "Deep-dive: Mosasaurus was not a dinosaur\u2014it was actually a giant ancient ocean cousin of modern monitor lizards!"
+    ]
+  },
+  "Otter": {
+    "animalClass": "Mammal",
+    "region": "Rivers & Coasts",
+    "superpowerBadge": "Sleeps floating & holding hands",
+    "factCards": [
+      "Otters are playful swimmers with super dense, cozy fur that keeps them warm.",
+      "They love sliding down muddy riverbanks and doing somersaults in the water.",
+      "Otters talk to their family with cheerful chirps, whistles, and chuckles.",
+      "Deep-dive: Sea otters hold hands while floating on their backs to nap so they don't drift apart in the gentle waves!"
+    ]
+  },
+  "Owl": {
+    "animalClass": "Bird",
+    "region": "Forests & Woodlands",
+    "superpowerBadge": "Flies almost completely silently",
+    "factCards": [
+      "Owls are quiet nighttime explorers known for their gentle, echoing hoots.",
+      "Their soft fringed wing feathers hush the air so they glide silently in the dark.",
+      "Owls can turn their heads way around to look behind them without moving their bodies.",
+      "Deep-dive: Many owls have one ear slightly higher than the other, helping them pinpoint tiny rustles in the dark!"
+    ]
+  },
+  "Panda": {
+    "animalClass": "Mammal",
+    "region": "Bamboo Mountains",
+    "superpowerBadge": "Extra thumb for holding bamboo",
+    "factCards": [
+      "Giant pandas wear cozy black-and-white coats in misty mountain bamboo forests.",
+      "They spend most of their day sitting comfortably and munching crunchy bamboo.",
+      "Pandas communicate with gentle bleats, chirps, and soft honks.",
+      "Deep-dive: Pandas have a special wrist bone that works like an extra thumb, helping them grip bamboo stalks neatly!"
+    ]
+  },
+  "Penguin": {
+    "animalClass": "Bird",
+    "region": "Southern Coasts & Ice",
+    "superpowerBadge": "Flies swiftly underwater",
+    "factCards": [
+      "Penguins are tuxedo-colored birds that waddle on land and zoom underwater.",
+      "Their sturdy wings work like strong flippers to swim gracefully through cool seas.",
+      "Penguins huddle close together with friends to stay toasty warm in icy winds.",
+      "Deep-dive: Penguins love tobogganing\u2014sliding smoothly across the snow on their bellies while pushing with their feet!"
+    ]
+  },
+  "Pig": {
+    "animalClass": "Mammal",
+    "region": "Backyard & Farm",
+    "superpowerBadge": "Clever problem-solving sniffer",
+    "factCards": [
+      "Pigs use their sensitive, flexible snouts to sniff out tasty roots and snacks.",
+      "They roll in cool mud on hot days to keep their skin cool and protected.",
+      "Pigs are very social and greet their friends with cheerful grunts and oinks.",
+      "Deep-dive: Mother pigs actually sing gentle rhythmic grunts to their baby piglets while they nurse and drift to sleep!"
+    ]
+  },
+  "Plesiosaurus": {
+    "animalClass": "Prehistoric",
+    "region": "Ancient Oceans",
+    "superpowerBadge": "Four-flipper underwater glider",
+    "factCards": [
+      "Plesiosaurus was a graceful prehistoric sea reptile with a wonderfully long neck.",
+      "It glided smoothly through ancient seas by flapping four big paddle flippers.",
+      "Its long neck helped it gently reach small fish swimming nearby.",
+      "Deep-dive: Scientists think Plesiosaurus swam with an underwater flying motion\u2014a bit like giant sea turtles and penguins!"
+    ]
+  },
+  "Pteranodon": {
+    "animalClass": "Prehistoric",
+    "region": "Ancient Skies",
+    "superpowerBadge": "Glided on 20-foot wings",
+    "factCards": [
+      "Pteranodon was a giant prehistoric flying reptile\u2014not a bird and not a dinosaur!",
+      "It had a long, sleek crest on the back of its head and a smooth, toothless beak.",
+      "It soared effortlessly over ancient oceans, riding warm sea breezes for miles.",
+      "Deep-dive: Pteranodon's bones were hollow and light as air, letting its massive wings glide with hardly a flap!"
+    ]
+  },
+  "Rabbit": {
+    "animalClass": "Mammal",
+    "region": "Meadows & Homes",
+    "superpowerBadge": "Wiggles nose & leaps high",
+    "factCards": [
+      "Rabbits have soft fluffy coats, cotton-ball tails, and strong hopping back legs.",
+      "Their long ears swivel around to hear even the tiniest meadow rustle.",
+      "Rabbits twitch their noses quickly to catch scents carried on the breeze.",
+      "Deep-dive: When a rabbit feels super happy, it does a joyful mid-air twist and kick called a binky!"
+    ]
+  },
+  "Raccoon": {
+    "animalClass": "Mammal",
+    "region": "Forests & Parks",
+    "superpowerBadge": "Nimble paws feel underwater",
+    "factCards": [
+      "Raccoons are curious nighttime explorers with dark face masks and ringed tails.",
+      "They are expert climbers that love napping inside cozy hollow tree trunks.",
+      "Raccoons chatter and purr softly when talking to their little ones.",
+      "Deep-dive: Raccoons dip their paws in water because wet paws become extra sensitive, helping them 'see' with touch!"
+    ]
+  },
+  "Rat": {
+    "animalClass": "Mammal",
+    "region": "Cities & Homes",
+    "superpowerBadge": "Giggles softly when tickled",
+    "factCards": [
+      "Rats are smart, curious little explorers with long whiskers and nimble paws.",
+      "They keep their fur spotless by grooming carefully every single day.",
+      "Rats love living in friendly groups and curling up in warm nests together.",
+      "Deep-dive: Scientists discovered that happy rats actually make tiny, high-pitched giggling chirps when they play!"
+    ]
+  },
+  "Rattlesnake": {
+    "animalClass": "Reptile",
+    "region": "Sunny Deserts",
+    "superpowerBadge": "Polite tail-rattle warning bell",
+    "factCards": [
+      "Rattlesnakes have a special tail rattle made of interlocking hollow rings.",
+      "They shake their tail gently to say 'please give me some space!' to passersby.",
+      "Like all snakes, rattlesnakes shed their old skin to reveal shiny new scales.",
+      "Deep-dive: Every time a rattlesnake sheds its skin, a brand-new segment is added to its tail rattle!"
+    ]
+  },
+  "Rhinoceros": {
+    "animalClass": "Mammal",
+    "region": "Africa & Asia",
+    "superpowerBadge": "Horn made of hair-like keratin",
+    "factCards": [
+      "Rhinos are mighty, thick-skinned grazers that love munching grass and twigs.",
+      "They enjoy taking cool mud baths that act like natural bug spray and sunscreen.",
+      "Little oxpecker birds often perch right on a rhino's back as helpful friends.",
+      "Deep-dive: A rhino's horn is not made of bone\u2014it's packed tight with keratin, the exact same material as human hair!"
+    ]
+  },
+  "Robin": {
+    "animalClass": "Bird",
+    "region": "Gardens & Parks",
+    "superpowerBadge": "Cheerful dawn songbird",
+    "factCards": [
+      "Robins are friendly songbirds with warm orange-red breasts and bright chirps.",
+      "They hop across morning lawns tilting their heads to listen for wiggly worms.",
+      "Robins weave neat cup-shaped nests lined with soft mud and dry grass.",
+      "Deep-dive: Robin eggs are famous for their gorgeous bright sky-blue color\u2014even a crayon color is named after them!"
+    ]
+  },
+  "Rooster": {
+    "animalClass": "Bird",
+    "region": "Backyard & Farm",
+    "superpowerBadge": "Natural sunrise alarm clock",
+    "factCards": [
+      "Roosters are proud barnyard birds with bright red combs and glossy tail feathers.",
+      "They greet the rising sun each morning with a cheerful cock-a-doodle-doo crow.",
+      "Roosters watch over the flock and call the hens over whenever they find tasty seeds.",
+      "Deep-dive: Roosters have a built-in internal clock, so they know when morning is coming even before the sun rises!"
+    ]
+  },
+  "Saber-Toothed Cat": {
+    "animalClass": "Prehistoric",
+    "region": "Ice Age Plains",
+    "superpowerBadge": "Curved 7-inch ivory saber teeth",
+    "factCards": [
+      "Saber-toothed cats were sturdy Ice Age big cats with short bobbed tails.",
+      "They are famous for their two long, curved canine teeth shaped like sabers.",
+      "They lived alongside woolly mammoths across chilly ancient grasslands.",
+      "Deep-dive: Scientists think saber-toothed cats lived in family groups and cared for injured members of their pack!"
+    ]
+  },
+  "Scorpion": {
+    "animalClass": "Insect / Arachnid",
+    "region": "Sunny Deserts",
+    "superpowerBadge": "Glows softly under UV light",
+    "factCards": [
+      "Scorpions are eight-legged desert arachnids\u2014distant cousins of gentle spiders.",
+      "They rest under cool rocks during hot days and scuttle out under the stars.",
+      "Mother scorpions carry all their tiny babies safely right on their backs!",
+      "Deep-dive: Scorpions have a magical shell that glows bright turquoise-green whenever ultraviolet light shines on it!"
+    ]
+  },
+  "Shark": {
+    "animalClass": "Fish",
+    "region": "Arctic & Oceans",
+    "superpowerBadge": "Older than trees on Earth",
+    "factCards": [
+      "Sharks are sleek ocean gliders whose skeletons are made of light, bendy cartilage.",
+      "There are over 500 kinds of sharks\u2014some are tiny enough to fit in your hand!",
+      "Their smooth fins let them cruise gracefully through deep blue sea currents.",
+      "Deep-dive: Sharks have been swimming in Earth's oceans for over 400 million years\u2014even longer than trees have existed!"
+    ]
+  },
+  "Sheep": {
+    "animalClass": "Mammal",
+    "region": "Backyard & Farm",
+    "superpowerBadge": "Recognizes 50+ friendly faces",
+    "factCards": [
+      "Sheep wear thick, fluffy coats of wool that keep them cozy in chilly weather.",
+      "They love grazing peacefully together across green hills and sunny pastures.",
+      "Mother sheep and baby lambs recognize each other right away by their unique baas.",
+      "Deep-dive: Sheep have amazing memories and can recognize more than 50 different sheep and human faces for years!"
+    ]
+  },
+  "Swan": {
+    "animalClass": "Bird",
+    "region": "Lakes & Ponds",
+    "superpowerBadge": "25,000 silky waterproof feathers",
+    "factCards": [
+      "Swans are graceful water birds with long curved necks and snowy feathers.",
+      "Baby swans are called cygnets and sometimes hitch cozy rides on their parent's back!",
+      "Swans glide smoothly across mirror-calm lakes using webbed paddling feet.",
+      "Deep-dive: A single swan has around 25,000 feathers on its body, and most of them are tucked neatly along its neck and head!"
+    ]
+  },
+  "Tiger": {
+    "animalClass": "Mammal",
+    "region": "Asian Forests",
+    "superpowerBadge": "Loves swimming in cool rivers",
+    "factCards": [
+      "Tigers are the biggest wild cats in the world, dressed in bold orange and black.",
+      "Every single tiger has a one-of-a-kind stripe pattern, just like a fingerprint.",
+      "Unlike most house cats, tigers love wading and swimming in cool forest rivers!",
+      "Deep-dive: A tiger's stripes aren't just on its fur\u2014even the skin underneath is patterned with the exact same stripes!"
+    ]
+  },
+  "Trilobite": {
+    "animalClass": "Prehistoric",
+    "region": "Ancient Ocean Floors",
+    "superpowerBadge": "Rolled up like a sea roly-poly",
+    "factCards": [
+      "Trilobites were armored three-lobed sea creatures that lived long before dinosaurs.",
+      "They scuttled peacefully across sandy ocean floors with lots of tiny legs.",
+      "Scientists find beautiful trilobite fossils all over the world today.",
+      "Deep-dive: Just like modern pill bugs, many trilobites could roll up into a tight armored ball to stay safe!"
+    ]
+  },
+  "Turkey": {
+    "animalClass": "Bird",
+    "region": "Woodlands & Farms",
+    "superpowerBadge": "Spreads rainbow feather fan",
+    "factCards": [
+      "Turkeys are cheerful woodland and farm birds famous for their funny gobble call.",
+      "Male turkeys fan out their big striped tail feathers to show off proudly.",
+      "Wild turkeys can actually fly right up into sturdy tree branches to sleep safely!",
+      "Deep-dive: A turkey's head can gently shift color between red, pink, and blue depending on whether it feels excited or calm!"
+    ]
+  },
+  "Wolf": {
+    "animalClass": "Mammal",
+    "region": "Forests & Mountains",
+    "superpowerBadge": "Sings chorus howls with family",
+    "factCards": [
+      "Wolves live and travel together in close-knit family groups called packs.",
+      "They sing long, echoing howls under the moon to keep in touch with their pack.",
+      "Thick fur coats and wide paws let wolves trot comfortably through deep snow.",
+      "Deep-dive: When a wolf pack howls together, each wolf picks a slightly different note so the family sounds extra big!"
+    ]
+  },
+  "Woolly Mammoth": {
+    "animalClass": "Prehistoric",
+    "region": "Ice Age Tundra",
+    "superpowerBadge": "Sweeping tusks cleared snow",
+    "factCards": [
+      "Woolly mammoths were shaggy Ice Age cousins of today's gentle elephants.",
+      "Thick layered brown fur and small ears kept them toasty warm in snowy winds.",
+      "They used their long, curved ivory tusks to brush snow off tasty winter grass.",
+      "Deep-dive: Woolly mammoths had growth rings inside their tusks\u2014just like tree rings\u2014that tell scientists how old they were!"
+    ]
+  },
+  "Yak": {
+    "animalClass": "Mammal",
+    "region": "High Mountains",
+    "superpowerBadge": "Shaggy coat built for snow",
+    "factCards": [
+      "Yaks live high up in snowy mountain meadows where the air is crisp and cool.",
+      "Their extra-long shaggy fur hangs down like a warm winter blanket.",
+      "Instead of mooing loudly, yaks make soft, friendly grunting sounds.",
+      "Deep-dive: Yaks have extra-large lungs and hearts that help them hike effortlessly up the highest mountains on Earth!"
+    ]
+  },
+  "Zebra": {
+    "animalClass": "Mammal",
+    "region": "African Savanna",
+    "superpowerBadge": "Dazzling stripes confuse bugs",
+    "factCards": [
+      "Zebras are striped savanna grazers that travel together in cheerful herds.",
+      "Every zebra's black-and-white stripe pattern is completely unique.",
+      "Zebras groom each other's necks and shoulders to say hello and stay friends.",
+      "Deep-dive: Scientists discovered that a zebra's bold stripes actually dazzle biting flies and help keep bugs away!"
+    ]
+  }
+}
