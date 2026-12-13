@@ -16,6 +16,7 @@ data class StoryUiState(
     val stories: List<BedtimeStory> = emptyList(),
     val bookmarks: Map<String, StoryBookmark> = emptyMap(),
     val isProUnlocked: Boolean = false,
+    val debugSimulateFree: Boolean = false,
     val activeStory: BedtimeStory? = null,
     val currentSegmentIndex: Int = 0,
     val isPlaying: Boolean = false,
@@ -59,6 +60,7 @@ class StoryViewModel(application: Application) : AndroidViewModel(application) {
             stories = loadedStories,
             bookmarks = bookmarkStore.loadAll(loadedStories),
             isProUnlocked = entitlementRepository.isProUnlocked.value,
+            debugSimulateFree = entitlementRepository.debugSimulateFree.value,
         ),
     )
     val uiState: StateFlow<StoryUiState> = _uiState.asStateFlow()
@@ -73,6 +75,12 @@ class StoryViewModel(application: Application) : AndroidViewModel(application) {
                 _uiState.update { it.copy(isProUnlocked = unlocked) }
             }
         }
+        viewModelScope.launch {
+            entitlementRepository.debugSimulateFree.collect { simulateFree ->
+                _uiState.update { it.copy(debugSimulateFree = simulateFree) }
+            }
+        }
+        entitlementRepository.startListening()
         entitlementRepository.refreshEntitlement()
 
         StoryPlaybackBridge.onTogglePlayPause = { togglePlayPause() }
@@ -116,6 +124,17 @@ class StoryViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
         }
+    }
+
+    fun onCustomerInfoUpdated(customerInfo: com.revenuecat.purchases.CustomerInfo) {
+        val unlocked = entitlementRepository.applyCustomerInfo(customerInfo)
+        if (unlocked) {
+            _uiState.update { it.copy(showPaywallDialog = false, paywallMessage = null) }
+        }
+    }
+
+    fun toggleDebugSimulateFree(enabled: Boolean) {
+        entitlementRepository.setDebugSimulateFree(enabled)
     }
 
     fun unlockProLocallyForPreview() {
@@ -514,6 +533,7 @@ class StoryViewModel(application: Application) : AndroidViewModel(application) {
         StoryPlaybackBridge.onRewind15s = null
         StoryPlaybackBridge.onStopPlayback = null
         StoryPlaybackService.stop(appContext)
+        entitlementRepository.stopListening()
         audioController.release()
     }
 }

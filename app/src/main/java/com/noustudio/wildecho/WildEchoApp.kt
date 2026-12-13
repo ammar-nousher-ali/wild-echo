@@ -9,19 +9,18 @@ class WildEchoApp : Application() {
     override fun onCreate() {
         super.onCreate()
         if (isRevenueCatConfigured) {
-            Purchases.logLevel = LogLevel.WARN
+            Purchases.logLevel = if (BuildConfig.DEBUG) LogLevel.DEBUG else LogLevel.WARN
             Purchases.configure(
-                PurchasesConfiguration.Builder(this, REVENUECAT_API_KEY).build(),
+                PurchasesConfiguration.Builder(this, BuildConfig.REVENUECAT_API_KEY).build(),
             )
         }
     }
 
     companion object {
-        // Replace with your real Google Play public API key from the RevenueCat dashboard.
-        const val REVENUECAT_API_KEY = "goog_REPLACE_WITH_REVENUECAT_PUBLIC_KEY"
         const val PRO_ENTITLEMENT_ID = "wild_echo_pro"
 
         val isRevenueCatConfigured: Boolean
-            get() = REVENUECAT_API_KEY.isNotBlank() && !REVENUECAT_API_KEY.startsWith("goog_REPLACE")
+            get() = BuildConfig.REVENUECAT_API_KEY.isNotBlank() &&
+                !BuildConfig.REVENUECAT_API_KEY.startsWith("goog_REPLACE")
     }
 }

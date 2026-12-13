@@ -5,19 +5,45 @@ import com.revenuecat.purchases.CustomerInfo
 import com.revenuecat.purchases.Purchases
 import com.revenuecat.purchases.PurchasesError
 import com.revenuecat.purchases.interfaces.ReceiveCustomerInfoCallback
+import com.revenuecat.purchases.interfaces.UpdatedCustomerInfoListener
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * Checks the RevenueCat `wild_echo_pro` entitlement and caches the last known state locally
- * so bedtime stories remain accessible offline.
+ * Tracks the RevenueCat `wild_echo_pro` entitlement in real time and caches the last known state
+ * locally so bedtime stories remain accessible offline.
  */
 class ProEntitlementRepository(private val prefs: SharedPreferences) {
-    private val _isProUnlocked = MutableStateFlow(
-        BuildConfig.DEBUG || prefs.getBoolean(KEY_PRO_CACHED, false),
+    private var cachedProEntitlement: Boolean = prefs.getBoolean(KEY_PRO_CACHED, false)
+
+    private val _debugSimulateFree = MutableStateFlow(
+        BuildConfig.DEBUG && prefs.getBoolean(KEY_DEBUG_SIMULATE_FREE, false),
     )
+    val debugSimulateFree: StateFlow<Boolean> = _debugSimulateFree.asStateFlow()
+
+    private val _isProUnlocked = MutableStateFlow(computeEffectiveUnlock())
     val isProUnlocked: StateFlow<Boolean> = _isProUnlocked.asStateFlow()
+
+    private val customerInfoListener = UpdatedCustomerInfoListener { customerInfo ->
+        applyCustomerInfo(customerInfo)
+    }
+
+    fun startListening() {
+        if (!WildEchoApp.isRevenueCatConfigured) return
+        runCatching {
+            Purchases.sharedInstance.updatedCustomerInfoListener = customerInfoListener
+        }
+    }
+
+    fun stopListening() {
+        if (!WildEchoApp.isRevenueCatConfigured) return
+        runCatching {
+            if (Purchases.sharedInstance.updatedCustomerInfoListener === customerInfoListener) {
+                Purchases.sharedInstance.updatedCustomerInfoListener = null
+            }
+        }
+    }
 
     fun refreshEntitlement() {
         if (!WildEchoApp.isRevenueCatConfigured) return
@@ -25,8 +51,7 @@ class ProEntitlementRepository(private val prefs: SharedPreferences) {
             Purchases.sharedInstance.getCustomerInfo(
                 object : ReceiveCustomerInfoCallback {
                     override fun onReceived(customerInfo: CustomerInfo) {
-                        val active = customerInfo.entitlements[WildEchoApp.PRO_ENTITLEMENT_ID]?.isActive == true
-                        updateCachedEntitlement(active)
+                        applyCustomerInfo(customerInfo)
                     }
 
                     override fun onError(error: PurchasesError) {
@@ -46,9 +71,7 @@ class ProEntitlementRepository(private val prefs: SharedPreferences) {
             Purchases.sharedInstance.restorePurchases(
                 object : ReceiveCustomerInfoCallback {
                     override fun onReceived(customerInfo: CustomerInfo) {
-                        val active = customerInfo.entitlements[WildEchoApp.PRO_ENTITLEMENT_ID]?.isActive == true
-                        updateCachedEntitlement(active)
-                        onResult(active)
+                        onResult(applyCustomerInfo(customerInfo))
                     }
 
                     override fun onError(error: PurchasesError) {
@@ -59,12 +82,34 @@ class ProEntitlementRepository(private val prefs: SharedPreferences) {
         }.onFailure { onResult(_isProUnlocked.value) }
     }
 
+    fun applyCustomerInfo(customerInfo: CustomerInfo): Boolean {
+        val active = customerInfo.entitlements[WildEchoApp.PRO_ENTITLEMENT_ID]?.isActive == true
+        updateCachedEntitlement(active)
+        return active
+    }
+
+    fun setDebugSimulateFree(enabled: Boolean) {
+        if (!BuildConfig.DEBUG) return
+        _debugSimulateFree.value = enabled
+        prefs.edit().putBoolean(KEY_DEBUG_SIMULATE_FREE, enabled).apply()
+        _isProUnlocked.value = computeEffectiveUnlock()
+        if (enabled) refreshEntitlement()
+    }
+
     fun updateCachedEntitlement(unlocked: Boolean) {
-        _isProUnlocked.value = BuildConfig.DEBUG || unlocked
+        cachedProEntitlement = unlocked
         prefs.edit().putBoolean(KEY_PRO_CACHED, unlocked).apply()
+        _isProUnlocked.value = computeEffectiveUnlock()
+    }
+
+    private fun computeEffectiveUnlock(): Boolean = when {
+        !BuildConfig.DEBUG -> cachedProEntitlement
+        _debugSimulateFree.value -> cachedProEntitlement
+        else -> true
     }
 
     private companion object {
         const val KEY_PRO_CACHED = "wild_echo_pro_cached"
+        const val KEY_DEBUG_SIMULATE_FREE = "debug_simulate_free_user"
     }
 }

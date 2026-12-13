@@ -82,7 +82,8 @@ fun ZooApp() {
             else -> tab = 0
         }
     }
-    Scaffold(containerColor = Cream, bottomBar = {
+    Box(Modifier.fillMaxSize()) {
+        Scaffold(containerColor = Cream, bottomBar = {
         NavigationBar(containerColor = Cream, tonalElevation = 0.dp) {
             val labels = listOf("Home", "Favorites", "Stories", "Quiz", "Settings")
             val icons = listOf(
@@ -186,7 +187,12 @@ fun ZooApp() {
                     },
                     close = { audio.stop(); tab = 0 },
                 )
-                else -> SettingsScreen(audio, favorites.size)
+                else -> SettingsScreen(
+                    audio = audio,
+                    favorites = favorites.size,
+                    debugSimulateFree = storyState.debugSimulateFree,
+                    onToggleDebugSimulateFree = { storyViewModel.toggleDebugSimulateFree(it) },
+                )
             }
         }
     }
@@ -200,10 +206,12 @@ fun ZooApp() {
     if (storyState.showPaywallDialog) {
         ProPaywallDialog(
             message = storyState.paywallMessage,
+            onCustomerInfoUpdated = { storyViewModel.onCustomerInfoUpdated(it) },
             onRestorePurchases = { storyViewModel.restoreProPurchases() },
             onPreviewUnlock = { storyViewModel.unlockProLocallyForPreview() },
             onDismiss = { storyViewModel.dismissPaywall() },
         )
+    }
     }
     if (profile) {
         StickerBookDialog(

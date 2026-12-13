@@ -1,12 +1,16 @@
 package com.noustudio.wildecho
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -17,6 +21,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -31,6 +36,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.revenuecat.purchases.CustomerInfo
+import com.revenuecat.purchases.models.StoreTransaction
+import com.revenuecat.purchases.ui.revenuecatui.Paywall
+import com.revenuecat.purchases.ui.revenuecatui.PaywallListener
+import com.revenuecat.purchases.ui.revenuecatui.PaywallOptions
 import kotlin.random.Random
 
 internal data class ParentalChallenge(
@@ -144,10 +154,46 @@ fun ParentalGateDialog(
 @Composable
 fun ProPaywallDialog(
     message: String?,
+    onCustomerInfoUpdated: (CustomerInfo) -> Unit,
     onRestorePurchases: () -> Unit,
     onPreviewUnlock: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    if (WildEchoApp.isRevenueCatConfigured) {
+        BackHandler(onBack = onDismiss)
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = Cream,
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .systemBarsPadding(),
+            ) {
+                Paywall(
+                    options = PaywallOptions.Builder(dismissRequest = onDismiss)
+                        .setShouldDisplayDismissButton(true)
+                        .setListener(
+                            object : PaywallListener {
+                                override fun onPurchaseCompleted(
+                                    customerInfo: CustomerInfo,
+                                    storeTransaction: StoreTransaction,
+                                ) {
+                                    onCustomerInfoUpdated(customerInfo)
+                                }
+
+                                override fun onRestoreCompleted(customerInfo: CustomerInfo) {
+                                    onCustomerInfoUpdated(customerInfo)
+                                }
+                            },
+                        )
+                        .build(),
+                )
+            }
+        }
+        return
+    }
+
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = Cream,
