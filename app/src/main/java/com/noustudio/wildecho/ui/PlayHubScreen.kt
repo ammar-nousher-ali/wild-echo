@@ -19,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Extension
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Forest
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Hearing
@@ -49,6 +50,7 @@ fun PlayHubScreen(
     onOpenSoundMemory: () -> Unit,
     onOpenHabitatSorter: () -> Unit,
     onOpenHideAndSeek: () -> Unit,
+    onOpenBabyParentMatch: () -> Unit,
     onOpenSoundQuiz: () -> Unit,
     onOpenProfile: () -> Unit,
 ) {
@@ -131,6 +133,18 @@ fun PlayHubScreen(
             icon = Icons.Rounded.Visibility,
             previewAnimals = listOf("Leopard", "Sheep", "Otter"),
             onClick = onOpenHideAndSeek,
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        MiniGameCard(
+            badgeText = "Animal Families · Ages 2–5",
+            title = "Baby & Parent Match",
+            subtitle = "Help each parent animal find its baby—like Sheep & Lamb, Cow & Calf, and Lion & Cub.",
+            containerColor = Color(0xFFE5E0EF),
+            icon = Icons.Rounded.Favorite,
+            previewAnimals = listOf("Sheep", "Cat", "Duck"),
+            onClick = onOpenBabyParentMatch,
         )
 
         Spacer(Modifier.height(16.dp))

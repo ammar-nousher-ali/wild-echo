@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.noustudio.wildecho.audio.AndroidStoryNotificationController
 import com.noustudio.wildecho.audio.SoundEngine
 import com.noustudio.wildecho.audio.StoryAudioController
+import com.noustudio.wildecho.data.AnimalFamilyPack
 import com.noustudio.wildecho.data.ExplorerProgressStore
 import com.noustudio.wildecho.data.HabitatSorterMode
 import com.noustudio.wildecho.data.HideAndSeekScene
@@ -15,6 +16,7 @@ import com.noustudio.wildecho.data.QuizMode
 import com.noustudio.wildecho.data.StoryBookmarkStore
 import com.noustudio.wildecho.data.StoryRepository
 import com.noustudio.wildecho.data.animals
+import com.noustudio.wildecho.viewmodel.BabyParentMatchViewModel
 import com.noustudio.wildecho.viewmodel.HabitatSorterViewModel
 import com.noustudio.wildecho.viewmodel.HideAndSeekViewModel
 import com.noustudio.wildecho.viewmodel.SoundMemoryViewModel
@@ -70,6 +72,8 @@ fun ZooApp() {
     val habitatState by habitatViewModel.uiState.collectAsState()
     val hideAndSeekViewModel: HideAndSeekViewModel = viewModel()
     val hideAndSeekState by hideAndSeekViewModel.uiState.collectAsState()
+    val babyParentViewModel: BabyParentMatchViewModel = viewModel()
+    val babyParentState by babyParentViewModel.uiState.collectAsState()
     val audio = remember {
         SoundEngine(context).apply {
             volume = prefs.getFloat("volume", .8f); loop = prefs.getBoolean("loop", false)
@@ -328,6 +332,40 @@ fun ZooApp() {
                     },
                 )
 
+                tab == 3 && activeMiniGame == "baby_parent" -> BabyParentMatchScreen(
+                    state = babyParentState,
+                    audio = audio,
+                    isProUnlocked = storyState.isProUnlocked,
+                    onSelectPack = { pack ->
+                        audio.stop()
+                        if (pack.isPro && !storyState.isProUnlocked) {
+                            pendingProFeatureTitle = "Baby & Parent · ${pack.label}"
+                        } else {
+                            babyParentViewModel.startPack(pack)
+                        }
+                    },
+                    onPlayParentSound = { animal -> audio.play(animal, pitch = 1.0f) },
+                    onBabyChoiceTapped = { choice ->
+                        babyParentViewModel.onBabyChoiceTapped(
+                            choice = choice,
+                            onPlayBabySound = { animal -> audio.play(animal, pitch = 1.22f) },
+                            onPlayParentSound = { animal -> audio.play(animal, pitch = 1.0f) },
+                        )
+                    },
+                    onNextRound = {
+                        audio.stop()
+                        babyParentViewModel.nextRound()
+                    },
+                    onPlayAgain = {
+                        audio.stop()
+                        babyParentViewModel.startPack(babyParentState.pack)
+                    },
+                    onBack = {
+                        audio.stop()
+                        activeMiniGame = null
+                    },
+                )
+
                 tab == 3 && activeMiniGame == "quiz" -> QuizScreen(
                     audio = audio,
                     onQuizCompleted = { score, _, mode, difficulty ->
@@ -361,6 +399,11 @@ fun ZooApp() {
                         audio.stop()
                         hideAndSeekViewModel.startScene(HideAndSeekScene.SUNNY_MEADOW)
                         activeMiniGame = "hide_and_seek"
+                    },
+                    onOpenBabyParentMatch = {
+                        audio.stop()
+                        babyParentViewModel.startPack(AnimalFamilyPack.FARM_FAMILIES)
+                        activeMiniGame = "baby_parent"
                     },
                     onOpenSoundQuiz = {
                         audio.stop()

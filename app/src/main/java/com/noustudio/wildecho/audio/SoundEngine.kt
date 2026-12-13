@@ -8,6 +8,7 @@ import android.media.MediaPlayer
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
+import android.media.PlaybackParams
 import androidx.compose.runtime.*
 
 class SoundEngine(private val context: Context) {
@@ -25,10 +26,17 @@ class SoundEngine(private val context: Context) {
     var loop by mutableStateOf(false)
     var volume by mutableFloatStateOf(.8f)
     var onAnimalPlayed: ((Animal) -> Unit)? = null
-    fun play(animal: Animal, clip: SoundClip? = clipsFor(animal).firstOrNull()) {
+    fun play(animal: Animal, clip: SoundClip? = clipsFor(animal).firstOrNull(), pitch: Float = 1.0f) {
         if (clip == null) return
         stop()
         toggle(animal, clip)
+        if (pitch != 1.0f) {
+            player?.let { mp ->
+                runCatching {
+                    mp.playbackParams = PlaybackParams().setPitch(pitch.coerceIn(0.75f, 1.5f))
+                }
+            }
+        }
     }
 
     fun toggle(animal: Animal, clip: SoundClip? = clipsFor(animal).firstOrNull()) {
