@@ -183,5 +183,127 @@ internal fun DrawScope.drawExtendedAnimal(name: String) {
                 if(name=="Raccoon") {curve(gray,19f,151f,112f,193f,137f,156f,155f,126f,149f);for(x in listOf(140f,155f,169f)) line(dark,x,140f,x-4,154f,8f)}
             }
         }
+        "Pteranodon" -> {
+            // Sweeping outstretched leathery wings, slender body, long crest & pointed beak
+            val wing = Color(0xFFC98B55); val membrane = Color(0xFFE0B47C)
+            poly(wing, 96 to 88, 18 to 40, 34 to 108, 92 to 108)
+            poly(wing, 104 to 88, 184 to 42, 168 to 108, 108 to 108)
+            poly(membrane, 94 to 92, 32 to 54, 46 to 104, 92 to 104)
+            poly(membrane, 106 to 92, 170 to 56, 156 to 104, 108 to 104)
+            oval(brown, 84f, 76f, 32f, 44f)
+            poly(brown, 92 to 78, 134 to 50, 106 to 84) // back head crest
+            poly(gold, 86 to 76, 50 to 82, 88 to 88) // long pointed beak
+            line(brown, 92f, 118f, 88f, 144f, 4f); line(brown, 108f, 118f, 112f, 144f, 4f)
+        }
+        "Mosasaurus" -> {
+            // Sleek ancient marine reptile with wide paddles and powerful tail fluke
+            val teal = Color(0xFF4F848C); val belly = Color(0xFFB7D6D6)
+            drawPath(Path().apply {
+                moveTo(20f, 88f)
+                cubicTo(54f, 56f, 118f, 58f, 154f, 86f)
+                lineTo(186f, 66f); lineTo(176f, 92f); lineTo(188f, 116f); lineTo(154f, 102f)
+                cubicTo(116f, 124f, 56f, 122f, 20f, 96f)
+                close()
+            }, teal)
+            oval(belly, 52f, 94f, 82f, 22f)
+            poly(teal, 66 to 104, 52 to 146, 84 to 132, 86 to 104) // front flipper
+            poly(teal, 116 to 102, 110 to 138, 134 to 126, 132 to 100) // rear flipper
+            line(dark, 22f, 92f, 56f, 92f, 3f) // jaw line
+        }
+        "Plesiosaurus" -> {
+            // Graceful long-necked sea reptile with rounded body and 4 paddle flippers
+            val sea = Color(0xFF5D9299); val paleSea = Color(0xFFA7CFD3)
+            oval(sea, 74f, 84f, 82f, 48f)
+            oval(paleSea, 86f, 104f, 58f, 24f)
+            curve(sea, 16f, 86f, 98f, 42f, 88f, 68f, 36f, 34f, 44f) // long S-curved neck
+            oval(sea, 20f, 34f, 28f, 18f) // head
+            poly(sea, 150 to 102, 186 to 114, 150 to 120) // tapered tail
+            poly(sea, 88 to 118, 70 to 154, 98 to 146, 104 to 118) // front paddle
+            poly(sea, 128 to 118, 124 to 152, 146 to 142, 142 to 116) // rear paddle
+        }
+        "Woolly Mammoth" -> {
+            // Shaggy brown Ice Age mammoth with domed crown, curved trunk, and sweeping ivory tusks
+            val fur = Color(0xFF7B4E34); val shaggy = Color(0xFF976545)
+            oval(fur, 56f, 68f, 98f, 74f) // sloping back & body
+            oval(fur, 58f, 124f, 26f, 34f); oval(fur, 122f, 124f, 26f, 34f) // sturdy legs
+            oval(shaggy, 42f, 34f, 64f, 74f) // domed woolly head
+            oval(fur, 84f, 52f, 22f, 36f) // small ear
+            curve(fur, 17f, 52f, 88f, 34f, 120f, 38f, 150f, 60f, 142f) // shaggy trunk
+            curve(ivory, 8f, 54f, 94f, 22f, 126f, 12f, 86f, 28f, 64f) // sweeping left tusk
+            curve(ivory, 7f, 66f, 96f, 36f, 122f, 24f, 94f, 38f, 74f) // sweeping right tusk
+            for (x in 66..140 step 14) poly(shaggy, x to 132, (x + 6) to 148, (x + 12) to 132)
+        }
+        "Saber-Toothed Cat" -> {
+            // Sturdy tawny Ice Age feline with bobbed tail and two curved ivory saber fangs
+            val tawny = Color(0xFFD99A52); val shade = Color(0xFFB57838)
+            quadruped(tawny, tawny, short = true)
+            oval(tawny, 30f, 46f, 54f, 58f) // broad head
+            oval(ivory, 22f, 78f, 36f, 24f) // muzzle
+            poly(ivory, 30 to 94, 28 to 124, 37 to 96) // front saber fang
+            poly(ivory, 41 to 94, 42 to 122, 48 to 96) // second saber fang
+            oval(shade, 148f, 84f, 24f, 14f) // short bobbed tail
+            spots(shade)
+        }
+        "Megalodon" -> {
+            // Massive ancient shark with tall triangular dorsal fin, crescent tail, and gill slits
+            val slate = Color(0xFF6B808E); val belly = Color(0xFFDCE5EA)
+            drawPath(Path().apply {
+                moveTo(16f, 96f)
+                cubicTo(52f, 54f, 118f, 58f, 152f, 88f)
+                lineTo(186f, 56f); lineTo(170f, 94f); lineTo(184f, 134f); lineTo(150f, 108f)
+                cubicTo(116f, 132f, 54f, 130f, 16f, 96f)
+                close()
+            }, slate)
+            oval(belly, 44f, 98f, 94f, 26f)
+            poly(slate, 78 to 68, 98 to 26, 114 to 70) // giant dorsal fin
+            poly(slate, 64 to 112, 54 to 150, 88 to 120) // pectoral fin
+            for (x in listOf(56f, 63f, 70f)) line(dark, x, 86f, x - 2f, 104f, 3f) // gill slits
+        }
+        "Dunkleosteus" -> {
+            // Armored Devonian fish with distinctive segmented bronze head shield
+            val body = Color(0xFF5D767D); val armor = Color(0xFF9A6B42); val plate = Color(0xFFB88758)
+            drawPath(Path().apply {
+                moveTo(22f, 92f)
+                cubicTo(56f, 56f, 122f, 64f, 154f, 88f)
+                lineTo(186f, 66f); lineTo(172f, 96f); lineTo(182f, 124f); lineTo(152f, 106f)
+                cubicTo(120f, 128f, 58f, 126f, 22f, 100f)
+                close()
+            }, body)
+            // Segmented bony head armor plates
+            poly(armor, 22 to 92, 46 to 62, 86 to 64, 82 to 118, 44 to 118, 22 to 100)
+            poly(plate, 32 to 86, 52 to 68, 78 to 70, 74 to 98)
+            line(dark, 22f, 96f, 58f, 94f, 4f) // armored shear jaw
+            poly(body, 96 to 112, 84 to 144, 112 to 118)
+        }
+        "Trilobite" -> {
+            // Classic three-lobed segmented oval arthropod carapace
+            val shell = Color(0xFF9D724E); val ridge = Color(0xFFC2966D); val rib = Color(0xFF745136)
+            curve(rib, 4f, 82f, 34f, 64f, 16f, 52f, 20f, 48f, 32f) // left antenna
+            curve(rib, 4f, 118f, 34f, 136f, 16f, 148f, 20f, 152f, 32f) // right antenna
+            oval(shell, 46f, 34f, 108f, 122f) // outer oval carapace
+            oval(ridge, 78f, 40f, 44f, 110f) // central axial lobe
+            // Arched cephalon (head shield)
+            oval(ridge, 52f, 34f, 96f, 42f)
+            // Horizontal thoracic segment lines
+            for (y in listOf(78f, 94f, 110f, 126f, 140f)) {
+                line(rib, 54f, y, 146f, y, 3.5f)
+            }
+            line(rib, 78f, 70f, 82f, 148f, 3f); line(rib, 122f, 70f, 118f, 148f, 3f)
+        }
+        "Meganeura" -> {
+            // Giant prehistoric dragonfly with 4 sweeping translucent wings and slender segmented abdomen
+            val wing = Color(0xFFB5DDD4); val vein = Color(0xFF6DA69C); val emerald = Color(0xFF3E7B64)
+            // 4 large outstretched wings
+            oval(wing, 14f, 46f, 82f, 26f); oval(wing, 104f, 46f, 82f, 26f)
+            oval(wing, 22f, 74f, 74f, 24f); oval(wing, 104f, 74f, 74f, 24f)
+            line(vein, 24f, 59f, 92f, 62f, 3f); line(vein, 108f, 62f, 176f, 59f, 3f)
+            line(vein, 30f, 86f, 92f, 82f, 3f); line(vein, 108f, 82f, 170f, 86f, 3f)
+            // Head, thorax & long segmented tail
+            oval(emerald, 88f, 34f, 24f, 22f)
+            oval(emerald, 86f, 54f, 28f, 38f)
+            for (i in 0..4) {
+                oval(if (i % 2 == 0) emerald else vein, 93f, 90f + i * 13f, 14f, 15f)
+            }
+        }
     }
 }

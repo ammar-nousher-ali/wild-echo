@@ -55,6 +55,16 @@ val additionalAnimals = listOf(
     Animal("Wolf", "Howl", "Jungle", "Moonlight Caller", Color(0xFFF9E7A9), "Wolves use howls to communicate over long distances."),
     Animal("Yak", "Grunt", "Farm", "Mountain Wanderer", Color(0xFFDCEAD9), "Yaks have thick coats suited to cold mountain environments."),
     Animal("Zebra", "Bray", "Grassland", "Striped Grazer", Color(0xFFF4DFD2), "Every zebra has a distinct stripe pattern."),
+    // Additional Prehistoric & Extinct Animals (Flying Reptiles, Marine Giants, Prehistoric Mammals, Ancient Fish, Arthropods)
+    Animal("Pteranodon", "Imagined screech", "Prehistoric", "Flying Reptile", Color(0xFFF9E7A9), "Pteranodon was a giant flying reptile with a long head crest and wings spanning over 6 meters. Its exact call is imagined."),
+    Animal("Mosasaurus", "Imagined splash", "Prehistoric", "Marine Giant", Color(0xFFD7EBEF), "Mosasaurus was a huge ancient ocean reptile that swam with four wide flippers and a powerful tail. Its exact sound is imagined."),
+    Animal("Plesiosaurus", "Imagined hum", "Prehistoric", "Marine Giant", Color(0xFFDCEAD9), "Plesiosaurus glided through prehistoric seas using a remarkably long neck and four paddle-like flippers. Its exact call is imagined."),
+    Animal("Woolly Mammoth", "Imagined trumpet", "Prehistoric", "Prehistoric Mammal", Color(0xFFF4DFD2), "Woolly mammoths were Ice Age relatives of elephants with shaggy brown fur and long curving tusks. Their exact call is imagined."),
+    Animal("Saber-Toothed Cat", "Imagined growl", "Prehistoric", "Prehistoric Mammal", Color(0xFFF9D8AF), "Saber-toothed cats were sturdy Ice Age big cats famous for their long, curved canine teeth. Their exact growl is imagined."),
+    Animal("Megalodon", "Imagined water surge", "Prehistoric", "Ancient Fish", Color(0xFFE5E0EF), "Megalodon was one of the largest ancient sharks to ever swim the oceans, with giant triangular teeth. Its exact sound is imagined."),
+    Animal("Dunkleosteus", "Imagined snap", "Prehistoric", "Ancient Fish", Color(0xFFE6EBC2), "Dunkleosteus was a giant armored prehistoric fish whose bony plates acted like tough shears. Its exact sound is imagined."),
+    Animal("Trilobite", "Imagined scuttle", "Prehistoric", "Ancient Arthropod", Color(0xFFF4DFD2), "Trilobites were three-lobed armored sea arthropods that lived on ocean floors long before dinosaurs. Their exact sound is imagined."),
+    Animal("Meganeura", "Imagined wing buzz", "Prehistoric", "Ancient Arthropod", Color(0xFFDCEAD9), "Meganeura was a giant prehistoric dragonfly-like insect with wings as wide as a hawk's. Its exact buzz is imagined."),
 )
 
 data class Animal(
