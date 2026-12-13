@@ -1,0 +1,217 @@
+package com.noustudio.wildecho
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.Extension
+import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.Hearing
+import androidx.compose.material.icons.rounded.PersonOutline
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+@Composable
+fun PlayHubScreen(
+    isProUnlocked: Boolean,
+    onOpenSoundMemory: () -> Unit,
+    onOpenSoundQuiz: () -> Unit,
+    onOpenProfile: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 22.dp, vertical = 14.dp),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 20.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Surface(
+                shape = RoundedCornerShape(13.dp),
+                color = Forest,
+                modifier = Modifier.size(42.dp),
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.Extension, contentDescription = null, tint = Color(0xFFF6D05A))
+                }
+            }
+            Text(
+                text = "Play & Learn",
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 10.dp),
+                fontSize = 24.sp,
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = (-0.6).sp,
+                color = Ink,
+            )
+            FilledTonalIconButton(
+                onClick = onOpenProfile,
+                colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = Color(0xFFF1ECDD)),
+                modifier = Modifier.size(48.dp),
+            ) {
+                Icon(Icons.Rounded.PersonOutline, contentDescription = "Open explorer profile", tint = Ink)
+            }
+        }
+
+        Heading(
+            title = "Sound mini-games.",
+            subtitle = "Gentle listening games for curious little ears.",
+        )
+
+        Spacer(Modifier.height(22.dp))
+
+        MiniGameCard(
+            badgeText = if (isProUnlocked) "Easy & Explorer Unlocked" else "Free Easy · Pro Explorer",
+            title = "Sound Memory Match",
+            subtitle = "Flip picture and speaker cards to match each animal with its real voice.",
+            containerColor = Color(0xFFDCEAD9),
+            icon = Icons.Rounded.GridView,
+            previewAnimals = listOf("Lion", "Elephant", "Owl"),
+            onClick = onOpenSoundMemory,
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        MiniGameCard(
+            badgeText = "10 Questions · 2 Modes",
+            title = "Sound Quiz",
+            subtitle = "Guess the Animal or Find the Voice across Farm, Jungle, and Ocean habitats.",
+            containerColor = Color(0xFFF9E7A9),
+            icon = Icons.Rounded.Hearing,
+            previewAnimals = listOf("Cow", "Monkey", "Dog"),
+            onClick = onOpenSoundQuiz,
+        )
+
+        Spacer(Modifier.height(24.dp))
+    }
+}
+
+@Composable
+private fun MiniGameCard(
+    badgeText: String,
+    title: String,
+    subtitle: String,
+    containerColor: Color,
+    icon: ImageVector,
+    previewAnimals: List<String>,
+    onClick: () -> Unit,
+) {
+    Card(
+        onClick = onClick,
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = containerColor),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(modifier = Modifier.padding(20.dp)) {
+            Surface(
+                color = Color.White.copy(alpha = 0.85f),
+                shape = CircleShape,
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = Forest,
+                        modifier = Modifier.size(14.dp),
+                    )
+                    Spacer(Modifier.width(5.dp))
+                    Text(
+                        text = badgeText,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Forest,
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(14.dp))
+
+            Text(
+                text = title,
+                fontSize = 24.sp,
+                fontFamily = FontFamily.Serif,
+                fontWeight = FontWeight.Bold,
+                color = Ink,
+            )
+            Text(
+                text = subtitle,
+                fontSize = 13.sp,
+                lineHeight = 19.sp,
+                color = Ink.copy(alpha = 0.78f),
+                modifier = Modifier.padding(top = 6.dp),
+            )
+
+            Spacer(Modifier.height(18.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Row(
+                    modifier = Modifier.weight(1f),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    previewAnimals.forEach { animalName ->
+                        Box(
+                            modifier = Modifier
+                                .size(46.dp)
+                                .clip(CircleShape)
+                                .background(Color.White.copy(alpha = 0.88f)),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            AnimalArt(name = animalName, modifier = Modifier.size(38.dp))
+                        }
+                    }
+                }
+                FilledIconButton(
+                    onClick = onClick,
+                    modifier = Modifier.size(48.dp),
+                    colors = IconButtonDefaults.filledIconButtonColors(
+                        containerColor = Forest,
+                        contentColor = Color.White,
+                    ),
+                ) {
+                    Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = "Play $title")
+                }
+            }
+        }
+    }
+}

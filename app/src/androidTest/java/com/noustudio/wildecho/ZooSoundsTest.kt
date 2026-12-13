@@ -17,7 +17,8 @@ class ZooSoundsTest {
     }
 
     @Test fun quizStartsFromSetupAndRequiresAnswer() {
-        compose.onNodeWithText("Quiz", useUnmergedTree = true).performClick()
+        compose.onNodeWithText("Play", useUnmergedTree = true).performClick()
+        compose.onNodeWithText("Sound Quiz").performClick()
         compose.onNodeWithText("Start Quiz").performScrollTo().performClick()
         compose.onNodeWithText("Next Question").assertIsNotEnabled()
         compose.onNodeWithText("QUESTION 1 OF 10 · ALL · EASY").assertExists()

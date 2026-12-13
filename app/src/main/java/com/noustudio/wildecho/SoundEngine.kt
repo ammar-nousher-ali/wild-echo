@@ -22,6 +22,12 @@ class SoundEngine(private val context: Context) {
     var loop by mutableStateOf(false)
     var volume by mutableFloatStateOf(.8f)
     var onAnimalPlayed: ((Animal) -> Unit)? = null
+    fun play(animal: Animal, clip: SoundClip? = clipsFor(animal).firstOrNull()) {
+        if (clip == null) return
+        stop()
+        toggle(animal, clip)
+    }
+
     fun toggle(animal: Animal, clip: SoundClip? = clipsFor(animal).firstOrNull()) {
         if (clip == null) return
         if (!playing && audioManager.requestAudioFocus(focusRequest) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return

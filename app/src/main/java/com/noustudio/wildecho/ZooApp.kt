@@ -28,6 +28,8 @@ fun ZooApp() {
     var explorerProgress by remember { mutableStateOf(progressStore.load()) }
     val storyViewModel: StoryViewModel = viewModel()
     val storyState by storyViewModel.uiState.collectAsState()
+    val memoryViewModel: SoundMemoryViewModel = viewModel()
+    val memoryState by memoryViewModel.uiState.collectAsState()
     val audio = remember {
         SoundEngine(context).apply {
             volume = prefs.getFloat("volume", .8f); loop = prefs.getBoolean("loop", false)
@@ -46,6 +48,8 @@ fun ZooApp() {
     }
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
+    var activeMiniGame by rememberSaveable { mutableStateOf<String?>(null) }
+    var pendingProFeatureTitle by rememberSaveable { mutableStateOf<String?>(null) }
     var favorites by remember {
         mutableStateOf(
             prefs.getStringSet("favorites", emptySet())!!.toSet()
@@ -74,18 +78,19 @@ fun ZooApp() {
         favorites = if (name in favorites) favorites - name else favorites + name; prefs.edit()
             .putStringSet("favorites", favorites).apply()
     }
-    BackHandler(storyState.activeStory != null || selected != null || tab != 0) {
+    BackHandler(storyState.activeStory != null || selected != null || activeMiniGame != null || tab != 0) {
         audio.stop()
         when {
             storyState.activeStory != null -> storyViewModel.closeStoryPlayer()
             selected != null -> selected = null
+            activeMiniGame != null -> activeMiniGame = null
             else -> tab = 0
         }
     }
     Box(Modifier.fillMaxSize()) {
         Scaffold(containerColor = Cream, bottomBar = {
         NavigationBar(containerColor = Cream, tonalElevation = 0.dp) {
-            val labels = listOf("Home", "Favorites", "Stories", "Quiz", "Settings")
+            val labels = listOf("Home", "Favorites", "Stories", "Play", "Settings")
             val icons = listOf(
                 Icons.Rounded.Home,
                 Icons.Rounded.FavoriteBorder,
@@ -100,6 +105,7 @@ fun ZooApp() {
                         audio.stop()
                         storyViewModel.closeStoryPlayer()
                         selected = null
+                        activeMiniGame = null
                         tab = index
                     },
                     icon = { Icon(icons[index], null) },
@@ -171,7 +177,47 @@ fun ZooApp() {
                     onOpenProfile = { profile = true },
                 )
 
-                tab == 3 -> QuizScreen(
+                tab == 3 && activeMiniGame == "memory" -> SoundMemoryScreen(
+                    state = memoryState,
+                    audio = audio,
+                    isProUnlocked = storyState.isProUnlocked,
+                    onSelectDifficulty = { difficulty ->
+                        audio.stop()
+                        if (difficulty.isPro && !storyState.isProUnlocked) {
+                            pendingProFeatureTitle = "Sound Memory · Explorer Mode (4 × 3)"
+                        } else {
+                            memoryViewModel.startNewGame(difficulty)
+                        }
+                    },
+                    onCardTapped = { cardId ->
+                        memoryViewModel.onCardTapped(
+                            cardId = cardId,
+                            onPlayAnimalSound = { played -> audio.play(played) },
+                        )
+                    },
+                    onPlayAgain = {
+                        audio.stop()
+                        memoryViewModel.startNewGame(memoryState.difficulty, nextLevel = false)
+                    },
+                    onNextLevel = {
+                        audio.stop()
+                        if (memoryState.difficulty == MemoryDifficulty.EASY) {
+                            if (storyState.isProUnlocked) {
+                                memoryViewModel.startNewGame(MemoryDifficulty.EXPLORER, nextLevel = false)
+                            } else {
+                                pendingProFeatureTitle = "Sound Memory · Explorer Mode (4 × 3)"
+                            }
+                        } else {
+                            memoryViewModel.startNewGame(MemoryDifficulty.EXPLORER, nextLevel = true)
+                        }
+                    },
+                    onBack = {
+                        audio.stop()
+                        activeMiniGame = null
+                    },
+                )
+
+                tab == 3 && activeMiniGame == "quiz" -> QuizScreen(
                     audio = audio,
                     onQuizCompleted = { score, _, mode, difficulty ->
                         val updated = explorerProgress.copy(
@@ -185,7 +231,21 @@ fun ZooApp() {
                         explorerProgress = updated
                         progressStore.save(updated)
                     },
-                    close = { audio.stop(); tab = 0 },
+                    close = { audio.stop(); activeMiniGame = null },
+                )
+
+                tab == 3 -> PlayHubScreen(
+                    isProUnlocked = storyState.isProUnlocked,
+                    onOpenSoundMemory = {
+                        audio.stop()
+                        memoryViewModel.startNewGame(MemoryDifficulty.EASY)
+                        activeMiniGame = "memory"
+                    },
+                    onOpenSoundQuiz = {
+                        audio.stop()
+                        activeMiniGame = "quiz"
+                    },
+                    onOpenProfile = { profile = true },
                 )
                 else -> SettingsScreen(
                     audio = audio,
@@ -196,11 +256,18 @@ fun ZooApp() {
             }
         }
     }
-    storyState.pendingLockedStory?.let { lockedStory ->
+    val gateTitle = storyState.pendingLockedStory?.title ?: pendingProFeatureTitle
+    if (gateTitle != null) {
         ParentalGateDialog(
-            storyTitle = lockedStory.title,
-            onDismiss = { storyViewModel.dismissParentalGate() },
-            onVerified = { storyViewModel.onParentalGatePassed() },
+            storyTitle = gateTitle,
+            onDismiss = {
+                storyViewModel.dismissParentalGate()
+                pendingProFeatureTitle = null
+            },
+            onVerified = {
+                pendingProFeatureTitle = null
+                storyViewModel.onParentalGatePassed()
+            },
         )
     }
     if (storyState.showPaywallDialog) {
