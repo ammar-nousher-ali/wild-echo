@@ -1,12 +1,14 @@
 # Audio sources
 
-Playback files live in `app/src/main/res/raw`. `audio-sources.json` maps their short filenames to the supplied source filenames.
+Playback files live in `app/src/main/res/raw`. `audio-sources.json` maps supplied MP3 filenames to their original sources.
 
-50 of 58 catalog animals have bundled MP3 audio (49 supplied animal recordings + Dinosaur labeled as fantasy effects), with multiple variants selectable in `PlayerScreen`.
+60 of 67 catalog animals have bundled offline audio:
+- 50 modern animals with supplied MP3 recordings.
+- 10 prehistoric/extinct animals (`Dinosaur`, `Pteranodon`, `Mosasaurus`, `Plesiosaurus`, `Woolly Mammoth`, `Saber-Toothed Cat`, `Megalodon`, `Dunkleosteus`, `Trilobite`, `Meganeura`) with labeled `"Fantasy effect"` audio variants (`Mosasaurus`, `Trilobite`, and `Meganeura` currently use synthesized WAV placeholders).
 
-## Missing recordings (8 animals)
+## Missing audio (7 animals)
 
-Antelope, Bat, Lizard, Panda, Penguin, Rabbit, Raccoon, Scorpion.
+Antelope, Bat, Lizard, Penguin, Rabbit, Raccoon, Scorpion.
 
 ## Unused supplied recordings
 

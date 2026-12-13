@@ -223,6 +223,9 @@ val suppliedClips: Map<String, List<SoundClip>> = mapOf(
         SoundClip(R.raw.owl_3, "Hoot 3", 3024, "Supplied audio"),
         SoundClip(R.raw.owl_4, "Hoot 4", 3024, "Supplied audio"),
     ),
+    "Panda" to listOf(
+        SoundClip(R.raw.panda_1, "Bleat", 2040, "Supplied audio"),
+    ),
     "Pig" to listOf(
         SoundClip(R.raw.pig_1, "Oink 1", 2040, "Supplied audio"),
         SoundClip(R.raw.pig_2, "Oink 2", 2040, "Supplied audio"),
@@ -306,6 +309,52 @@ val suppliedClips: Map<String, List<SoundClip>> = mapOf(
         SoundClip(R.raw.zebra_2, "Bray 2", 2040, "Supplied audio"),
         SoundClip(R.raw.zebra_3, "Bray 3", 2040, "Supplied audio"),
         SoundClip(R.raw.zebra_4, "Bray 4", 2040, "Supplied audio"),
+    ),
+    "Pteranodon" to listOf(
+        SoundClip(R.raw.pteranodon_1, "Imagined screech 1", 2040, "Fantasy effect"),
+        SoundClip(R.raw.pteranodon_2, "Imagined screech 2", 2040, "Fantasy effect"),
+        SoundClip(R.raw.pteranodon_3, "Imagined screech 3", 2040, "Fantasy effect"),
+        SoundClip(R.raw.pteranodon_4, "Imagined screech 4", 2040, "Fantasy effect"),
+    ),
+    "Mosasaurus" to listOf(
+        SoundClip(R.raw.mosasaurus_1, "Imagined splash 1", 2600, "Fantasy effect"),
+        SoundClip(R.raw.mosasaurus_2, "Imagined splash 2", 2200, "Fantasy effect"),
+    ),
+    "Plesiosaurus" to listOf(
+        SoundClip(R.raw.plesiosaurus_1, "Imagined hum 1", 2040, "Fantasy effect"),
+        SoundClip(R.raw.plesiosaurus_2, "Imagined hum 2", 2040, "Fantasy effect"),
+        SoundClip(R.raw.plesiosaurus_3, "Imagined hum 3", 2040, "Fantasy effect"),
+        SoundClip(R.raw.plesiosaurus_4, "Imagined hum 4", 2040, "Fantasy effect"),
+    ),
+    "Woolly Mammoth" to listOf(
+        SoundClip(R.raw.woolly_mammoth_1, "Imagined trumpet 1", 2040, "Fantasy effect"),
+        SoundClip(R.raw.woolly_mammoth_2, "Imagined trumpet 2", 2040, "Fantasy effect"),
+        SoundClip(R.raw.woolly_mammoth_3, "Imagined trumpet 3", 2040, "Fantasy effect"),
+        SoundClip(R.raw.woolly_mammoth_4, "Imagined trumpet 4", 2040, "Fantasy effect"),
+    ),
+    "Saber-Toothed Cat" to listOf(
+        SoundClip(R.raw.saber_toothed_cat_1, "Imagined growl 1", 2040, "Fantasy effect"),
+        SoundClip(R.raw.saber_toothed_cat_2, "Imagined growl 2", 2040, "Fantasy effect"),
+    ),
+    "Megalodon" to listOf(
+        SoundClip(R.raw.megalodon_1, "Imagined water surge 1", 2040, "Fantasy effect"),
+        SoundClip(R.raw.megalodon_2, "Imagined water surge 2", 2040, "Fantasy effect"),
+        SoundClip(R.raw.megalodon_3, "Imagined water surge 3", 2040, "Fantasy effect"),
+        SoundClip(R.raw.megalodon_4, "Imagined water surge 4", 2040, "Fantasy effect"),
+    ),
+    "Dunkleosteus" to listOf(
+        SoundClip(R.raw.dunkleosteus_1, "Imagined snap 1", 2040, "Fantasy effect"),
+        SoundClip(R.raw.dunkleosteus_2, "Imagined snap 2", 2040, "Fantasy effect"),
+        SoundClip(R.raw.dunkleosteus_3, "Imagined snap 3", 2040, "Fantasy effect"),
+        SoundClip(R.raw.dunkleosteus_4, "Imagined snap 4", 2040, "Fantasy effect"),
+    ),
+    "Trilobite" to listOf(
+        SoundClip(R.raw.trilobite_1, "Imagined scuttle 1", 2000, "Fantasy effect"),
+        SoundClip(R.raw.trilobite_2, "Imagined scuttle 2", 1700, "Fantasy effect"),
+    ),
+    "Meganeura" to listOf(
+        SoundClip(R.raw.meganeura_1, "Imagined wing buzz 1", 2200, "Fantasy effect"),
+        SoundClip(R.raw.meganeura_2, "Imagined wing buzz 2", 1900, "Fantasy effect"),
     ),
 )
 
