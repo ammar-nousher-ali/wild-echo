@@ -10,6 +10,7 @@ import com.noustudio.wildecho.data.ExplorerProgressStore
 import com.noustudio.wildecho.data.HabitatSorterMode
 import com.noustudio.wildecho.data.HideAndSeekScene
 import com.noustudio.wildecho.data.MemoryDifficulty
+import com.noustudio.wildecho.data.NightExpedition
 import com.noustudio.wildecho.data.ProEntitlementRepository
 import com.noustudio.wildecho.data.QuizDifficulty
 import com.noustudio.wildecho.data.QuizMode
@@ -19,6 +20,7 @@ import com.noustudio.wildecho.data.animals
 import com.noustudio.wildecho.viewmodel.BabyParentMatchViewModel
 import com.noustudio.wildecho.viewmodel.HabitatSorterViewModel
 import com.noustudio.wildecho.viewmodel.HideAndSeekViewModel
+import com.noustudio.wildecho.viewmodel.NightFlashlightViewModel
 import com.noustudio.wildecho.viewmodel.SoundMemoryViewModel
 import com.noustudio.wildecho.viewmodel.StoryViewModel
 import androidx.compose.foundation.layout.*
@@ -74,6 +76,8 @@ fun ZooApp() {
     val hideAndSeekState by hideAndSeekViewModel.uiState.collectAsState()
     val babyParentViewModel: BabyParentMatchViewModel = viewModel()
     val babyParentState by babyParentViewModel.uiState.collectAsState()
+    val flashlightViewModel: NightFlashlightViewModel = viewModel()
+    val flashlightState by flashlightViewModel.uiState.collectAsState()
     val audio = remember {
         SoundEngine(context).apply {
             volume = prefs.getFloat("volume", .8f); loop = prefs.getBoolean("loop", false)
@@ -105,6 +109,7 @@ fun ZooApp() {
             if (event == Lifecycle.Event.ON_STOP) {
                 audio.pause()
                 storyViewModel.onAppBackgrounded()
+                flashlightViewModel.stopTimers()
             }
         }
         (context as ComponentActivity).lifecycle.addObserver(observer)
@@ -366,6 +371,41 @@ fun ZooApp() {
                     },
                 )
 
+                tab == 3 && activeMiniGame == "flashlight" -> NightFlashlightScreen(
+                    state = flashlightState,
+                    isProUnlocked = storyState.isProUnlocked,
+                    onSelectExpedition = { expedition ->
+                        audio.stop()
+                        if (expedition.isPro && !storyState.isProUnlocked) {
+                            flashlightViewModel.stopTimers()
+                            pendingProFeatureTitle = "Night Safari · ${expedition.label}"
+                        } else {
+                            flashlightViewModel.startExpedition(expedition)
+                        }
+                    },
+                    onPlayClue = { animal -> audio.play(animal) },
+                    onReplayClick = { flashlightViewModel.replaySound() },
+                    onAnimalDiscovered = {
+                        flashlightViewModel.onAnimalDiscovered(
+                            onPlayAnimalSound = { animal -> audio.play(animal) },
+                        )
+                    },
+                    onNextRound = {
+                        audio.stop()
+                        flashlightViewModel.nextRound()
+                    },
+                    onPlayAgain = {
+                        audio.stop()
+                        flashlightViewModel.startExpedition(flashlightState.expedition)
+                    },
+                    onStopTimers = { flashlightViewModel.stopTimers() },
+                    onBack = {
+                        audio.stop()
+                        flashlightViewModel.stopTimers()
+                        activeMiniGame = null
+                    },
+                )
+
                 tab == 3 && activeMiniGame == "quiz" -> QuizScreen(
                     audio = audio,
                     onQuizCompleted = { score, _, mode, difficulty ->
@@ -404,6 +444,11 @@ fun ZooApp() {
                         audio.stop()
                         babyParentViewModel.startPack(AnimalFamilyPack.FARM_FAMILIES)
                         activeMiniGame = "baby_parent"
+                    },
+                    onOpenNightFlashlight = {
+                        audio.stop()
+                        flashlightViewModel.startExpedition(NightExpedition.BACKYARD_NIGHT)
+                        activeMiniGame = "flashlight"
                     },
                     onOpenSoundQuiz = {
                         audio.stop()

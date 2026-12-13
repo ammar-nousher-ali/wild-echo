@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Forest
@@ -51,6 +52,7 @@ fun PlayHubScreen(
     onOpenHabitatSorter: () -> Unit,
     onOpenHideAndSeek: () -> Unit,
     onOpenBabyParentMatch: () -> Unit,
+    onOpenNightFlashlight: () -> Unit,
     onOpenSoundQuiz: () -> Unit,
     onOpenProfile: () -> Unit,
 ) {
@@ -145,6 +147,18 @@ fun PlayHubScreen(
             icon = Icons.Rounded.Favorite,
             previewAnimals = listOf("Sheep", "Cat", "Duck"),
             onClick = onOpenBabyParentMatch,
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        MiniGameCard(
+            badgeText = "Bedtime Calm · Ages 2–5",
+            title = "Night Safari Flashlight",
+            subtitle = "Slide a soft golden flashlight across the dark forest to spot sleepy animals by sound.",
+            containerColor = Color(0xFFE6EBC2),
+            icon = Icons.Rounded.Bedtime,
+            previewAnimals = listOf("Owl", "Wolf", "Humpback Whale"),
+            onClick = onOpenNightFlashlight,
         )
 
         Spacer(Modifier.height(16.dp))
