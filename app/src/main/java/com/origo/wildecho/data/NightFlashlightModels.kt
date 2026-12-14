@@ -18,7 +18,7 @@ enum class NightExpedition(
     DEEP_JUNGLE(
         label = "Deep Jungle",
         scenePhrase = "the night forest",
-        isPro = true,
+        isPro = false,
         categories = setOf("Jungle"),
     ),
     MIDNIGHT_OCEAN(

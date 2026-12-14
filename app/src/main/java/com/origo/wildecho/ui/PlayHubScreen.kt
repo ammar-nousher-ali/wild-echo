@@ -128,7 +128,7 @@ fun PlayHubScreen(
         Spacer(Modifier.height(16.dp))
 
         MiniGameCard(
-            badgeText = if (isProUnlocked) "3 Scenes Unlocked" else "Free Meadow · Pro Jungle & Reef",
+            badgeText = if (isProUnlocked) "3 Scenes Unlocked" else "2 Free Scenes · Pro Ocean Reef",
             title = "Who's Hiding?",
             subtitle = "Listen for a hidden voice, watch the gentle rustle, and peek behind 3 spots.",
             containerColor = Color(0xFFF4DFD2),

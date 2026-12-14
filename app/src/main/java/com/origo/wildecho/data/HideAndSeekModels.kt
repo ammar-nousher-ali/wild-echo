@@ -26,7 +26,7 @@ enum class HideAndSeekScene(
     NIGHT_JUNGLE(
         label = "Night Jungle",
         subtitle = "Moonlit bushes in the deep forest",
-        isPro = true,
+        isPro = false,
         stageBackground = Color(0xFF121A14),
         spotPrimaryColor = Color(0xFF2E5A36),
         spotHighlightColor = Color(0xFF427A4C),

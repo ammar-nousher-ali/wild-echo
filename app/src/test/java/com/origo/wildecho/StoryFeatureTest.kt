@@ -30,12 +30,14 @@ class StoryFeatureTest {
         val longTales = stories.filter { it.isLongTale }
 
         assertEquals(4, littleTales.size)
-        assertEquals(1, littleTales.count { !it.isPro })
-        assertEquals(3, littleTales.count { it.isPro })
+        assertEquals(3, littleTales.count { !it.isPro })
+        assertEquals(1, littleTales.count { it.isPro })
+        assertTrue(littleTales.last().isPro)
 
         assertEquals(4, longTales.size)
-        assertEquals(1, longTales.count { !it.isPro })
-        assertEquals(3, longTales.count { it.isPro })
+        assertEquals(3, longTales.count { !it.isPro })
+        assertEquals(1, longTales.count { it.isPro })
+        assertTrue(longTales.last().isPro)
         assertTrue(longTales.all { it.chapters.size == 4 && !it.ambientSoundscape.isNullOrBlank() })
 
         val freeLongTale = longTales.first { !it.isPro }
