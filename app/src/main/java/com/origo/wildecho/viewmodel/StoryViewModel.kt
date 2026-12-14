@@ -3,8 +3,6 @@ package com.origo.wildecho.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.origo.wildecho.audio.StoryAudioController
-import com.origo.wildecho.audio.StoryNotificationController
-import com.origo.wildecho.audio.StoryPlaybackBridge
 import com.origo.wildecho.data.BedtimeStory
 import com.origo.wildecho.data.NarrationStyle
 import com.origo.wildecho.data.ProEntitlementRepository
@@ -58,7 +56,6 @@ class StoryViewModel(
     private val bookmarkStore: StoryBookmarkStore,
     private val entitlementRepository: ProEntitlementRepository,
     private val audioController: StoryAudioController,
-    private val notificationController: StoryNotificationController,
 ) : ViewModel() {
 
     private val loadedStories = storyRepository.loadStories()
@@ -92,14 +89,10 @@ class StoryViewModel(
         entitlementRepository.refreshEntitlement()
 
         audioController.onAudioFocusLost = { onAudioFocusLost() }
-        StoryPlaybackBridge.onTogglePlayPause = { togglePlayPause() }
-        StoryPlaybackBridge.onRewind15s = { rewindBySeconds(15) }
-        StoryPlaybackBridge.onStopPlayback = { closeStoryPlayer() }
     }
 
     fun onAudioFocusLost() {
         _uiState.update { it.copy(isPlaying = false, animalCuePlaying = false) }
-        syncPlaybackNotification()
     }
 
     fun onStoryClicked(story: BedtimeStory) {
@@ -204,7 +197,6 @@ class StoryViewModel(
         if (ambientOn) {
             audioController.startAmbientBed(story.ambientSoundscape)
         }
-        syncPlaybackNotification()
         playCurrentSegment()
     }
 
@@ -214,7 +206,6 @@ class StoryViewModel(
         cancelSleepTimer()
         audioController.stopAll()
         audioController.setMasterVolume(1f)
-        notificationController.stop()
         _uiState.update {
             it.copy(
                 activeStory = null,
@@ -239,14 +230,12 @@ class StoryViewModel(
             fadeOutJob?.cancel()
             audioController.pauseAll()
             _uiState.update { it.copy(isPlaying = false, animalCuePlaying = false) }
-            syncPlaybackNotification()
         } else {
             audioController.setMasterVolume(1f)
             _uiState.update { it.copy(isPlaying = true) }
             if (state.ambientEnabled && story.ambientSoundscape != null) {
                 audioController.startAmbientBed(story.ambientSoundscape)
             }
-            syncPlaybackNotification()
             if (state.waitingForAnimalTap) {
                 if (state.autoPlayCues) onAnimalActionTapped()
             } else if (!audioController.resumeNarrationIfMediaPlayer()) {
@@ -261,7 +250,6 @@ class StoryViewModel(
         advanceDelayJob?.cancel()
         if (audioController.rewindNarration(seconds * 1000)) {
             _uiState.update { it.copy(waitingForAnimalTap = false, isPlaying = true) }
-            syncPlaybackNotification()
             return
         }
         val targetIndex = if (state.waitingForAnimalTap) {
@@ -381,8 +369,12 @@ class StoryViewModel(
 
     fun onAppBackgrounded() {
         val state = _uiState.value
-        if (state.isPlaying && state.activeStory?.isLongTale != true) {
+        if (state.activeStory != null) {
+            saveBookmarkForCurrentPosition(completed = state.storyCompleted)
+        }
+        if (state.isPlaying) {
             advanceDelayJob?.cancel()
+            fadeOutJob?.cancel()
             audioController.pauseAll()
             _uiState.update { it.copy(isPlaying = false, animalCuePlaying = false) }
         }
@@ -405,7 +397,6 @@ class StoryViewModel(
         if (_uiState.value.ambientEnabled && story.ambientSoundscape != null) {
             audioController.startAmbientBed(story.ambientSoundscape)
         }
-        syncPlaybackNotification()
         playCurrentSegment()
     }
 
@@ -448,7 +439,6 @@ class StoryViewModel(
         if (nextIndex >= story.segments.size) {
             saveBookmarkForCurrentPosition(completed = true)
             audioController.stopAll()
-            notificationController.stop()
             _uiState.update {
                 it.copy(
                     isPlaying = false,
@@ -481,7 +471,6 @@ class StoryViewModel(
             )
         }
         saveBookmarkForCurrentPosition(completed = false)
-        syncPlaybackNotification()
         playCurrentSegment()
     }
 
@@ -507,7 +496,6 @@ class StoryViewModel(
                 sleepTimerRemainingSec = 0,
             )
         }
-        syncPlaybackNotification()
     }
 
     private fun saveBookmarkForCurrentPosition(completed: Boolean) {
@@ -525,21 +513,6 @@ class StoryViewModel(
         _uiState.update { it.copy(bookmarks = it.bookmarks + (story.id to bookmark)) }
     }
 
-    private fun syncPlaybackNotification() {
-        val state = _uiState.value
-        val story = state.activeStory
-        if (story != null && story.isLongTale) {
-            val subtitle = state.currentChapter?.chapterTitle ?: story.ambientSoundscape.orEmpty()
-            notificationController.update(
-                title = story.title,
-                subtitle = subtitle,
-                isPlaying = state.isPlaying,
-            )
-        } else {
-            notificationController.stop()
-        }
-    }
-
     private fun cancelSleepTimer() {
         sleepTimerJob?.cancel()
         sleepTimerJob = null
@@ -550,10 +523,6 @@ class StoryViewModel(
         advanceDelayJob?.cancel()
         fadeOutJob?.cancel()
         cancelSleepTimer()
-        StoryPlaybackBridge.onTogglePlayPause = null
-        StoryPlaybackBridge.onRewind15s = null
-        StoryPlaybackBridge.onStopPlayback = null
-        notificationController.stop()
         entitlementRepository.stopListening()
         audioController.release()
     }

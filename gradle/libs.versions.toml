@@ -10,7 +10,6 @@ material = "1.14.0"
 activityCompose = "1.12.1"
 composeBom = "2025.08.00"
 lifecycleViewmodelCompose = "2.8.7"
-media = "1.7.0"
 
 # RevenueCat
 revenuecat = "9.9.0"
@@ -37,9 +36,8 @@ androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-toolin
 androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 
-# Lifecycle & Media
+# Lifecycle
 androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycleViewmodelCompose" }
-androidx-media = { group = "androidx.media", name = "media", version.ref = "media" }
 
 # RevenueCat
 revenuecat-purchases = { group = "com.revenuecat.purchases", name = "purchases", version.ref = "revenuecat" }

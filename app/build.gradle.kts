@@ -61,9 +61,8 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.compose.ui.tooling.preview)
 
-    // Lifecycle & Media
+    // Lifecycle
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.androidx.media)
 
     // Monetization (RevenueCat)
     implementation(libs.revenuecat.purchases)

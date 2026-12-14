@@ -2,7 +2,6 @@ package com.origo.wildecho.ui
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.origo.wildecho.audio.AndroidStoryNotificationController
 import com.origo.wildecho.audio.SoundEngine
 import com.origo.wildecho.audio.StoryAudioController
 import com.origo.wildecho.data.AnimalFamilyPack
@@ -95,7 +94,6 @@ fun ZooApp() {
                         bookmarkStore = StoryBookmarkStore(appPrefs),
                         entitlementRepository = ProEntitlementRepository(appPrefs),
                         audioController = StoryAudioController(appContext),
-                        notificationController = AndroidStoryNotificationController(appContext),
                     ) as T
                 }
             }
