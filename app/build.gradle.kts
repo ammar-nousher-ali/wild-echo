@@ -12,13 +12,13 @@ val localProps = Properties().apply {
 val revenueCatApiKey = localProps.getProperty("REVENUECAT_API_KEY", "")
 
 android {
-    namespace = "com.noustudio.wildecho"
+    namespace = "com.origo.wildecho"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.noustudio.wildecho"
+        applicationId = "com.origo.wildecho"
         minSdk = 29
         targetSdk = 37
         versionCode = 1
