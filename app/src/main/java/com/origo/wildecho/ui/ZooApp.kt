@@ -35,6 +35,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -42,7 +44,37 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.origo.wildecho.WildEchoApp
 import kotlinx.coroutines.delay
+
+private sealed interface GatedAction {
+    val gateKey: String
+    val description: String
+
+    data class UnlockPro(val featureTitle: String) : GatedAction {
+        override val gateKey: String get() = featureTitle
+        override val description: String
+            get() = "\"$featureTitle\" is part of Wild Echo Pro. Solve this quick question to continue."
+    }
+
+    data class ShareAnimalFact(val shareText: String) : GatedAction {
+        override val gateKey: String get() = "share_fact"
+        override val description: String
+            get() = "Sharing opens another app on this device. Solve this quick question to continue."
+    }
+
+    data object RestorePurchases : GatedAction {
+        override val gateKey: String get() = "restore_purchases"
+        override val description: String
+            get() = "Check Google Play for an existing Wild Echo Pro subscription. Solve this quick question to continue."
+    }
+
+    data object OpenPrivacyPolicy : GatedAction {
+        override val gateKey: String get() = "privacy_policy"
+        override val description: String
+            get() = "Opening the Privacy Policy leaves the app in your web browser. Solve this quick question to continue."
+    }
+}
 
 @Composable
 fun ZooApp() {
@@ -99,7 +131,7 @@ fun ZooApp() {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var activeMiniGame by rememberSaveable { mutableStateOf<String?>(null) }
-    var pendingProFeatureTitle by rememberSaveable { mutableStateOf<String?>(null) }
+    var pendingGatedAction by remember { mutableStateOf<GatedAction?>(null) }
     var favorites by remember {
         mutableStateOf(
             prefs.getStringSet("favorites", emptySet())!!.toSet()
@@ -203,9 +235,13 @@ fun ZooApp() {
                     isProUnlocked = storyState.isProUnlocked,
                     saved = animal.name in favorites,
                     favorite = { favorite(animal.name) },
+                    onRequestShare = { shareText ->
+                        audio.stop()
+                        pendingGatedAction = GatedAction.ShareAnimalFact(shareText)
+                    },
                     onUnlockProFact = {
                         audio.stop()
-                        pendingProFeatureTitle = "Junior Field Guide · ${animal.name} Deep-Dive"
+                        pendingGatedAction = GatedAction.UnlockPro("Junior Field Guide · ${animal.name} Deep-Dive")
                     },
                     back = { selected = null },
                 )
@@ -242,7 +278,7 @@ fun ZooApp() {
                     onSelectDifficulty = { difficulty ->
                         audio.stop()
                         if (difficulty.isPro && !storyState.isProUnlocked) {
-                            pendingProFeatureTitle = "Sound Memory · Explorer Mode (4 × 3)"
+                            pendingGatedAction = GatedAction.UnlockPro("Sound Memory · Explorer Mode (4 × 3)")
                         } else {
                             memoryViewModel.startNewGame(difficulty)
                         }
@@ -263,7 +299,7 @@ fun ZooApp() {
                             if (storyState.isProUnlocked) {
                                 memoryViewModel.startNewGame(MemoryDifficulty.EXPLORER, nextLevel = false)
                             } else {
-                                pendingProFeatureTitle = "Sound Memory · Explorer Mode (4 × 3)"
+                                pendingGatedAction = GatedAction.UnlockPro("Sound Memory · Explorer Mode (4 × 3)")
                             }
                         } else {
                             memoryViewModel.startNewGame(MemoryDifficulty.EXPLORER, nextLevel = true)
@@ -282,7 +318,7 @@ fun ZooApp() {
                     onSelectMode = { mode ->
                         audio.stop()
                         if (mode.isPro && !storyState.isProUnlocked) {
-                            pendingProFeatureTitle = "Habitat Sorter · Endless Safari Mode"
+                            pendingGatedAction = GatedAction.UnlockPro("Habitat Sorter · Endless Safari Mode")
                         } else {
                             habitatViewModel.startMode(mode)
                         }
@@ -303,7 +339,7 @@ fun ZooApp() {
                         if (storyState.isProUnlocked) {
                             habitatViewModel.startMode(HabitatSorterMode.ENDLESS_STREAK)
                         } else {
-                            pendingProFeatureTitle = "Habitat Sorter · Endless Safari Mode"
+                            pendingGatedAction = GatedAction.UnlockPro("Habitat Sorter · Endless Safari Mode")
                         }
                     },
                     onBack = {
@@ -319,7 +355,7 @@ fun ZooApp() {
                     onSelectScene = { scene ->
                         audio.stop()
                         if (scene.isPro && !storyState.isProUnlocked) {
-                            pendingProFeatureTitle = "Who's Hiding? · ${scene.label}"
+                            pendingGatedAction = GatedAction.UnlockPro("Who's Hiding? · ${scene.label}")
                         } else {
                             hideAndSeekViewModel.startScene(scene)
                         }
@@ -353,7 +389,7 @@ fun ZooApp() {
                     onSelectPack = { pack ->
                         audio.stop()
                         if (pack.isPro && !storyState.isProUnlocked) {
-                            pendingProFeatureTitle = "Baby & Parent · ${pack.label}"
+                            pendingGatedAction = GatedAction.UnlockPro("Baby & Parent · ${pack.label}")
                         } else {
                             babyParentViewModel.startPack(pack)
                         }
@@ -387,7 +423,7 @@ fun ZooApp() {
                         audio.stop()
                         if (expedition.isPro && !storyState.isProUnlocked) {
                             flashlightViewModel.stopTimers()
-                            pendingProFeatureTitle = "Night Safari · ${expedition.label}"
+                            pendingGatedAction = GatedAction.UnlockPro("Night Safari · ${expedition.label}")
                         } else {
                             flashlightViewModel.startExpedition(expedition)
                         }
@@ -468,23 +504,48 @@ fun ZooApp() {
                 else -> SettingsScreen(
                     audio = audio,
                     favorites = favorites.size,
+                    isProUnlocked = storyState.isProUnlocked,
+                    restoreStatusMessage = storyState.settingsRestoreMessage,
+                    onRestorePurchases = { pendingGatedAction = GatedAction.RestorePurchases },
+                    onOpenPrivacyPolicy = { pendingGatedAction = GatedAction.OpenPrivacyPolicy },
                     debugSimulateFree = storyState.debugSimulateFree,
                     onToggleDebugSimulateFree = { storyViewModel.toggleDebugSimulateFree(it) },
                 )
             }
         }
     }
-    val gateTitle = storyState.pendingLockedStory?.title ?: pendingProFeatureTitle
-    if (gateTitle != null) {
+    val activeGateAction = storyState.pendingLockedStory?.let { GatedAction.UnlockPro(it.title) }
+        ?: pendingGatedAction
+    if (activeGateAction != null) {
         ParentalGateDialog(
-            storyTitle = gateTitle,
+            storyTitle = activeGateAction.gateKey,
+            description = activeGateAction.description,
             onDismiss = {
                 storyViewModel.dismissParentalGate()
-                pendingProFeatureTitle = null
+                pendingGatedAction = null
             },
             onVerified = {
-                pendingProFeatureTitle = null
-                storyViewModel.onParentalGatePassed()
+                pendingGatedAction = null
+                when (activeGateAction) {
+                    is GatedAction.UnlockPro -> storyViewModel.onParentalGatePassed()
+                    is GatedAction.ShareAnimalFact -> {
+                        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                            type = "text/plain"
+                            putExtra(Intent.EXTRA_TEXT, activeGateAction.shareText)
+                        }
+                        runCatching {
+                            context.startActivity(Intent.createChooser(shareIntent, "Share animal"))
+                        }
+                    }
+                    GatedAction.RestorePurchases -> storyViewModel.restoreProPurchasesFromSettings()
+                    GatedAction.OpenPrivacyPolicy -> {
+                        val browserIntent = Intent(
+                            Intent.ACTION_VIEW,
+                            Uri.parse(WildEchoApp.PRIVACY_POLICY_URL),
+                        )
+                        runCatching { context.startActivity(browserIntent) }
+                    }
+                }
             },
         )
     }

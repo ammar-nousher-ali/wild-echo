@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="animal_count">
+        <item quantity="one">%d animal</item>
+        <item quantity="other">%d animals</item>
+    </plurals>
+    <plurals name="animal_discover_count">
+        <item quantity="one">%d animal to discover</item>
+        <item quantity="other">%d animals to discover</item>
+    </plurals>
+    <plurals name="favorite_sound_count">
+        <item quantity="one">%d favorite sound saved</item>
+        <item quantity="other">%d favorite sounds saved</item>
+    </plurals>
+    <plurals name="star_count">
+        <item quantity="one">%d star</item>
+        <item quantity="other">%d stars</item>
+    </plurals>
+</resources>

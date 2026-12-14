@@ -1,5 +1,6 @@
 package com.origo.wildecho.ui
 
+import com.origo.wildecho.BuildConfig
 import com.origo.wildecho.WildEchoApp
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
@@ -69,15 +70,16 @@ internal fun generateParentalChallenge(random: Random = Random.Default): Parenta
 }
 
 /**
- * COPPA / Families-compliant Parental Gate shown before opening the RevenueCat paywall.
+ * COPPA / Families-compliant Parental Gate shown before purchases, restore, sharing, or external links.
  */
 @Composable
 fun ParentalGateDialog(
     storyTitle: String,
+    description: String = "\"$storyTitle\" is part of Wild Echo Pro. Solve this quick question to continue.",
     onDismiss: () -> Unit,
     onVerified: () -> Unit,
 ) {
-    val challenge = remember(storyTitle) { generateParentalChallenge() }
+    val challenge = remember(storyTitle, description) { generateParentalChallenge() }
     var input by remember { mutableStateOf("") }
     var showError by remember { mutableStateOf(false) }
 
@@ -95,7 +97,7 @@ fun ParentalGateDialog(
         text = {
             Column {
                 Text(
-                    text = "\"$storyTitle\" is part of Wild Echo Pro. Solve this quick question to continue.",
+                    text = description,
                     color = Muted,
                     fontSize = 13.sp,
                     lineHeight = 19.sp,
@@ -209,14 +211,18 @@ fun ProPaywallDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(
-                    text = "Unlock all interactive bedtime audio stories, gentle ocean and farm tales, and offline listening with the wild_echo_pro entitlement.",
+                    text = "Unlock all interactive bedtime audio stories, gentle ocean and farm tales, mini-game packs, and deep-dive species facts with Wild Echo Pro.",
                     color = Ink,
                     fontSize = 14.sp,
                     lineHeight = 20.sp,
                 )
                 if (!WildEchoApp.isRevenueCatConfigured) {
                     Text(
-                        text = "RevenueCat SDK is wired for entitlement \"${WildEchoApp.PRO_ENTITLEMENT_ID}\". Add your Google Play public key in WildEchoApp.kt to enable live purchases, or preview Pro stories locally below.",
+                        text = if (BuildConfig.DEBUG) {
+                            "Debug mode: add REVENUECAT_API_KEY in local.properties to enable live purchases, or preview Pro locally below."
+                        } else {
+                            "Store purchases are temporarily unavailable. Please try again later."
+                        },
                         color = Muted,
                         fontSize = 12.sp,
                         lineHeight = 17.sp,
@@ -240,7 +246,7 @@ fun ProPaywallDialog(
                     ) {
                         Text("Restore")
                     }
-                    if (!WildEchoApp.isRevenueCatConfigured) {
+                    if (!WildEchoApp.isRevenueCatConfigured && BuildConfig.DEBUG) {
                         Button(
                             onClick = onPreviewUnlock,
                             modifier = Modifier.weight(1f),

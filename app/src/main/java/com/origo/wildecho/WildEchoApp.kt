@@ -19,6 +19,12 @@ class WildEchoApp : Application() {
     companion object {
         const val PRO_ENTITLEMENT_ID = "wild_echo_pro"
 
+        /**
+         * Replace with your live hosted Privacy Policy URL before Google Play release.
+         * Must match the Privacy Policy URL entered in Google Play Console.
+         */
+        const val PRIVACY_POLICY_URL = "https://origo.wildecho.app/privacy"
+
         val isRevenueCatConfigured: Boolean
             get() = BuildConfig.REVENUECAT_API_KEY.isNotBlank() &&
                 !BuildConfig.REVENUECAT_API_KEY.startsWith("goog_REPLACE")

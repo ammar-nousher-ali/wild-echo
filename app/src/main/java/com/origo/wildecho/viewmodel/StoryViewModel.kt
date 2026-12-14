@@ -43,6 +43,7 @@ data class StoryUiState(
     val pendingLockedStory: BedtimeStory? = null,
     val showPaywallDialog: Boolean = false,
     val paywallMessage: String? = null,
+    val settingsRestoreMessage: String? = null,
 ) {
     val currentSegment: StorySegment?
         get() = activeStory?.segments?.getOrNull(currentSegmentIndex)
@@ -134,6 +135,21 @@ class StoryViewModel(
                     isProUnlocked = unlocked,
                     showPaywallDialog = !unlocked,
                     paywallMessage = if (unlocked) null else "No active Wild Echo Pro subscription found.",
+                )
+            }
+        }
+    }
+
+    fun restoreProPurchasesFromSettings() {
+        entitlementRepository.restorePurchases { unlocked ->
+            _uiState.update {
+                it.copy(
+                    isProUnlocked = unlocked,
+                    settingsRestoreMessage = if (unlocked) {
+                        "Wild Echo Pro is active on this device."
+                    } else {
+                        "No active Wild Echo Pro subscription found."
+                    },
                 )
             }
         }

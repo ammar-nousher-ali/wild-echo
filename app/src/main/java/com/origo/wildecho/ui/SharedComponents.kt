@@ -19,7 +19,7 @@ import kotlin.math.sin
 
 @Composable
 fun Heading(title:String, subtitle:String, modifier:Modifier=Modifier) {
-    Column(modifier) { Text(title,fontSize=30.sp,fontFamily=FontFamily.Serif,fontWeight=FontWeight.Bold,letterSpacing=(-.6).sp); Spacer(Modifier.height(6.dp)); Text(subtitle,color=Muted,fontSize=14.sp) }
+    Column(modifier) { Text(title,fontSize=30.sp,lineHeight=36.sp,fontFamily=FontFamily.Serif,fontWeight=FontWeight.Bold,letterSpacing=(-.6).sp); Spacer(Modifier.height(6.dp)); Text(subtitle,color=Muted,fontSize=14.sp) }
 }
 
 @Composable

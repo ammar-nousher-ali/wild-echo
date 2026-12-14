@@ -71,6 +71,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -78,6 +79,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
+import com.origo.wildecho.R
 import com.origo.wildecho.audio.SoundEngine
 import com.origo.wildecho.data.Animal
 import com.origo.wildecho.data.HabitatSorterMode
@@ -488,8 +490,18 @@ fun HabitatSorterScreen(
                     color = Ink,
                     modifier = Modifier.padding(top = 14.dp),
                 )
+                val starsLabel = pluralStringResource(
+                    R.plurals.star_count,
+                    state.earnedRatingStars,
+                    state.earnedRatingStars,
+                )
+                val animalsLabel = pluralStringResource(
+                    R.plurals.animal_count,
+                    state.totalInRound,
+                    state.totalInRound,
+                )
                 Text(
-                    text = "You earned ${state.earnedRatingStars} stars sorting all ${state.totalInRound} animals into Farm, Jungle, and Ocean.",
+                    text = "You earned $starsLabel sorting all $animalsLabel into Farm, Jungle, and Ocean.",
                     fontSize = 14.sp,
                     color = Muted,
                     textAlign = TextAlign.Center,

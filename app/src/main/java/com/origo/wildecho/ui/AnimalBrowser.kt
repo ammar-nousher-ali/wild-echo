@@ -1,5 +1,6 @@
 package com.origo.wildecho.ui
 
+import com.origo.wildecho.R
 import com.origo.wildecho.audio.SoundEngine
 import com.origo.wildecho.data.Animal
 import com.origo.wildecho.data.animals
@@ -20,24 +21,30 @@ import androidx.compose.foundation.lazy.grid.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.pluralStringResource
 
 @Composable
 internal fun AnimalBrowser(onlyFavorites:Boolean, favorites:Set<String>, audio:SoundEngine, open:(Animal)->Unit, favorite:(String)->Unit, profile:()->Unit) {
     var search by rememberSaveable { mutableStateOf("") }; var category by rememberSaveable { mutableStateOf("All") }
-    val filtered=animals.filter { (!onlyFavorites || it.name in favorites) && (category=="All" || it.category==category) && (it.name.contains(search,true)||it.sound.contains(search,true)) }
+    val filtered = animals.filter {
+        clipsFor(it).isNotEmpty() &&
+            (!onlyFavorites || it.name in favorites) &&
+            (category == "All" || it.category == category) &&
+            (it.name.contains(search, true) || it.sound.contains(search, true))
+    }
     LazyVerticalGrid(columns=GridCells.Fixed(2),contentPadding=PaddingValues(start=22.dp,end=22.dp,bottom=24.dp),horizontalArrangement=Arrangement.spacedBy(14.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
         item(span={GridItemSpan(2)}) {
             Column {
                 Row(Modifier.fillMaxWidth().padding(top=14.dp,bottom=22.dp),verticalAlignment=Alignment.CenterVertically) {
                     Surface(shape=RoundedCornerShape(13.dp),color=Forest,modifier=Modifier.size(42.dp)) { Box(contentAlignment=Alignment.Center) { Icon(Icons.Rounded.GraphicEq,null,tint=Color(0xFFF6D05A)) } }
-                    Text("ZooSounds",Modifier.weight(1f).padding(start=10.dp),fontSize=25.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=(-1).sp)
+                    Text("Wild Echo",Modifier.weight(1f).padding(start=10.dp),fontSize=25.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=(-1).sp)
                     FilledTonalIconButton(onClick=profile,colors=IconButtonDefaults.filledTonalIconButtonColors(containerColor=Color(0xFFF1ECDD)),modifier=Modifier.size(48.dp)) { Icon(Icons.Rounded.PersonOutline,"Open explorer profile",tint=Ink) }
                 }
                 Heading(if(onlyFavorites) "Your wild favorites" else "A world of wild sounds.",if(onlyFavorites) "Keep your favorite calls close." else "Little sounds. Big discoveries.")
                 Spacer(Modifier.height(22.dp))
                 OutlinedTextField(value=search,onValueChange={search=it},modifier=Modifier.fillMaxWidth(),placeholder={Text("Search animals or sounds",fontSize=14.sp)},leadingIcon={Icon(Icons.Rounded.Search,null,tint=Muted)},trailingIcon={if(search.isNotEmpty()) IconButton(onClick={search=""}){Icon(Icons.Rounded.Close,"Clear search")}},singleLine=true,shape=RoundedCornerShape(18.dp),colors=OutlinedTextFieldDefaults.colors(unfocusedContainerColor=Color(0xFFF3F1E8),focusedContainerColor=Color(0xFFF3F1E8),unfocusedBorderColor=Color.Transparent,focusedBorderColor=Forest))
                 Spacer(Modifier.height(26.dp))
-                Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) { Text("Explore Sounds",fontSize=21.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f)); Text("${filtered.size} animals",color=Muted,fontSize=12.sp) }
+                Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) { Text("Explore Sounds",fontSize=21.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f)); Text(pluralStringResource(R.plurals.animal_count, filtered.size, filtered.size),color=Muted,fontSize=12.sp) }
                 Row(Modifier.horizontalScroll(rememberScrollState()).padding(top=8.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                     listOf("All","Farm","Jungle","Ocean","Birds","Pets","Grassland","Wetlands","Insects","Prehistoric").forEach { label -> FilterChip(selected=category==label,onClick={category=label},label={Text(label,modifier=Modifier.padding(horizontal=9.dp))},modifier=Modifier.heightIn(min=48.dp),shape=RoundedCornerShape(24.dp),border=FilterChipDefaults.filterChipBorder(enabled=true,selected=category==label,borderColor=Color(0xFFE1E3D8)),colors=FilterChipDefaults.filterChipColors(selectedContainerColor=Forest,selectedLabelColor=Color.White,containerColor=Cream)) }
                 }

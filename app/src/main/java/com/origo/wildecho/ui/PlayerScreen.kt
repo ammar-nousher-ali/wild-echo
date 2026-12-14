@@ -17,7 +17,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.CircleShape
@@ -30,6 +29,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.style.TextAlign
 
 @Composable
 fun PlayerScreen(
@@ -39,6 +39,7 @@ fun PlayerScreen(
     isProUnlocked: Boolean,
     saved: Boolean,
     favorite: () -> Unit,
+    onRequestShare: (String) -> Unit,
     onUnlockProFact: () -> Unit,
     back: () -> Unit
 ) {
@@ -70,18 +71,16 @@ fun PlayerScreen(
             IconButton(onClick = back) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") }; Text(
             "SOUND EXPLORER",
             Modifier.weight(1f),
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            textAlign = TextAlign.Center,
             fontSize = 11.sp,
             letterSpacing = 2.sp,
             fontWeight = FontWeight.Bold,
             color = Muted
         ); IconButton(onClick = {
-            context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"; putExtra(
-                Intent.EXTRA_TEXT,
-                "Discover the ${animal.name}'s ${animal.sound.lowercase()} with ZooSounds! ${animal.fact}"
+            readAloud.stop()
+            onRequestShare(
+                "Discover the ${animal.name}'s ${animal.sound.lowercase()} with Wild Echo! ${animal.fact}"
             )
-            }, "Share animal"))
         }) { Icon(Icons.Rounded.Share, "Share animal fact") }
         }
         Box(Modifier
@@ -108,9 +107,11 @@ fun PlayerScreen(
         Text(
             animal.name,
             Modifier
-                .align(Alignment.CenterHorizontally)
+                .fillMaxWidth()
                 .padding(top = 14.dp),
             fontSize = 34.sp,
+            lineHeight = 40.sp,
+            textAlign = TextAlign.Center,
             fontFamily = FontFamily.Serif,
             fontWeight = FontWeight.Bold
         )
@@ -123,7 +124,11 @@ fun PlayerScreen(
             fontSize = 15.sp
         )
         Text(
-            if (clip == null) "Sound not available yet" else "${clip.kind} · offline",
+            when {
+                clip == null -> "Offline sound"
+                clip.kind.contains("Fantasy", ignoreCase = true) -> "Fantasy sound effect · offline"
+                else -> "Offline audio"
+            },
             Modifier
                 .align(Alignment.CenterHorizontally)
                 .padding(bottom = 8.dp),
