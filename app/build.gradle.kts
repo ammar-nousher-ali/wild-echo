@@ -65,8 +65,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
 
     // Monetization (RevenueCat)
-//    implementation(libs.revenuecat.purchases)
-//    implementation(libs.revenuecat.purchases.ui)
+    implementation(libs.revenuecat.purchases)
+    implementation(libs.revenuecat.purchases.ui)
 
     // Debug Tooling
     debugImplementation(libs.androidx.compose.ui.tooling)
