@@ -266,7 +266,7 @@ private fun SpeciesFactCard(
             ) {
                 Text(
                     text = if (isProCard) {
-                        "PRO DEEP-DIVE · FACT $factNumber OF $totalFacts"
+                        "DEEP-DIVE · FACT $factNumber OF $totalFacts"
                     } else {
                         "FIELD FACT $factNumber OF $totalFacts"
                     },

@@ -104,7 +104,7 @@ fun PlayHubScreen(
         Spacer(Modifier.height(22.dp))
 
         MiniGameCard(
-            badgeText = if (isProUnlocked) "Easy & Explorer Unlocked" else "Free Easy · Pro Explorer",
+            badgeText = if (isProUnlocked) "Easy & Explorer Modes" else "Free Easy · Pro Explorer",
             title = "Sound Memory Match",
             subtitle = "Flip picture and speaker cards to match each animal with its real voice.",
             containerColor = Color(0xFFDCEAD9),
@@ -116,7 +116,7 @@ fun PlayHubScreen(
         Spacer(Modifier.height(16.dp))
 
         MiniGameCard(
-            badgeText = if (isProUnlocked) "8-Animal & Endless Unlocked" else "Free Round · Pro Endless",
+            badgeText = if (isProUnlocked) "8-Animal & Endless Modes" else "Free Round · Pro Endless",
             title = "Habitat Sorter",
             subtitle = "Drag or tap each animal home to the Farm, Jungle, or Ocean.",
             containerColor = Color(0xFFD7EBEF),
@@ -128,7 +128,7 @@ fun PlayHubScreen(
         Spacer(Modifier.height(16.dp))
 
         MiniGameCard(
-            badgeText = if (isProUnlocked) "3 Scenes Unlocked" else "2 Free Scenes · Pro Ocean Reef",
+            badgeText = if (isProUnlocked) "3 Nature Scenes" else "2 Free Scenes · Pro Ocean Reef",
             title = "Who's Hiding?",
             subtitle = "Listen for a hidden voice, watch the gentle rustle, and peek behind 3 spots.",
             containerColor = Color(0xFFF4DFD2),

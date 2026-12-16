@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Policy
-import androidx.compose.material.icons.rounded.Restore
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
@@ -44,12 +43,7 @@ import com.origo.wildecho.data.clipsFor
 fun SettingsScreen(
     audio: SoundEngine,
     favorites: Int,
-    isProUnlocked: Boolean = false,
-    restoreStatusMessage: String? = null,
-    onRestorePurchases: () -> Unit = {},
     onOpenPrivacyPolicy: () -> Unit = {},
-    debugSimulateFree: Boolean = false,
-    onToggleDebugSimulateFree: (Boolean) -> Unit = {},
 ) {
     val playableAnimalCount = remember { animals.count { clipsFor(it).isNotEmpty() } }
     val discoverLabel = pluralStringResource(
@@ -134,32 +128,11 @@ fun SettingsScreen(
                 Column {
                     Text("Parents & Privacy", fontWeight = FontWeight.Bold, fontSize = 19.sp, color = Ink)
                     Text(
-                        text = if (isProUnlocked) {
-                            "Wild Echo Pro is active. Grown-up check required below."
-                        } else {
-                            "Manage purchases and view our privacy policy with a grown-up check."
-                        },
+                        text = "Wild Echo works offline with no ads and no accounts. View our privacy policy with a grown-up check.",
                         fontSize = 12.sp,
                         color = Muted,
                         lineHeight = 18.sp,
                         modifier = Modifier.padding(top = 4.dp),
-                    )
-                }
-                OutlinedButton(
-                    onClick = onRestorePurchases,
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
-                ) {
-                    Icon(Icons.Rounded.Restore, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text("Restore Purchases", fontWeight = FontWeight.SemiBold)
-                }
-                if (restoreStatusMessage != null) {
-                    Text(
-                        text = restoreStatusMessage,
-                        fontSize = 12.sp,
-                        color = Forest,
-                        lineHeight = 18.sp,
                     )
                 }
                 OutlinedButton(
@@ -170,26 +143,6 @@ fun SettingsScreen(
                     Icon(Icons.Rounded.Policy, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text("Privacy Policy", fontWeight = FontWeight.SemiBold)
-                }
-            }
-        }
-
-        if (BuildConfig.DEBUG) {
-            Spacer(Modifier.height(20.dp))
-            Surface(color = Color(0xFFEDEBE2), shape = RoundedCornerShape(24.dp)) {
-                Column(Modifier.padding(22.dp)) {
-                    Text("Developer Testing (Debug only)", fontWeight = FontWeight.Bold, fontSize = 17.sp, color = Ink)
-                    Row(Modifier.padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
-                            Text("Simulate Free User", fontWeight = FontWeight.SemiBold, color = Ink)
-                            Text("Lock Pro content to test Parental Gate & RevenueCat Paywall", fontSize = 12.sp, color = Muted)
-                        }
-                        Switch(
-                            checked = debugSimulateFree,
-                            onCheckedChange = onToggleDebugSimulateFree,
-                            modifier = Modifier.semantics { contentDescription = "Simulate Free User" },
-                        )
-                    }
                 }
             }
         }

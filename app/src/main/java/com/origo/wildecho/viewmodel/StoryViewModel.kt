@@ -5,7 +5,6 @@ import androidx.lifecycle.viewModelScope
 import com.origo.wildecho.audio.StoryAudioController
 import com.origo.wildecho.data.BedtimeStory
 import com.origo.wildecho.data.NarrationStyle
-import com.origo.wildecho.data.ProEntitlementRepository
 import com.origo.wildecho.data.SleepTimerOption
 import com.origo.wildecho.data.StoryBookmark
 import com.origo.wildecho.data.StoryBookmarkStore
@@ -13,7 +12,6 @@ import com.origo.wildecho.data.StoryChapter
 import com.origo.wildecho.data.StoryInteractionMode
 import com.origo.wildecho.data.StoryRepository
 import com.origo.wildecho.data.StorySegment
-import com.revenuecat.purchases.CustomerInfo
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,8 +23,6 @@ import kotlinx.coroutines.launch
 data class StoryUiState(
     val stories: List<BedtimeStory> = emptyList(),
     val bookmarks: Map<String, StoryBookmark> = emptyMap(),
-    val isProUnlocked: Boolean = false,
-    val debugSimulateFree: Boolean = false,
     val activeStory: BedtimeStory? = null,
     val currentSegmentIndex: Int = 0,
     val isPlaying: Boolean = false,
@@ -38,10 +34,6 @@ data class StoryUiState(
     val storyCompleted: Boolean = false,
     val sleepTimerOption: SleepTimerOption = SleepTimerOption.OFF,
     val sleepTimerRemainingSec: Int = 0,
-    val pendingLockedStory: BedtimeStory? = null,
-    val showPaywallDialog: Boolean = false,
-    val paywallMessage: String? = null,
-    val settingsRestoreMessage: String? = null,
 ) {
     val currentSegment: StorySegment?
         get() = activeStory?.segments?.getOrNull(currentSegmentIndex)
@@ -54,7 +46,6 @@ data class StoryUiState(
 class StoryViewModel(
     private val storyRepository: StoryRepository,
     private val bookmarkStore: StoryBookmarkStore,
-    private val entitlementRepository: ProEntitlementRepository,
     private val audioController: StoryAudioController,
 ) : ViewModel() {
 
@@ -64,8 +55,6 @@ class StoryViewModel(
         StoryUiState(
             stories = loadedStories,
             bookmarks = bookmarkStore.loadAll(loadedStories),
-            isProUnlocked = entitlementRepository.isProUnlocked.value,
-            debugSimulateFree = entitlementRepository.debugSimulateFree.value,
         ),
     )
     val uiState: StateFlow<StoryUiState> = _uiState.asStateFlow()
@@ -75,19 +64,6 @@ class StoryViewModel(
     private var advanceDelayJob: Job? = null
 
     init {
-        viewModelScope.launch {
-            entitlementRepository.isProUnlocked.collect { unlocked ->
-                _uiState.update { it.copy(isProUnlocked = unlocked) }
-            }
-        }
-        viewModelScope.launch {
-            entitlementRepository.debugSimulateFree.collect { simulateFree ->
-                _uiState.update { it.copy(debugSimulateFree = simulateFree) }
-            }
-        }
-        entitlementRepository.startListening()
-        entitlementRepository.refreshEntitlement()
-
         audioController.onAudioFocusLost = { onAudioFocusLost() }
     }
 
@@ -96,72 +72,7 @@ class StoryViewModel(
     }
 
     fun onStoryClicked(story: BedtimeStory) {
-        if (story.isPro && !_uiState.value.isProUnlocked) {
-            _uiState.update { it.copy(pendingLockedStory = story) }
-            return
-        }
         startOrResumeStory(story)
-    }
-
-    fun dismissParentalGate() {
-        _uiState.update { it.copy(pendingLockedStory = null) }
-    }
-
-    fun onParentalGatePassed() {
-        _uiState.update {
-            it.copy(
-                pendingLockedStory = null,
-                showPaywallDialog = true,
-                paywallMessage = null,
-            )
-        }
-    }
-
-    fun dismissPaywall() {
-        _uiState.update { it.copy(showPaywallDialog = false, paywallMessage = null) }
-    }
-
-    fun restoreProPurchases() {
-        entitlementRepository.restorePurchases { unlocked ->
-            _uiState.update {
-                it.copy(
-                    isProUnlocked = unlocked,
-                    showPaywallDialog = !unlocked,
-                    paywallMessage = if (unlocked) null else "No active Wild Echo Pro subscription found.",
-                )
-            }
-        }
-    }
-
-    fun restoreProPurchasesFromSettings() {
-        entitlementRepository.restorePurchases { unlocked ->
-            _uiState.update {
-                it.copy(
-                    isProUnlocked = unlocked,
-                    settingsRestoreMessage = if (unlocked) {
-                        "Wild Echo Pro is active on this device."
-                    } else {
-                        "No active Wild Echo Pro subscription found."
-                    },
-                )
-            }
-        }
-    }
-
-    fun onCustomerInfoUpdated(customerInfo: CustomerInfo) {
-        val unlocked = entitlementRepository.applyCustomerInfo(customerInfo)
-        if (unlocked) {
-            _uiState.update { it.copy(showPaywallDialog = false, paywallMessage = null) }
-        }
-    }
-
-    fun toggleDebugSimulateFree(enabled: Boolean) {
-        entitlementRepository.setDebugSimulateFree(enabled)
-    }
-
-    fun unlockProLocallyForPreview() {
-        entitlementRepository.updateCachedEntitlement(true)
-        _uiState.update { it.copy(showPaywallDialog = false, paywallMessage = null) }
     }
 
     fun startOrResumeStory(story: BedtimeStory, forceRestart: Boolean = false) {
@@ -523,7 +434,6 @@ class StoryViewModel(
         advanceDelayJob?.cancel()
         fadeOutJob?.cancel()
         cancelSleepTimer()
-        entitlementRepository.stopListening()
         audioController.release()
     }
 }

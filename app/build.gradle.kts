@@ -1,15 +1,7 @@
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
-
-val localProps = Properties().apply {
-    val file = rootProject.file("local.properties")
-    if (file.exists()) file.inputStream().use { load(it) }
-}
-val revenueCatApiKey = localProps.getProperty("REVENUECAT_API_KEY", "")
 
 android {
     namespace = "com.origo.wildecho"
@@ -24,7 +16,6 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        buildConfigField("String", "REVENUECAT_API_KEY", "\"$revenueCatApiKey\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -63,10 +54,6 @@ dependencies {
 
     // Lifecycle
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-
-    // Monetization (RevenueCat)
-    implementation(libs.revenuecat.purchases)
-    implementation(libs.revenuecat.purchases.ui)
 
     // Debug Tooling
     debugImplementation(libs.androidx.compose.ui.tooling)

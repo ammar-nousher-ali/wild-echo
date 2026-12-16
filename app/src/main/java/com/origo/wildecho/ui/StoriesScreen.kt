@@ -257,18 +257,14 @@ private fun StoryCard(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
-                            imageVector = if (isLocked) Icons.Rounded.Lock else Icons.Rounded.WorkspacePremium,
+                            imageVector = if (isLocked) Icons.Rounded.Lock else Icons.Rounded.Spa,
                             contentDescription = null,
                             tint = if (isLocked) Color(0xFFA57B21) else Forest,
                             modifier = Modifier.size(14.dp),
                         )
                         Spacer(Modifier.width(4.dp))
                         Text(
-                            text = when {
-                                isLocked -> "Pro"
-                                story.isPro -> "Pro · Unlocked"
-                                else -> "Free"
-                            },
+                            text = if (isLocked) "Pro" else "Free",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = if (isLocked) Color(0xFFA57B21) else Forest,
