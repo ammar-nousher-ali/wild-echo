@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -53,6 +54,7 @@ fun StickerBookDialog(
 ) {
     val badges = evaluateBadges(progress, favorites)
     val unlockedCount = badges.count { it.unlocked }
+    val columns = if (isTabletLayout()) 3 else 2
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -61,6 +63,7 @@ fun StickerBookDialog(
         Surface(
             modifier = Modifier
                 .fillMaxWidth()
+                .widthIn(max = 680.dp)
                 .padding(horizontal = 20.dp, vertical = 24.dp),
             shape = RoundedCornerShape(28.dp),
             color = Cream,
@@ -128,7 +131,7 @@ fun StickerBookDialog(
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    badges.chunked(2).forEach { rowBadges ->
+                    badges.chunked(columns).forEach { rowBadges ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -139,7 +142,7 @@ fun StickerBookDialog(
                                     modifier = Modifier.weight(1f),
                                 )
                             }
-                            if (rowBadges.size == 1) {
+                            repeat(columns - rowBadges.size) {
                                 Spacer(Modifier.weight(1f))
                             }
                         }

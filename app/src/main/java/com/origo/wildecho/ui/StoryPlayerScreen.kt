@@ -107,11 +107,311 @@ fun StoryPlayerScreen(
         label = "Pulse scale",
     )
 
+    val isExpanded = isExpandedLayout()
+    val maxContentWidth = if (isExpanded) 1040.dp else 680.dp
+
+    val artworkAndCue: @Composable () -> Unit = {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(if (isExpanded) 248.dp else 198.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (state.waitingForAnimalTap || state.animalCuePlaying) {
+                    Box(
+                        modifier = Modifier
+                            .size(if (isExpanded) 236.dp else 192.dp)
+                            .scale(pulseScale)
+                            .background(Forest.copy(alpha = 0.14f), CircleShape),
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .size(if (isExpanded) 216.dp else 174.dp)
+                        .background(story.cardColor, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    AnimalArt(name = segment.animalId, modifier = Modifier.size(if (isExpanded) 196.dp else 158.dp))
+                }
+            }
+
+            if (isExpanded && !state.storyCompleted) {
+                Spacer(Modifier.height(18.dp))
+                Button(
+                    onClick = onTapAnimalCue,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .scale(if (state.waitingForAnimalTap) pulseScale else 1f)
+                        .height(54.dp),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (state.waitingForAnimalTap || state.animalCuePlaying) {
+                            Forest
+                        } else {
+                            Color(0xFFE4EFDE)
+                        },
+                        contentColor = if (state.waitingForAnimalTap || state.animalCuePlaying) {
+                            Color.White
+                        } else {
+                            Forest
+                        },
+                    ),
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
+                        contentDescription = null,
+                        modifier = Modifier.size(22.dp),
+                    )
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        text = if (state.animalCuePlaying) {
+                            "Listening to ${segment.animalId}…"
+                        } else {
+                            segment.promptText.ifBlank { "Tap to hear the ${segment.animalId}" }
+                        },
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
+                    )
+                }
+            }
+        }
+    }
+
+    val storyTextAndControls: @Composable () -> Unit = {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            ElevatedCard(
+                shape = RoundedCornerShape(22.dp),
+                colors = CardDefaults.elevatedCardColors(containerColor = Color.White),
+                elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(modifier = Modifier.padding(18.dp)) {
+                    Text(
+                        text = if (state.storyCompleted) "SWEET DREAMS" else segment.animalId.uppercase(),
+                        fontSize = 11.sp,
+                        letterSpacing = 2.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Forest,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = if (state.storyCompleted) {
+                            "Goodnight, little explorer. All the animals are fast asleep."
+                        } else {
+                            segment.subtitleText
+                        },
+                        fontSize = 15.sp,
+                        lineHeight = 23.sp,
+                        color = Ink,
+                    )
+                }
+            }
+
+            if (!isExpanded && !state.storyCompleted) {
+                Spacer(Modifier.height(14.dp))
+                Button(
+                    onClick = onTapAnimalCue,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .scale(if (state.waitingForAnimalTap) pulseScale else 1f)
+                        .height(54.dp),
+                    shape = RoundedCornerShape(18.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (state.waitingForAnimalTap || state.animalCuePlaying) {
+                            Forest
+                        } else {
+                            Color(0xFFE4EFDE)
+                        },
+                        contentColor = if (state.waitingForAnimalTap || state.animalCuePlaying) {
+                            Color.White
+                        } else {
+                            Forest
+                        },
+                    ),
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
+                        contentDescription = null,
+                        modifier = Modifier.size(22.dp),
+                    )
+                    Spacer(Modifier.width(10.dp))
+                    Text(
+                        text = if (state.animalCuePlaying) {
+                            "Listening to ${segment.animalId}…"
+                        } else {
+                            segment.promptText.ifBlank { "Tap to hear the ${segment.animalId}" }
+                        },
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp,
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(16.dp))
+
+            Card(
+                shape = RoundedCornerShape(24.dp),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFFF4F3EC)),
+                border = BorderStroke(1.dp, Color(0xFFE4E4D8)),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 24.dp),
+            ) {
+                Column(modifier = Modifier.padding(18.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                    ) {
+                        IconButton(onClick = onRewind) {
+                            Icon(
+                                imageVector = Icons.Rounded.Replay10,
+                                contentDescription = if (story.isLongTale) "Rewind 15 seconds" else "Rewind 10 seconds",
+                                tint = Forest,
+                                modifier = Modifier.size(28.dp),
+                            )
+                        }
+                        FilledIconButton(
+                            onClick = onTogglePlayPause,
+                            modifier = Modifier.size(70.dp),
+                            colors = IconButtonDefaults.filledIconButtonColors(
+                                containerColor = Forest,
+                                contentColor = Color.White,
+                            ),
+                        ) {
+                            Icon(
+                                imageVector = when {
+                                    state.storyCompleted -> Icons.Rounded.Replay
+                                    state.isPlaying -> Icons.Rounded.Pause
+                                    else -> Icons.Rounded.PlayArrow
+                                },
+                                contentDescription = if (state.isPlaying) "Pause story" else "Play story",
+                                modifier = Modifier.size(34.dp),
+                            )
+                        }
+                        IconButton(
+                            onClick = onSkipNext,
+                            enabled = !state.storyCompleted,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.SkipNext,
+                                contentDescription = "Next scene",
+                                tint = if (!state.storyCompleted) Forest else Muted,
+                                modifier = Modifier.size(28.dp),
+                            )
+                        }
+                    }
+
+                    Spacer(Modifier.height(12.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = if (story.isLongTale) "Hands-Free Sleep Mode" else "Auto-Play Cues",
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 14.sp,
+                                color = Ink,
+                            )
+                            Text(
+                                text = "Play animal sounds inline without pausing",
+                                fontSize = 12.sp,
+                                color = Muted,
+                            )
+                        }
+                        Switch(
+                            checked = state.autoPlayCues,
+                            onCheckedChange = onToggleAutoPlayCues,
+                            modifier = Modifier.semantics { contentDescription = "Auto-Play Cues" },
+                        )
+                    }
+
+                    HorizontalDivider(
+                        modifier = Modifier.padding(vertical = 10.dp),
+                        color = Color(0xFFE4E4D8),
+                    )
+
+                    Text(
+                        text = "Storyteller voice pace",
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 14.sp,
+                        color = Ink,
+                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        NarrationStyle.entries.forEach { style ->
+                            val isSelected = state.narrationStyle == style
+                            FilterChip(
+                                selected = isSelected,
+                                onClick = { onSelectNarrationStyle(style) },
+                                label = { Text(style.label, fontSize = 12.sp) },
+                                shape = RoundedCornerShape(20.dp),
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = Forest,
+                                    selectedLabelColor = Color.White,
+                                    containerColor = Cream,
+                                ),
+                            )
+                        }
+                    }
+
+                    if (story.isLongTale && !story.ambientSoundscape.isNullOrBlank()) {
+                        HorizontalDivider(
+                            modifier = Modifier.padding(vertical = 10.dp),
+                            color = Color(0xFFE4E4D8),
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Spa,
+                                contentDescription = null,
+                                tint = Forest,
+                                modifier = Modifier.size(20.dp),
+                            )
+                            Spacer(Modifier.width(10.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = story.ambientSoundscape,
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = 14.sp,
+                                    color = Ink,
+                                )
+                                Text(
+                                    text = "Soft background nature soundscape",
+                                    fontSize = 12.sp,
+                                    color = Muted,
+                                )
+                            }
+                            Switch(
+                                checked = state.ambientEnabled,
+                                onCheckedChange = onToggleAmbientBed,
+                                modifier = Modifier.semantics { contentDescription = "Ambient soundscape" },
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    AdaptiveCenteredContainer(maxWidth = maxContentWidth) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 22.dp),
+            .padding(horizontal = if (isExpanded) 28.dp else 22.dp),
     ) {
         Row(
             modifier = Modifier
@@ -251,253 +551,21 @@ fun StoryPlayerScreen(
 
         Spacer(Modifier.height(12.dp))
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(198.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (state.waitingForAnimalTap || state.animalCuePlaying) {
-                Box(
-                    modifier = Modifier
-                        .size(192.dp)
-                        .scale(pulseScale)
-                        .background(Forest.copy(alpha = 0.14f), CircleShape),
-                )
-            }
-            Box(
-                modifier = Modifier
-                    .size(174.dp)
-                    .background(story.cardColor, CircleShape),
-                contentAlignment = Alignment.Center,
+        if (isExpanded) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(28.dp),
+                verticalAlignment = Alignment.Top,
             ) {
-                AnimalArt(name = segment.animalId, modifier = Modifier.size(158.dp))
+                Box(Modifier.weight(0.9f)) { artworkAndCue() }
+                Box(Modifier.weight(1.1f)) { storyTextAndControls() }
             }
+        } else {
+            artworkAndCue()
+            Spacer(Modifier.height(12.dp))
+            storyTextAndControls()
         }
-
-        Spacer(Modifier.height(12.dp))
-
-        ElevatedCard(
-            shape = RoundedCornerShape(22.dp),
-            colors = CardDefaults.elevatedCardColors(containerColor = Color.White),
-            elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Column(modifier = Modifier.padding(18.dp)) {
-                Text(
-                    text = if (state.storyCompleted) "SWEET DREAMS" else segment.animalId.uppercase(),
-                    fontSize = 11.sp,
-                    letterSpacing = 2.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Forest,
-                )
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = if (state.storyCompleted) {
-                        "Goodnight, little explorer. All the animals are fast asleep."
-                    } else {
-                        segment.subtitleText
-                    },
-                    fontSize = 15.sp,
-                    lineHeight = 23.sp,
-                    color = Ink,
-                )
-            }
-        }
-
-        Spacer(Modifier.height(14.dp))
-
-        if (!state.storyCompleted) {
-            Button(
-                onClick = onTapAnimalCue,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .scale(if (state.waitingForAnimalTap) pulseScale else 1f)
-                    .height(54.dp),
-                shape = RoundedCornerShape(18.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = if (state.waitingForAnimalTap || state.animalCuePlaying) {
-                        Forest
-                    } else {
-                        Color(0xFFE4EFDE)
-                    },
-                    contentColor = if (state.waitingForAnimalTap || state.animalCuePlaying) {
-                        Color.White
-                    } else {
-                        Forest
-                    },
-                ),
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
-                    contentDescription = null,
-                    modifier = Modifier.size(22.dp),
-                )
-                Spacer(Modifier.width(10.dp))
-                Text(
-                    text = if (state.animalCuePlaying) {
-                        "Listening to ${segment.animalId}…"
-                    } else {
-                        segment.promptText.ifBlank { "Tap to hear the ${segment.animalId}" }
-                    },
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 14.sp,
-                )
-            }
-        }
-
-        Spacer(Modifier.height(16.dp))
-
-        Card(
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFFF4F3EC)),
-            border = BorderStroke(1.dp, Color(0xFFE4E4D8)),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 24.dp),
-        ) {
-            Column(modifier = Modifier.padding(18.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                ) {
-                    IconButton(onClick = onRewind) {
-                        Icon(
-                            imageVector = Icons.Rounded.Replay10,
-                            contentDescription = if (story.isLongTale) "Rewind 15 seconds" else "Rewind 10 seconds",
-                            tint = Forest,
-                            modifier = Modifier.size(28.dp),
-                        )
-                    }
-                    FilledIconButton(
-                        onClick = onTogglePlayPause,
-                        modifier = Modifier.size(70.dp),
-                        colors = IconButtonDefaults.filledIconButtonColors(
-                            containerColor = Forest,
-                            contentColor = Color.White,
-                        ),
-                    ) {
-                        Icon(
-                            imageVector = when {
-                                state.storyCompleted -> Icons.Rounded.Replay
-                                state.isPlaying -> Icons.Rounded.Pause
-                                else -> Icons.Rounded.PlayArrow
-                            },
-                            contentDescription = if (state.isPlaying) "Pause story" else "Play story",
-                            modifier = Modifier.size(34.dp),
-                        )
-                    }
-                    IconButton(
-                        onClick = onSkipNext,
-                        enabled = !state.storyCompleted,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.SkipNext,
-                            contentDescription = "Next scene",
-                            tint = if (!state.storyCompleted) Forest else Muted,
-                            modifier = Modifier.size(28.dp),
-                        )
-                    }
-                }
-
-                Spacer(Modifier.height(12.dp))
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = if (story.isLongTale) "Hands-Free Sleep Mode" else "Auto-Play Cues",
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 14.sp,
-                            color = Ink,
-                        )
-                        Text(
-                            text = "Play animal sounds inline without pausing",
-                            fontSize = 12.sp,
-                            color = Muted,
-                        )
-                    }
-                    Switch(
-                        checked = state.autoPlayCues,
-                        onCheckedChange = onToggleAutoPlayCues,
-                        modifier = Modifier.semantics { contentDescription = "Auto-Play Cues" },
-                    )
-                }
-
-                HorizontalDivider(
-                    modifier = Modifier.padding(vertical = 10.dp),
-                    color = Color(0xFFE4E4D8),
-                )
-
-                Text(
-                    text = "Storyteller voice pace",
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 14.sp,
-                    color = Ink,
-                )
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    NarrationStyle.entries.forEach { style ->
-                        val isSelected = state.narrationStyle == style
-                        FilterChip(
-                            selected = isSelected,
-                            onClick = { onSelectNarrationStyle(style) },
-                            label = { Text(style.label, fontSize = 12.sp) },
-                            shape = RoundedCornerShape(20.dp),
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = Forest,
-                                selectedLabelColor = Color.White,
-                                containerColor = Cream,
-                            ),
-                        )
-                    }
-                }
-
-                if (story.isLongTale && !story.ambientSoundscape.isNullOrBlank()) {
-                    HorizontalDivider(
-                        modifier = Modifier.padding(vertical = 10.dp),
-                        color = Color(0xFFE4E4D8),
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Spa,
-                            contentDescription = null,
-                            tint = Forest,
-                            modifier = Modifier.size(20.dp),
-                        )
-                        Spacer(Modifier.width(10.dp))
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = story.ambientSoundscape,
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = 14.sp,
-                                color = Ink,
-                            )
-                            Text(
-                                text = "Soft background nature soundscape",
-                                fontSize = 12.sp,
-                                color = Muted,
-                            )
-                        }
-                        Switch(
-                            checked = state.ambientEnabled,
-                            onCheckedChange = onToggleAmbientBed,
-                            modifier = Modifier.semantics { contentDescription = "Ambient soundscape" },
-                        )
-                    }
-                }
-            }
-        }
+    }
     }
 
     if (showTimerDialog) {

@@ -32,8 +32,10 @@ internal fun AnimalBrowser(onlyFavorites:Boolean, favorites:Set<String>, audio:S
             (category == "All" || it.category == category) &&
             (it.name.contains(search, true) || it.sound.contains(search, true))
     }
-    LazyVerticalGrid(columns=GridCells.Fixed(2),contentPadding=PaddingValues(start=22.dp,end=22.dp,bottom=24.dp),horizontalArrangement=Arrangement.spacedBy(14.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
-        item(span={GridItemSpan(2)}) {
+    val isTablet = isTabletLayout()
+    val horizontalPadding = if (isTablet) 28.dp else 22.dp
+    LazyVerticalGrid(columns=GridCells.Adaptive(minSize=168.dp),contentPadding=PaddingValues(start=horizontalPadding,end=horizontalPadding,bottom=24.dp),horizontalArrangement=Arrangement.spacedBy(14.dp),verticalArrangement=Arrangement.spacedBy(16.dp)) {
+        item(span={GridItemSpan(maxLineSpan)}) {
             Column {
                 Row(Modifier.fillMaxWidth().padding(top=14.dp,bottom=22.dp),verticalAlignment=Alignment.CenterVertically) {
                     Surface(shape=RoundedCornerShape(13.dp),color=Forest,modifier=Modifier.size(42.dp)) { Box(contentAlignment=Alignment.Center) { Icon(Icons.Rounded.GraphicEq,null,tint=Color(0xFFF6D05A)) } }
@@ -42,7 +44,7 @@ internal fun AnimalBrowser(onlyFavorites:Boolean, favorites:Set<String>, audio:S
                 }
                 Heading(if(onlyFavorites) "Your wild favorites" else "A world of wild sounds.",if(onlyFavorites) "Keep your favorite calls close." else "Little sounds. Big discoveries.")
                 Spacer(Modifier.height(22.dp))
-                OutlinedTextField(value=search,onValueChange={search=it},modifier=Modifier.fillMaxWidth(),placeholder={Text("Search animals or sounds",fontSize=14.sp)},leadingIcon={Icon(Icons.Rounded.Search,null,tint=Muted)},trailingIcon={if(search.isNotEmpty()) IconButton(onClick={search=""}){Icon(Icons.Rounded.Close,"Clear search")}},singleLine=true,shape=RoundedCornerShape(18.dp),colors=OutlinedTextFieldDefaults.colors(unfocusedContainerColor=Color(0xFFF3F1E8),focusedContainerColor=Color(0xFFF3F1E8),unfocusedBorderColor=Color.Transparent,focusedBorderColor=Forest))
+                OutlinedTextField(value=search,onValueChange={search=it},modifier=Modifier.fillMaxWidth().widthIn(max=560.dp),placeholder={Text("Search animals or sounds",fontSize=14.sp)},leadingIcon={Icon(Icons.Rounded.Search,null,tint=Muted)},trailingIcon={if(search.isNotEmpty()) IconButton(onClick={search=""}){Icon(Icons.Rounded.Close,"Clear search")}},singleLine=true,shape=RoundedCornerShape(18.dp),colors=OutlinedTextFieldDefaults.colors(unfocusedContainerColor=Color(0xFFF3F1E8),focusedContainerColor=Color(0xFFF3F1E8),unfocusedBorderColor=Color.Transparent,focusedBorderColor=Forest))
                 Spacer(Modifier.height(26.dp))
                 Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) { Text("Explore Sounds",fontSize=21.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f)); Text(pluralStringResource(R.plurals.animal_count, filtered.size, filtered.size),color=Muted,fontSize=12.sp) }
                 Row(Modifier.horizontalScroll(rememberScrollState()).padding(top=8.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
@@ -50,7 +52,7 @@ internal fun AnimalBrowser(onlyFavorites:Boolean, favorites:Set<String>, audio:S
                 }
             }
         }
-        if(filtered.isEmpty()) item(span={GridItemSpan(2)}) { Column(Modifier.fillMaxWidth().padding(vertical=40.dp),horizontalAlignment=Alignment.CenterHorizontally) { Icon(Icons.Rounded.FavoriteBorder,null,tint=Forest,modifier=Modifier.size(40.dp)); Text(if(onlyFavorites) "No favorites here yet" else "No animals found",Modifier.padding(top=16.dp),fontWeight=FontWeight.Bold); Text(if(onlyFavorites) "Tap a heart to save an animal." else "Try a different sound or category.",color=Muted) } }
+        if(filtered.isEmpty()) item(span={GridItemSpan(maxLineSpan)}) { Column(Modifier.fillMaxWidth().padding(vertical=40.dp),horizontalAlignment=Alignment.CenterHorizontally) { Icon(Icons.Rounded.FavoriteBorder,null,tint=Forest,modifier=Modifier.size(40.dp)); Text(if(onlyFavorites) "No favorites here yet" else "No animals found",Modifier.padding(top=16.dp),fontWeight=FontWeight.Bold); Text(if(onlyFavorites) "Tap a heart to save an animal." else "Try a different sound or category.",color=Muted) } }
         items(filtered,key={it.name}) { animal ->
             Card(onClick={open(animal)},shape=RoundedCornerShape(24.dp),colors=CardDefaults.cardColors(containerColor=animal.color)) {
                 Box(Modifier.fillMaxWidth().height(160.dp)) {
@@ -65,6 +67,6 @@ internal fun AnimalBrowser(onlyFavorites:Boolean, favorites:Set<String>, audio:S
                 }
             }
         }
-        item(span={GridItemSpan(2)}) { Text("LISTEN  ·  LEARN  ·  LOVE THE WILD",Modifier.fillMaxWidth().padding(top=8.dp),textAlign=androidx.compose.ui.text.style.TextAlign.Center,fontSize=10.sp,letterSpacing=2.sp,color=Muted) }
+        item(span={GridItemSpan(maxLineSpan)}) { Text("LISTEN  ·  LEARN  ·  LOVE THE WILD",Modifier.fillMaxWidth().padding(top=8.dp),textAlign=androidx.compose.ui.text.style.TextAlign.Center,fontSize=10.sp,letterSpacing=2.sp,color=Muted) }
     }
 }

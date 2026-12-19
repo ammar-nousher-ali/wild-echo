@@ -75,10 +75,12 @@ fun StoriesScreen(
 
     val littleTales = stories.filter { !it.isLongTale }
     val longTales = stories.filter { it.isLongTale }
+    val isTablet = isTabletLayout()
+    val columns = if (isTablet) 2 else 1
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 22.dp, vertical = 14.dp),
+        contentPadding = PaddingValues(horizontal = if (isTablet) 28.dp else 22.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item {
@@ -159,13 +161,24 @@ fun StoriesScreen(
                     detail = "${littleTales.size} stories · 4–5 min",
                 )
             }
-            items(littleTales, key = { it.id }) { story ->
-                StoryCard(
-                    story = story,
-                    bookmark = bookmarks[story.id],
-                    isLocked = story.isPro && !isProUnlocked,
-                    onClick = { onSelectStory(story) },
-                )
+            items(littleTales.chunked(columns), key = { row -> row.joinToString("_") { it.id } }) { rowStories ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    rowStories.forEach { story ->
+                        StoryCard(
+                            story = story,
+                            bookmark = bookmarks[story.id],
+                            isLocked = story.isPro && !isProUnlocked,
+                            onClick = { onSelectStory(story) },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    if (rowStories.size < columns) {
+                        Spacer(Modifier.weight(1f))
+                    }
+                }
             }
         }
 
@@ -177,13 +190,24 @@ fun StoriesScreen(
                     modifier = Modifier.padding(top = if (filter == StoryFilter.ALL) 8.dp else 0.dp),
                 )
             }
-            items(longTales, key = { it.id }) { story ->
-                StoryCard(
-                    story = story,
-                    bookmark = bookmarks[story.id],
-                    isLocked = story.isPro && !isProUnlocked,
-                    onClick = { onSelectStory(story) },
-                )
+            items(longTales.chunked(columns), key = { row -> row.joinToString("_") { it.id } }) { rowStories ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    rowStories.forEach { story ->
+                        StoryCard(
+                            story = story,
+                            bookmark = bookmarks[story.id],
+                            isLocked = story.isPro && !isProUnlocked,
+                            onClick = { onSelectStory(story) },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    if (rowStories.size < columns) {
+                        Spacer(Modifier.weight(1f))
+                    }
+                }
             }
         }
 
@@ -222,12 +246,13 @@ private fun StoryCard(
     bookmark: StoryBookmark?,
     isLocked: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = story.cardColor),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
             Row(

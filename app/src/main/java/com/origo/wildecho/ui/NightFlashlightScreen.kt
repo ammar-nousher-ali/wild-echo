@@ -120,11 +120,12 @@ fun NightFlashlightScreen(
         modifier = Modifier.fillMaxSize(),
         color = NightForestBg,
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 18.dp),
-        ) {
+        AdaptiveCenteredContainer(maxWidth = 760.dp) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 18.dp),
+            ) {
             // Calm Low-Glare Header
             Row(
                 modifier = Modifier
@@ -501,6 +502,7 @@ fun NightFlashlightScreen(
                     )
                 }
             }
+        }
         }
     }
 }

@@ -57,12 +57,13 @@ fun SettingsScreen(
         favorites,
     )
 
-    Column(
-        Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(24.dp),
-    ) {
+    AdaptiveCenteredContainer(maxWidth = 680.dp) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(24.dp),
+        ) {
         Heading("Settings", "Make this safari your own.", Modifier.padding(top = 22.dp, bottom = 28.dp))
 
         Surface(color = Color(0xFFF0F2E7), shape = RoundedCornerShape(24.dp)) {
@@ -157,5 +158,6 @@ fun SettingsScreen(
             fontSize = 12.sp,
             lineHeight = 21.sp,
         )
+        }
     }
 }

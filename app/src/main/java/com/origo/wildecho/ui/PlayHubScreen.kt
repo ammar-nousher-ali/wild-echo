@@ -45,6 +45,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+private data class MiniGameEntry(
+    val badgeText: String,
+    val title: String,
+    val subtitle: String,
+    val containerColor: Color,
+    val icon: ImageVector,
+    val previewAnimals: List<String>,
+    val onClick: () -> Unit,
+)
+
 @Composable
 fun PlayHubScreen(
     isProUnlocked: Boolean,
@@ -56,11 +66,70 @@ fun PlayHubScreen(
     onOpenSoundQuiz: () -> Unit,
     onOpenProfile: () -> Unit,
 ) {
+    val isTablet = isTabletLayout()
+    val columns = if (isTablet) 2 else 1
+    val games = listOf(
+        MiniGameEntry(
+            badgeText = if (isProUnlocked) "Easy & Explorer Modes" else "Free Easy · Pro Explorer",
+            title = "Sound Memory Match",
+            subtitle = "Flip picture and speaker cards to match each animal with its real voice.",
+            containerColor = Color(0xFFDCEAD9),
+            icon = Icons.Rounded.GridView,
+            previewAnimals = listOf("Lion", "Elephant", "Owl"),
+            onClick = onOpenSoundMemory,
+        ),
+        MiniGameEntry(
+            badgeText = if (isProUnlocked) "8-Animal & Endless Modes" else "Free Round · Pro Endless",
+            title = "Habitat Sorter",
+            subtitle = "Drag or tap each animal home to the Farm, Jungle, or Ocean.",
+            containerColor = Color(0xFFD7EBEF),
+            icon = Icons.Rounded.Forest,
+            previewAnimals = listOf("Cow", "Monkey", "Humpback Whale"),
+            onClick = onOpenHabitatSorter,
+        ),
+        MiniGameEntry(
+            badgeText = if (isProUnlocked) "3 Nature Scenes" else "2 Free Scenes · Pro Ocean Reef",
+            title = "Who's Hiding?",
+            subtitle = "Listen for a hidden voice, watch the gentle rustle, and peek behind 3 spots.",
+            containerColor = Color(0xFFF4DFD2),
+            icon = Icons.Rounded.Visibility,
+            previewAnimals = listOf("Leopard", "Sheep", "Otter"),
+            onClick = onOpenHideAndSeek,
+        ),
+        MiniGameEntry(
+            badgeText = "Animal Families · Ages 2–5",
+            title = "Baby & Parent Match",
+            subtitle = "Help each parent animal find its baby—like Sheep & Lamb, Cow & Calf, and Lion & Cub.",
+            containerColor = Color(0xFFE5E0EF),
+            icon = Icons.Rounded.Favorite,
+            previewAnimals = listOf("Sheep", "Cat", "Duck"),
+            onClick = onOpenBabyParentMatch,
+        ),
+        MiniGameEntry(
+            badgeText = "Bedtime Calm · Ages 2–5",
+            title = "Night Safari Flashlight",
+            subtitle = "Slide a soft golden flashlight across the dark forest to spot sleepy animals by sound.",
+            containerColor = Color(0xFFE6EBC2),
+            icon = Icons.Rounded.Bedtime,
+            previewAnimals = listOf("Owl", "Wolf", "Humpback Whale"),
+            onClick = onOpenNightFlashlight,
+        ),
+        MiniGameEntry(
+            badgeText = "10 Questions · 2 Modes",
+            title = "Sound Quiz",
+            subtitle = "Guess the Animal or Find the Voice across Farm, Jungle, and Ocean habitats.",
+            containerColor = Color(0xFFF9E7A9),
+            icon = Icons.Rounded.Hearing,
+            previewAnimals = listOf("Cow", "Monkey", "Dog"),
+            onClick = onOpenSoundQuiz,
+        ),
+    )
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 22.dp, vertical = 14.dp),
+            .padding(horizontal = if (isTablet) 28.dp else 22.dp, vertical = 14.dp),
     ) {
         Row(
             modifier = Modifier
@@ -103,75 +172,30 @@ fun PlayHubScreen(
 
         Spacer(Modifier.height(22.dp))
 
-        MiniGameCard(
-            badgeText = if (isProUnlocked) "Easy & Explorer Modes" else "Free Easy · Pro Explorer",
-            title = "Sound Memory Match",
-            subtitle = "Flip picture and speaker cards to match each animal with its real voice.",
-            containerColor = Color(0xFFDCEAD9),
-            icon = Icons.Rounded.GridView,
-            previewAnimals = listOf("Lion", "Elephant", "Owl"),
-            onClick = onOpenSoundMemory,
-        )
-
-        Spacer(Modifier.height(16.dp))
-
-        MiniGameCard(
-            badgeText = if (isProUnlocked) "8-Animal & Endless Modes" else "Free Round · Pro Endless",
-            title = "Habitat Sorter",
-            subtitle = "Drag or tap each animal home to the Farm, Jungle, or Ocean.",
-            containerColor = Color(0xFFD7EBEF),
-            icon = Icons.Rounded.Forest,
-            previewAnimals = listOf("Cow", "Monkey", "Humpback Whale"),
-            onClick = onOpenHabitatSorter,
-        )
-
-        Spacer(Modifier.height(16.dp))
-
-        MiniGameCard(
-            badgeText = if (isProUnlocked) "3 Nature Scenes" else "2 Free Scenes · Pro Ocean Reef",
-            title = "Who's Hiding?",
-            subtitle = "Listen for a hidden voice, watch the gentle rustle, and peek behind 3 spots.",
-            containerColor = Color(0xFFF4DFD2),
-            icon = Icons.Rounded.Visibility,
-            previewAnimals = listOf("Leopard", "Sheep", "Otter"),
-            onClick = onOpenHideAndSeek,
-        )
-
-        Spacer(Modifier.height(16.dp))
-
-        MiniGameCard(
-            badgeText = "Animal Families · Ages 2–5",
-            title = "Baby & Parent Match",
-            subtitle = "Help each parent animal find its baby—like Sheep & Lamb, Cow & Calf, and Lion & Cub.",
-            containerColor = Color(0xFFE5E0EF),
-            icon = Icons.Rounded.Favorite,
-            previewAnimals = listOf("Sheep", "Cat", "Duck"),
-            onClick = onOpenBabyParentMatch,
-        )
-
-        Spacer(Modifier.height(16.dp))
-
-        MiniGameCard(
-            badgeText = "Bedtime Calm · Ages 2–5",
-            title = "Night Safari Flashlight",
-            subtitle = "Slide a soft golden flashlight across the dark forest to spot sleepy animals by sound.",
-            containerColor = Color(0xFFE6EBC2),
-            icon = Icons.Rounded.Bedtime,
-            previewAnimals = listOf("Owl", "Wolf", "Humpback Whale"),
-            onClick = onOpenNightFlashlight,
-        )
-
-        Spacer(Modifier.height(16.dp))
-
-        MiniGameCard(
-            badgeText = "10 Questions · 2 Modes",
-            title = "Sound Quiz",
-            subtitle = "Guess the Animal or Find the Voice across Farm, Jungle, and Ocean habitats.",
-            containerColor = Color(0xFFF9E7A9),
-            icon = Icons.Rounded.Hearing,
-            previewAnimals = listOf("Cow", "Monkey", "Dog"),
-            onClick = onOpenSoundQuiz,
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            games.chunked(columns).forEach { rowGames ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    rowGames.forEach { game ->
+                        MiniGameCard(
+                            badgeText = game.badgeText,
+                            title = game.title,
+                            subtitle = game.subtitle,
+                            containerColor = game.containerColor,
+                            icon = game.icon,
+                            previewAnimals = game.previewAnimals,
+                            onClick = game.onClick,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    if (rowGames.size < columns) {
+                        Spacer(Modifier.weight(1f))
+                    }
+                }
+            }
+        }
 
         Spacer(Modifier.height(24.dp))
     }
@@ -186,12 +210,13 @@ private fun MiniGameCard(
     icon: ImageVector,
     previewAnimals: List<String>,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = containerColor),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
             Surface(

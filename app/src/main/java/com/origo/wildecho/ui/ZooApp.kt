@@ -154,43 +154,87 @@ fun ZooApp() {
             else -> tab = 0
         }
     }
+    val isTablet = isTabletLayout()
+    val navLabels = listOf("Home", "Favorites", "Stories", "Play", "Settings")
+    val navIcons = listOf(
+        Icons.Rounded.Home,
+        Icons.Rounded.FavoriteBorder,
+        Icons.Rounded.AutoStories,
+        Icons.Rounded.Extension,
+        Icons.Rounded.Settings,
+    )
+    fun selectTab(index: Int) {
+        audio.stop()
+        storyViewModel.closeStoryPlayer()
+        selected = null
+        activeMiniGame = null
+        tab = index
+    }
+
     Box(Modifier.fillMaxSize()) {
-        Scaffold(containerColor = Cream, bottomBar = {
-        NavigationBar(containerColor = Cream, tonalElevation = 0.dp) {
-            val labels = listOf("Home", "Favorites", "Stories", "Play", "Settings")
-            val icons = listOf(
-                Icons.Rounded.Home,
-                Icons.Rounded.FavoriteBorder,
-                Icons.Rounded.AutoStories,
-                Icons.Rounded.Extension,
-                Icons.Rounded.Settings
-            )
-            labels.forEachIndexed { index, label ->
-                NavigationBarItem(
-                    selected = tab == index,
-                    onClick = {
-                        audio.stop()
-                        storyViewModel.closeStoryPlayer()
-                        selected = null
-                        activeMiniGame = null
-                        tab = index
-                    },
-                    icon = { Icon(icons[index], null) },
-                    label = { Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
-                    colors = NavigationBarItemDefaults.colors(
-                        indicatorColor = Color(0xFFE1EBD8),
-                        selectedIconColor = Forest,
-                        selectedTextColor = Forest,
-                        unselectedIconColor = Muted,
-                        unselectedTextColor = Muted
+        Scaffold(
+            containerColor = Cream,
+            bottomBar = {
+                if (!isTablet) {
+                    NavigationBar(containerColor = Cream, tonalElevation = 0.dp) {
+                        navLabels.forEachIndexed { index, label ->
+                            NavigationBarItem(
+                                selected = tab == index,
+                                onClick = { selectTab(index) },
+                                icon = { Icon(navIcons[index], null) },
+                                label = { Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
+                                colors = NavigationBarItemDefaults.colors(
+                                    indicatorColor = Color(0xFFE1EBD8),
+                                    selectedIconColor = Forest,
+                                    selectedTextColor = Forest,
+                                    unselectedIconColor = Muted,
+                                    unselectedTextColor = Muted,
+                                ),
+                            )
+                        }
+                    }
+                }
+            },
+        ) { padding ->
+            Row(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding),
+            ) {
+                if (isTablet) {
+                    NavigationRail(
+                        containerColor = Color(0xFFF6F4EC),
+                        contentColor = Ink,
+                        modifier = Modifier.fillMaxHeight(),
+                    ) {
+                        Spacer(Modifier.height(16.dp))
+                        navLabels.forEachIndexed { index, label ->
+                            NavigationRailItem(
+                                selected = tab == index,
+                                onClick = { selectTab(index) },
+                                icon = { Icon(navIcons[index], contentDescription = label) },
+                                label = { Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
+                                colors = NavigationRailItemDefaults.colors(
+                                    indicatorColor = Color(0xFFE1EBD8),
+                                    selectedIconColor = Forest,
+                                    selectedTextColor = Forest,
+                                    unselectedIconColor = Muted,
+                                    unselectedTextColor = Muted,
+                                ),
+                            )
+                            Spacer(Modifier.height(8.dp))
+                        }
+                    }
+                    VerticalDivider(
+                        thickness = 1.dp,
+                        color = Color(0xFFE5E3D8),
                     )
-                )
-            }
-        }
-    }) { padding ->
-        Box(Modifier
-            .fillMaxSize()
-            .padding(padding)) {
+                }
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                ) {
             val animal = animals.find { it.name == selected }
             when {
                 storyState.activeStory != null -> StoryPlayerScreen(
@@ -252,126 +296,134 @@ fun ZooApp() {
                     onOpenProfile = { profile = true },
                 )
 
-                tab == 3 && activeMiniGame == "memory" -> SoundMemoryScreen(
-                    state = memoryState,
-                    audio = audio,
-                    isProUnlocked = true,
-                    onSelectDifficulty = { difficulty ->
-                        audio.stop()
-                        memoryViewModel.startNewGame(difficulty)
-                    },
-                    onCardTapped = { cardId ->
-                        memoryViewModel.onCardTapped(
-                            cardId = cardId,
-                            onPlayAnimalSound = { played -> audio.play(played) },
-                        )
-                    },
-                    onPlayAgain = {
-                        audio.stop()
-                        memoryViewModel.startNewGame(memoryState.difficulty, nextLevel = false)
-                    },
-                    onNextLevel = {
-                        audio.stop()
-                        if (memoryState.difficulty == MemoryDifficulty.EASY) {
-                            memoryViewModel.startNewGame(MemoryDifficulty.EXPLORER, nextLevel = false)
-                        } else {
-                            memoryViewModel.startNewGame(MemoryDifficulty.EXPLORER, nextLevel = true)
-                        }
-                    },
-                    onBack = {
-                        audio.stop()
-                        activeMiniGame = null
-                    },
-                )
+                tab == 3 && activeMiniGame == "memory" -> AdaptiveCenteredContainer(maxWidth = 740.dp) {
+                    SoundMemoryScreen(
+                        state = memoryState,
+                        audio = audio,
+                        isProUnlocked = true,
+                        onSelectDifficulty = { difficulty ->
+                            audio.stop()
+                            memoryViewModel.startNewGame(difficulty)
+                        },
+                        onCardTapped = { cardId ->
+                            memoryViewModel.onCardTapped(
+                                cardId = cardId,
+                                onPlayAnimalSound = { played -> audio.play(played) },
+                            )
+                        },
+                        onPlayAgain = {
+                            audio.stop()
+                            memoryViewModel.startNewGame(memoryState.difficulty, nextLevel = false)
+                        },
+                        onNextLevel = {
+                            audio.stop()
+                            if (memoryState.difficulty == MemoryDifficulty.EASY) {
+                                memoryViewModel.startNewGame(MemoryDifficulty.EXPLORER, nextLevel = false)
+                            } else {
+                                memoryViewModel.startNewGame(MemoryDifficulty.EXPLORER, nextLevel = true)
+                            }
+                        },
+                        onBack = {
+                            audio.stop()
+                            activeMiniGame = null
+                        },
+                    )
+                }
 
-                tab == 3 && activeMiniGame == "habitat" -> HabitatSorterScreen(
-                    state = habitatState,
-                    audio = audio,
-                    isProUnlocked = true,
-                    onSelectMode = { mode ->
-                        audio.stop()
-                        habitatViewModel.startMode(mode)
-                    },
-                    onReplaySound = { animal -> audio.play(animal) },
-                    onSubmitHabitat = { habitat ->
-                        habitatViewModel.submitHabitat(
-                            chosen = habitat,
-                            onPlayAnimalSound = { animal -> audio.play(animal) },
-                        )
-                    },
-                    onPlayAnotherRound = {
-                        audio.stop()
-                        habitatViewModel.startMode(habitatState.mode)
-                    },
-                    onStartEndlessMode = {
-                        audio.stop()
-                        habitatViewModel.startMode(HabitatSorterMode.ENDLESS_STREAK)
-                    },
-                    onBack = {
-                        audio.stop()
-                        activeMiniGame = null
-                    },
-                )
+                tab == 3 && activeMiniGame == "habitat" -> AdaptiveCenteredContainer(maxWidth = 740.dp) {
+                    HabitatSorterScreen(
+                        state = habitatState,
+                        audio = audio,
+                        isProUnlocked = true,
+                        onSelectMode = { mode ->
+                            audio.stop()
+                            habitatViewModel.startMode(mode)
+                        },
+                        onReplaySound = { animal -> audio.play(animal) },
+                        onSubmitHabitat = { habitat ->
+                            habitatViewModel.submitHabitat(
+                                chosen = habitat,
+                                onPlayAnimalSound = { animal -> audio.play(animal) },
+                            )
+                        },
+                        onPlayAnotherRound = {
+                            audio.stop()
+                            habitatViewModel.startMode(habitatState.mode)
+                        },
+                        onStartEndlessMode = {
+                            audio.stop()
+                            habitatViewModel.startMode(HabitatSorterMode.ENDLESS_STREAK)
+                        },
+                        onBack = {
+                            audio.stop()
+                            activeMiniGame = null
+                        },
+                    )
+                }
 
-                tab == 3 && activeMiniGame == "hide_and_seek" -> HideAndSeekScreen(
-                    state = hideAndSeekState,
-                    audio = audio,
-                    isProUnlocked = true,
-                    onSelectScene = { scene ->
-                        audio.stop()
-                        hideAndSeekViewModel.startScene(scene)
-                    },
-                    onPlayClue = { animal -> audio.play(animal) },
-                    onReplayClueClick = { hideAndSeekViewModel.replayClue() },
-                    onSpotTapped = { index ->
-                        hideAndSeekViewModel.onSpotTapped(
-                            spotIndex = index,
-                            onPlayAnimalSound = { animal -> audio.play(animal) },
-                        )
-                    },
-                    onNextRound = {
-                        audio.stop()
-                        hideAndSeekViewModel.nextRound()
-                    },
-                    onPlayAgain = {
-                        audio.stop()
-                        hideAndSeekViewModel.startScene(hideAndSeekState.scene)
-                    },
-                    onBack = {
-                        audio.stop()
-                        activeMiniGame = null
-                    },
-                )
+                tab == 3 && activeMiniGame == "hide_and_seek" -> AdaptiveCenteredContainer(maxWidth = 740.dp) {
+                    HideAndSeekScreen(
+                        state = hideAndSeekState,
+                        audio = audio,
+                        isProUnlocked = true,
+                        onSelectScene = { scene ->
+                            audio.stop()
+                            hideAndSeekViewModel.startScene(scene)
+                        },
+                        onPlayClue = { animal -> audio.play(animal) },
+                        onReplayClueClick = { hideAndSeekViewModel.replayClue() },
+                        onSpotTapped = { index ->
+                            hideAndSeekViewModel.onSpotTapped(
+                                spotIndex = index,
+                                onPlayAnimalSound = { animal -> audio.play(animal) },
+                            )
+                        },
+                        onNextRound = {
+                            audio.stop()
+                            hideAndSeekViewModel.nextRound()
+                        },
+                        onPlayAgain = {
+                            audio.stop()
+                            hideAndSeekViewModel.startScene(hideAndSeekState.scene)
+                        },
+                        onBack = {
+                            audio.stop()
+                            activeMiniGame = null
+                        },
+                    )
+                }
 
-                tab == 3 && activeMiniGame == "baby_parent" -> BabyParentMatchScreen(
-                    state = babyParentState,
-                    audio = audio,
-                    isProUnlocked = true,
-                    onSelectPack = { pack ->
-                        audio.stop()
-                        babyParentViewModel.startPack(pack)
-                    },
-                    onPlayParentSound = { animal -> audio.play(animal, pitch = 1.0f) },
-                    onBabyChoiceTapped = { choice ->
-                        babyParentViewModel.onBabyChoiceTapped(
-                            choice = choice,
-                            onPlayBabySound = { animal -> audio.play(animal, pitch = 1.22f) },
-                            onPlayParentSound = { animal -> audio.play(animal, pitch = 1.0f) },
-                        )
-                    },
-                    onNextRound = {
-                        audio.stop()
-                        babyParentViewModel.nextRound()
-                    },
-                    onPlayAgain = {
-                        audio.stop()
-                        babyParentViewModel.startPack(babyParentState.pack)
-                    },
-                    onBack = {
-                        audio.stop()
-                        activeMiniGame = null
-                    },
-                )
+                tab == 3 && activeMiniGame == "baby_parent" -> AdaptiveCenteredContainer(maxWidth = 740.dp) {
+                    BabyParentMatchScreen(
+                        state = babyParentState,
+                        audio = audio,
+                        isProUnlocked = true,
+                        onSelectPack = { pack ->
+                            audio.stop()
+                            babyParentViewModel.startPack(pack)
+                        },
+                        onPlayParentSound = { animal -> audio.play(animal, pitch = 1.0f) },
+                        onBabyChoiceTapped = { choice ->
+                            babyParentViewModel.onBabyChoiceTapped(
+                                choice = choice,
+                                onPlayBabySound = { animal -> audio.play(animal, pitch = 1.22f) },
+                                onPlayParentSound = { animal -> audio.play(animal, pitch = 1.0f) },
+                            )
+                        },
+                        onNextRound = {
+                            audio.stop()
+                            babyParentViewModel.nextRound()
+                        },
+                        onPlayAgain = {
+                            audio.stop()
+                            babyParentViewModel.startPack(babyParentState.pack)
+                        },
+                        onBack = {
+                            audio.stop()
+                            activeMiniGame = null
+                        },
+                    )
+                }
 
                 tab == 3 && activeMiniGame == "flashlight" -> NightFlashlightScreen(
                     state = flashlightState,
@@ -403,22 +455,24 @@ fun ZooApp() {
                     },
                 )
 
-                tab == 3 && activeMiniGame == "quiz" -> QuizScreen(
-                    audio = audio,
-                    onQuizCompleted = { score, _, mode, difficulty ->
-                        val updated = explorerProgress.copy(
-                            bestQuizScore = maxOf(explorerProgress.bestQuizScore, score),
-                            quizzesCompleted = explorerProgress.quizzesCompleted + 1,
-                            reverseQuizzesCompleted = explorerProgress.reverseQuizzesCompleted +
-                                if (mode == QuizMode.FIND_VOICE) 1 else 0,
-                            hardQuizzesCompleted = explorerProgress.hardQuizzesCompleted +
-                                if (difficulty == QuizDifficulty.HARD) 1 else 0,
-                        )
-                        explorerProgress = updated
-                        progressStore.save(updated)
-                    },
-                    close = { audio.stop(); activeMiniGame = null },
-                )
+                tab == 3 && activeMiniGame == "quiz" -> AdaptiveCenteredContainer(maxWidth = 740.dp) {
+                    QuizScreen(
+                        audio = audio,
+                        onQuizCompleted = { score, _, mode, difficulty ->
+                            val updated = explorerProgress.copy(
+                                bestQuizScore = maxOf(explorerProgress.bestQuizScore, score),
+                                quizzesCompleted = explorerProgress.quizzesCompleted + 1,
+                                reverseQuizzesCompleted = explorerProgress.reverseQuizzesCompleted +
+                                    if (mode == QuizMode.FIND_VOICE) 1 else 0,
+                                hardQuizzesCompleted = explorerProgress.hardQuizzesCompleted +
+                                    if (difficulty == QuizDifficulty.HARD) 1 else 0,
+                            )
+                            explorerProgress = updated
+                            progressStore.save(updated)
+                        },
+                        close = { audio.stop(); activeMiniGame = null },
+                    )
+                }
 
                 tab == 3 -> PlayHubScreen(
                     isProUnlocked = true,
@@ -459,8 +513,9 @@ fun ZooApp() {
                     onOpenPrivacyPolicy = { pendingGatedAction = GatedAction.OpenPrivacyPolicy },
                 )
             }
+                }
+            }
         }
-    }
     val activeGateAction = pendingGatedAction
     if (activeGateAction != null) {
         ParentalGateDialog(
