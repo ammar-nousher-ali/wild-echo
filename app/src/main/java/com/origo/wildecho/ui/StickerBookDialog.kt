@@ -62,8 +62,8 @@ fun StickerBookDialog(
     ) {
         Surface(
             modifier = Modifier
+                .widthIn(max = 720.dp)
                 .fillMaxWidth()
-                .widthIn(max = 680.dp)
                 .padding(horizontal = 20.dp, vertical = 24.dp),
             shape = RoundedCornerShape(28.dp),
             color = Cream,

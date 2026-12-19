@@ -53,8 +53,8 @@ fun AdaptiveCenteredContainer(
     ) {
         Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .widthIn(max = maxWidth),
+                .widthIn(max = maxWidth)
+                .fillMaxWidth(),
             content = content,
         )
     }
