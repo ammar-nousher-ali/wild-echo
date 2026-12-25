@@ -17,9 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
@@ -53,43 +51,43 @@ fun PlayerScreen(
     }
     val clips = remember(animal.name) { clipsFor(animal) }
     var clipIndex by rememberSaveable(animal.name) { mutableIntStateOf(0) }
+    var tapCount by remember(animal.name) { mutableIntStateOf(0) }
     val clip = clips.getOrNull(clipIndex)
     val isCurrentClip = audio.current == animal.name && audio.currentResource == clip?.resource
     val active = isCurrentClip && audio.playing
     val isExpanded = isExpandedLayout()
     val maxContentWidth = if (isExpanded) 1040.dp else 680.dp
 
+    fun triggerAnimalTap() {
+        if (clips.isEmpty()) return
+        readAloud.stop()
+        val nextIndex = if (tapCount > 0 && clips.size > 1) {
+            (clipIndex + 1) % clips.size
+        } else {
+            clipIndex.coerceIn(0, clips.lastIndex)
+        }
+        clipIndex = nextIndex
+        audio.play(animal, clips[nextIndex])
+        tapCount++
+    }
+
     val artworkAndClips: @Composable () -> Unit = {
         Column(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Box(
-                Modifier
-                    .fillMaxWidth()
-                    .height(if (isExpanded) 268.dp else 240.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Box(
-                    Modifier
-                        .size(if (isExpanded) 244.dp else 220.dp)
-                        .background(animal.color, CircleShape),
-                )
-                AnimalArt(animal.name, Modifier.size(if (isExpanded) 260.dp else 235.dp))
-                Surface(
-                    color = Color.White,
-                    shape = CircleShape,
-                    modifier = Modifier.align(Alignment.BottomEnd),
-                ) {
-                    IconButton(onClick = favorite) {
-                        Icon(
-                            if (saved) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                            if (saved) "Remove favorite" else "Save favorite",
-                            tint = Forest,
-                        )
-                    }
-                }
-            }
+            LivingAnimalStage(
+                animal = animal,
+                active = active,
+                tapCount = tapCount,
+                clipCount = clips.size,
+                currentClipIndex = clipIndex,
+                saved = saved,
+                isExpanded = isExpanded,
+                canPlay = clips.isNotEmpty(),
+                onTapAnimal = { triggerAnimalTap() },
+                onToggleFavorite = favorite,
+            )
             Text(
                 animal.name,
                 Modifier
@@ -129,7 +127,12 @@ fun PlayerScreen(
                     clips.forEachIndexed { index, option ->
                         FilterChip(
                             selected = clipIndex == index,
-                            onClick = { audio.stop(); clipIndex = index },
+                            onClick = {
+                                readAloud.stop()
+                                clipIndex = index
+                                audio.play(animal, option)
+                                tapCount++
+                            },
                             label = { Text(option.title) },
                             modifier = Modifier.heightIn(min = 48.dp),
                         )
