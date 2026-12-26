@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -19,6 +20,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Login
 import androidx.compose.material.icons.automirrored.rounded.Logout
+import androidx.compose.material.icons.rounded.BrightnessAuto
+import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.PersonAdd
 import androidx.compose.material.icons.rounded.Policy
 import androidx.compose.material3.Button
@@ -53,6 +57,8 @@ import com.origo.wildecho.data.clipsFor
 fun SettingsScreen(
     audio: SoundEngine,
     favorites: Int,
+    themeMode: ThemeMode = ThemeMode.SYSTEM,
+    onSelectThemeMode: (ThemeMode) -> Unit = {},
     currentUser: AuthUser? = null,
     isAuthBusy: Boolean = false,
     onOpenSignIn: () -> Unit = {},
@@ -81,7 +87,7 @@ fun SettingsScreen(
         ) {
         Heading("Settings", "Make this safari your own.", Modifier.padding(top = 22.dp, bottom = 28.dp))
 
-        Surface(color = Color(0xFFE4EFDE), shape = RoundedCornerShape(24.dp)) {
+        Surface(color = ForestSoft, shape = RoundedCornerShape(24.dp)) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -103,7 +109,7 @@ fun SettingsScreen(
                         ) {
                             Text(
                                 text = currentUser.name.firstOrNull()?.uppercase() ?: "W",
-                                color = Color.White,
+                                color = OnForest,
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 19.sp,
                             )
@@ -150,7 +156,7 @@ fun SettingsScreen(
                             shape = RoundedCornerShape(16.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = Forest,
-                                contentColor = Color.White,
+                                contentColor = OnForest,
                             ),
                         ) {
                             Icon(Icons.AutoMirrored.Rounded.Login, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -173,7 +179,77 @@ fun SettingsScreen(
 
         Spacer(Modifier.height(20.dp))
 
-        Surface(color = Color(0xFFF0F2E7), shape = RoundedCornerShape(24.dp)) {
+        Surface(color = TintedSurface, shape = RoundedCornerShape(24.dp)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(22.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Column {
+                    Text("Appearance", fontWeight = FontWeight.Bold, fontSize = 19.sp, color = Ink)
+                    Text(
+                        text = "Switch between warm daylight and low-glare deep forest dark mode.",
+                        fontSize = 12.sp,
+                        color = Muted,
+                        lineHeight = 18.sp,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                }
+                Surface(
+                    color = SoftSurface,
+                    shape = RoundedCornerShape(18.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        listOf(
+                            ThemeMode.SYSTEM to Icons.Rounded.BrightnessAuto,
+                            ThemeMode.LIGHT to Icons.Rounded.LightMode,
+                            ThemeMode.DARK to Icons.Rounded.DarkMode,
+                        ).forEach { (mode, icon) ->
+                            val selected = themeMode == mode
+                            Surface(
+                                onClick = { onSelectThemeMode(mode) },
+                                shape = RoundedCornerShape(14.dp),
+                                color = if (selected) Forest else Color.Transparent,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 48.dp),
+                            ) {
+                                Row(
+                                    horizontalArrangement = Arrangement.Center,
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.padding(horizontal = 6.dp),
+                                ) {
+                                    Icon(
+                                        imageVector = icon,
+                                        contentDescription = null,
+                                        tint = if (selected) OnForest else Ink,
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                    Spacer(Modifier.width(5.dp))
+                                    Text(
+                                        text = mode.label,
+                                        color = if (selected) OnForest else Ink,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 13.sp,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(20.dp))
+
+        Surface(color = TintedSurface, shape = RoundedCornerShape(24.dp)) {
             Column(Modifier.padding(22.dp)) {
                 Text("Listening preferences", fontWeight = FontWeight.Bold, fontSize = 19.sp)
                 Row(
@@ -205,7 +281,7 @@ fun SettingsScreen(
 
         Spacer(Modifier.height(20.dp))
 
-        Surface(color = Color(0xFFF8EACB), shape = RoundedCornerShape(24.dp)) {
+        Surface(color = WildEchoPalette.warmSurface, shape = RoundedCornerShape(24.dp)) {
             Column(Modifier.padding(22.dp)) {
                 Text("Made for curious ears", fontWeight = FontWeight.Bold, fontSize = 19.sp)
                 Text(
@@ -226,7 +302,7 @@ fun SettingsScreen(
 
         Spacer(Modifier.height(20.dp))
 
-        Surface(color = Color(0xFFF0F2E7), shape = RoundedCornerShape(24.dp)) {
+        Surface(color = TintedSurface, shape = RoundedCornerShape(24.dp)) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()

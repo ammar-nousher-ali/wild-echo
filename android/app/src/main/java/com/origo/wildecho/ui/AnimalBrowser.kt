@@ -46,13 +46,13 @@ internal fun AnimalBrowser(
         item(span={GridItemSpan(maxLineSpan)}) {
             Column {
                 Row(Modifier.fillMaxWidth().padding(top=14.dp,bottom=22.dp),verticalAlignment=Alignment.CenterVertically) {
-                    Surface(shape=RoundedCornerShape(13.dp),color=Forest,modifier=Modifier.size(42.dp)) { Box(contentAlignment=Alignment.Center) { Icon(Icons.Rounded.GraphicEq,null,tint=Color(0xFFF6D05A)) } }
+                    Surface(shape=RoundedCornerShape(13.dp),color=WildEchoPalette.brandTileBg,modifier=Modifier.size(42.dp)) { Box(contentAlignment=Alignment.Center) { Icon(Icons.Rounded.GraphicEq,null,tint=Color(0xFFF6D05A)) } }
                     Text("Wild Echo",Modifier.weight(1f).padding(start=10.dp),fontSize=25.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=(-1).sp)
-                    FilledTonalIconButton(onClick=profile,colors=IconButtonDefaults.filledTonalIconButtonColors(containerColor=Color(0xFFF1ECDD)),modifier=Modifier.size(48.dp)) { Icon(Icons.Rounded.PersonOutline,"Open explorer profile",tint=Ink) }
+                    FilledTonalIconButton(onClick=profile,colors=IconButtonDefaults.filledTonalIconButtonColors(containerColor=WildEchoPalette.profileTileBg),modifier=Modifier.size(48.dp)) { Icon(Icons.Rounded.PersonOutline,"Open explorer profile",tint=Ink) }
                 }
                 Heading(if(onlyFavorites) "Your wild favorites" else "A world of wild sounds.",if(onlyFavorites) "Keep your favorite calls close." else "Little sounds. Big discoveries.")
                 Spacer(Modifier.height(22.dp))
-                OutlinedTextField(value=search,onValueChange={search=it},modifier=Modifier.widthIn(max=560.dp).fillMaxWidth(),placeholder={Text("Search animals or sounds",fontSize=14.sp)},leadingIcon={Icon(Icons.Rounded.Search,null,tint=Muted)},trailingIcon={if(search.isNotEmpty()) IconButton(onClick={search=""}){Icon(Icons.Rounded.Close,"Clear search")}},singleLine=true,shape=RoundedCornerShape(18.dp),colors=OutlinedTextFieldDefaults.colors(unfocusedContainerColor=Color(0xFFF3F1E8),focusedContainerColor=Color(0xFFF3F1E8),unfocusedBorderColor=Color.Transparent,focusedBorderColor=Forest))
+                OutlinedTextField(value=search,onValueChange={search=it},modifier=Modifier.widthIn(max=560.dp).fillMaxWidth(),placeholder={Text("Search animals or sounds",fontSize=14.sp)},leadingIcon={Icon(Icons.Rounded.Search,null,tint=Muted)},trailingIcon={if(search.isNotEmpty()) IconButton(onClick={search=""}){Icon(Icons.Rounded.Close,"Clear search")}},singleLine=true,shape=RoundedCornerShape(18.dp),colors=OutlinedTextFieldDefaults.colors(unfocusedContainerColor=SoftSurface,focusedContainerColor=SoftSurface,unfocusedBorderColor=Color.Transparent,focusedBorderColor=Forest))
                 Spacer(Modifier.height(26.dp))
                 Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) { Text("Explore Sounds",fontSize=21.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f)); Text(pluralStringResource(R.plurals.animal_count, filtered.size, filtered.size),color=Muted,fontSize=12.sp) }
                 Row(Modifier.horizontalScroll(rememberScrollState()).padding(top=8.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
@@ -78,33 +78,33 @@ internal fun AnimalBrowser(
                             border = FilterChipDefaults.filterChipBorder(
                                 enabled = true,
                                 selected = onlyFavorites,
-                                borderColor = Color(0xFFE1E3D8),
+                                borderColor = Hairline,
                             ),
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Forest,
-                                selectedLabelColor = Color.White,
-                                selectedLeadingIconColor = Color.White,
+                                selectedLabelColor = OnForest,
+                                selectedLeadingIconColor = OnForest,
                                 containerColor = Cream,
                                 iconColor = Forest,
                             ),
                         )
                     }
-                    listOf("All","Farm","Jungle","Ocean","Birds","Pets","Grassland","Wetlands","Insects","Prehistoric").forEach { label -> FilterChip(selected=!onlyFavorites && category==label,onClick={ onToggleFavoritesFilter?.invoke(false); category=label },label={Text(label,modifier=Modifier.padding(horizontal=9.dp))},modifier=Modifier.heightIn(min=48.dp),shape=RoundedCornerShape(24.dp),border=FilterChipDefaults.filterChipBorder(enabled=true,selected=!onlyFavorites && category==label,borderColor=Color(0xFFE1E3D8)),colors=FilterChipDefaults.filterChipColors(selectedContainerColor=Forest,selectedLabelColor=Color.White,containerColor=Cream)) }
+                    listOf("All","Farm","Jungle","Ocean","Birds","Pets","Grassland","Wetlands","Insects","Prehistoric").forEach { label -> FilterChip(selected=!onlyFavorites && category==label,onClick={ onToggleFavoritesFilter?.invoke(false); category=label },label={Text(label,modifier=Modifier.padding(horizontal=9.dp))},modifier=Modifier.heightIn(min=48.dp),shape=RoundedCornerShape(24.dp),border=FilterChipDefaults.filterChipBorder(enabled=true,selected=!onlyFavorites && category==label,borderColor=Hairline),colors=FilterChipDefaults.filterChipColors(selectedContainerColor=Forest,selectedLabelColor=OnForest,containerColor=Cream)) }
                 }
             }
         }
         if(filtered.isEmpty()) item(span={GridItemSpan(maxLineSpan)}) { Column(Modifier.fillMaxWidth().padding(vertical=40.dp),horizontalAlignment=Alignment.CenterHorizontally) { Icon(Icons.Rounded.FavoriteBorder,null,tint=Forest,modifier=Modifier.size(40.dp)); Text(if(onlyFavorites) "No favorites here yet" else "No animals found",Modifier.padding(top=16.dp),fontWeight=FontWeight.Bold); Text(if(onlyFavorites) "Tap a heart to save an animal." else "Try a different sound or category.",color=Muted) } }
         items(filtered,key={it.name}) { animal ->
-            Card(onClick={open(animal)},shape=RoundedCornerShape(24.dp),colors=CardDefaults.cardColors(containerColor=animal.color)) {
+            Card(onClick={open(animal)},shape=RoundedCornerShape(24.dp),colors=CardDefaults.cardColors(containerColor=themedPastel(animal.color))) {
                 Box(Modifier.fillMaxWidth().height(160.dp)) {
                     AnimalArt(animal.name,Modifier.fillMaxSize().padding(top=10.dp,start=12.dp,end=12.dp))
                     IconButton(onClick={favorite(animal.name)},modifier=Modifier.align(Alignment.TopEnd).size(48.dp)) { Icon(if(animal.name in favorites) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,if(animal.name in favorites) "Remove ${animal.name} from favorites" else "Favorite ${animal.name}",tint=Forest,modifier=Modifier.size(19.dp)) }
-                    FilledIconButton(enabled=clipsFor(animal).isNotEmpty(),onClick={audio.toggle(animal)},modifier=Modifier.align(Alignment.BottomStart).padding(start=12.dp).size(48.dp),colors=IconButtonDefaults.filledIconButtonColors(containerColor=Color.White.copy(alpha=.88f),contentColor=Forest)) { Icon(if(audio.current==animal.name && audio.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,"${if(audio.current==animal.name && audio.playing) "Pause" else "Play"} ${animal.sound}") }
+                    FilledIconButton(enabled=clipsFor(animal).isNotEmpty(),onClick={audio.toggle(animal)},modifier=Modifier.align(Alignment.BottomStart).padding(start=12.dp).size(48.dp),colors=IconButtonDefaults.filledIconButtonColors(containerColor=WildEchoPalette.chipBacking,contentColor=Forest)) { Icon(if(audio.current==animal.name && audio.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,"${if(audio.current==animal.name && audio.playing) "Pause" else "Play"} ${animal.sound}") }
                 }
-                Text(animal.name,Modifier.fillMaxWidth().padding(start=14.dp,end=12.dp,top=10.dp).heightIn(min=48.dp),fontWeight=FontWeight.Bold,fontSize=17.sp,lineHeight=22.sp)
+                Text(animal.name,Modifier.fillMaxWidth().padding(start=14.dp,end=12.dp,top=10.dp).heightIn(min=48.dp),fontWeight=FontWeight.Bold,fontSize=17.sp,lineHeight=22.sp,color=Ink)
                 Row(Modifier.fillMaxWidth().padding(start=14.dp,end=10.dp,bottom=12.dp),verticalAlignment=Alignment.CenterVertically) {
-                    Text(animal.sound,Modifier.weight(1f),color=Ink.copy(alpha=.7f),fontSize=12.sp)
-                    FilledIconButton(enabled=clipsFor(animal).isNotEmpty(),onClick={audio.toggle(animal)},modifier=Modifier.size(48.dp),colors=IconButtonDefaults.filledIconButtonColors(containerColor=Forest)) { Icon(if(audio.current==animal.name && audio.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,"Quick play ${animal.name}",modifier=Modifier.size(23.dp)) }
+                    Text(animal.sound,Modifier.weight(1f),color=Ink.copy(alpha=.74f),fontSize=12.sp)
+                    FilledIconButton(enabled=clipsFor(animal).isNotEmpty(),onClick={audio.toggle(animal)},modifier=Modifier.size(48.dp),colors=IconButtonDefaults.filledIconButtonColors(containerColor=Forest,contentColor=OnForest)) { Icon(if(audio.current==animal.name && audio.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,"Quick play ${animal.name}",modifier=Modifier.size(23.dp)) }
                 }
             }
         }

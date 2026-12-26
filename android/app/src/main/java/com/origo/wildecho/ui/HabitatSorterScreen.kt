@@ -207,7 +207,7 @@ fun HabitatSorterScreen(
                     color = Muted,
                 )
             }
-            Surface(color = Color(0xFFFFF3D6), shape = CircleShape) {
+            Surface(color = WildEchoPalette.warmSurface, shape = CircleShape) {
                 Row(
                     modifier = Modifier.padding(horizontal = 11.dp, vertical = 7.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -261,7 +261,7 @@ fun HabitatSorterScreen(
                                 Icon(
                                     imageVector = Icons.Rounded.Lock,
                                     contentDescription = "Pro locked",
-                                    tint = if (isSelected) Color.White else Color(0xFFA57B21),
+                                    tint = if (isSelected) OnForest else WildEchoPalette.warmAccent,
                                     modifier = Modifier.size(14.dp),
                                 )
                             }
@@ -272,11 +272,11 @@ fun HabitatSorterScreen(
                     border = FilterChipDefaults.filterChipBorder(
                         enabled = true,
                         selected = isSelected,
-                        borderColor = Color(0xFFE1E3D8),
+                        borderColor = Hairline,
                     ),
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = Forest,
-                        selectedLabelColor = Color.White,
+                        selectedLabelColor = OnForest,
                         containerColor = Cream,
                     ),
                 )
@@ -291,7 +291,7 @@ fun HabitatSorterScreen(
                     .padding(top = 10.dp)
                     .height(5.dp)
                     .clip(CircleShape),
-                trackColor = Color(0xFFE5E9DC),
+                trackColor = WildEchoPalette.progressTrack,
             )
         }
 
@@ -320,7 +320,7 @@ fun HabitatSorterScreen(
 
                 ElevatedCard(
                     shape = RoundedCornerShape(28.dp),
-                    colors = CardDefaults.elevatedCardColors(containerColor = activeAnimal.color),
+                    colors = CardDefaults.elevatedCardColors(containerColor = themedPastel(activeAnimal.color)),
                     elevation = CardDefaults.elevatedCardElevation(
                         defaultElevation = if (isDragging) 10.dp else 3.dp,
                     ),
@@ -419,7 +419,7 @@ fun HabitatSorterScreen(
                                 modifier = Modifier.size(48.dp),
                                 colors = IconButtonDefaults.filledIconButtonColors(
                                     containerColor = if (isPlayingActive) Forest else Color(0xFFF6D05A),
-                                    contentColor = if (isPlayingActive) Color.White else Ink,
+                                    contentColor = if (isPlayingActive) OnForest else Color(0xFF24382C),
                                 ),
                             ) {
                                 Icon(
@@ -477,7 +477,7 @@ fun HabitatSorterScreen(
                         Icon(
                             imageVector = if (earned) Icons.Rounded.Star else Icons.Rounded.StarOutline,
                             contentDescription = null,
-                            tint = if (earned) Color(0xFFE2AD39) else Color(0xFFD5D4C8),
+                            tint = if (earned) Color(0xFFE2AD39) else Hairline,
                             modifier = Modifier.size(if (star == 2) 56.dp else 44.dp),
                         )
                     }
@@ -555,6 +555,7 @@ private fun HabitatDropZoneCard(
         label = "Drop zone scale",
     )
 
+    val accentColor = themedAccent(habitat.accentColor)
     Card(
         onClick = onClick,
         modifier = modifier
@@ -564,9 +565,9 @@ private fun HabitatDropZoneCard(
         shape = RoundedCornerShape(22.dp),
         border = BorderStroke(
             width = if (isHighlighted) 2.5.dp else 1.dp,
-            color = if (isHighlighted) habitat.accentColor else habitat.accentColor.copy(alpha = 0.25f),
+            color = if (isHighlighted) accentColor else accentColor.copy(alpha = 0.28f),
         ),
-        colors = CardDefaults.cardColors(containerColor = habitat.cardColor),
+        colors = CardDefaults.cardColors(containerColor = themedPastel(habitat.cardColor)),
     ) {
         Column(
             modifier = Modifier
@@ -578,7 +579,7 @@ private fun HabitatDropZoneCard(
             Box(
                 modifier = Modifier
                     .size(56.dp)
-                    .background(Color.White.copy(alpha = 0.78f), CircleShape),
+                    .background(WildEchoPalette.chipBacking, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
                 AnimalArt(
@@ -591,7 +592,7 @@ private fun HabitatDropZoneCard(
                 Icon(
                     imageVector = habitatIcon(habitat),
                     contentDescription = null,
-                    tint = habitat.accentColor,
+                    tint = accentColor,
                     modifier = Modifier.size(15.dp),
                 )
                 Spacer(Modifier.width(4.dp))

@@ -195,7 +195,7 @@ private fun StatPill(
 ) {
     Surface(
         modifier = modifier,
-        color = Color(0xFFF0F2E7),
+        color = TintedSurface,
         shape = RoundedCornerShape(16.dp),
     ) {
         Column(
@@ -223,8 +223,8 @@ private fun StickerCard(
     modifier: Modifier = Modifier,
 ) {
     val badge = status.badge
-    val containerColor = if (status.unlocked) badge.color else Color(0xFFF4F3EC)
-    val borderColor = if (status.unlocked) Forest.copy(alpha = 0.45f) else Color(0xFFE4E4D8)
+    val containerColor = if (status.unlocked) themedPastel(badge.color) else SoftSurface
+    val borderColor = if (status.unlocked) Forest.copy(alpha = 0.45f) else Hairline
 
     Card(
         modifier = modifier,
@@ -244,7 +244,7 @@ private fun StickerCard(
                         .size(48.dp)
                         .align(Alignment.Center)
                         .clip(CircleShape)
-                        .background(if (status.unlocked) Color.White else Color(0xFFE7E6DD)),
+                        .background(if (status.unlocked) SurfaceCard else Hairline),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
@@ -301,7 +301,7 @@ private fun StickerCard(
                         .height(5.dp)
                         .clip(CircleShape),
                     color = Forest,
-                    trackColor = Color(0xFFE1E2D7),
+                    trackColor = WildEchoPalette.progressTrack,
                 )
                 Text(
                     text = "${status.clampedCurrent} / ${status.target}",

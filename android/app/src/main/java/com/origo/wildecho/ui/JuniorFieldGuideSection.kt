@@ -113,20 +113,20 @@ fun JuniorFieldGuideSection(
             PassportPill(
                 icon = Icons.Rounded.Category,
                 label = speciesInfo.animalClass,
-                containerColor = Color(0xFFE4EFDE),
+                containerColor = ForestSoft,
                 accentColor = Forest,
             )
             PassportPill(
                 icon = Icons.Rounded.Public,
                 label = speciesInfo.region,
-                containerColor = Color(0xFFD7EBEF),
-                accentColor = Color(0xFF2E6E82),
+                containerColor = themedPastel(Color(0xFFD7EBEF)),
+                accentColor = themedAccent(Color(0xFF2E6E82)),
             )
             PassportPill(
                 icon = Icons.Rounded.AutoAwesome,
                 label = speciesInfo.superpowerBadge,
-                containerColor = Color(0xFFFFF3D6),
-                accentColor = Color(0xFFA57B21),
+                containerColor = WildEchoPalette.warmSurface,
+                accentColor = WildEchoPalette.warmAccent,
             )
         }
 
@@ -178,7 +178,7 @@ fun JuniorFieldGuideSection(
                             Icon(
                                 imageVector = Icons.Rounded.Lock,
                                 contentDescription = "Pro fact",
-                                tint = if (selected) Color(0xFFA57B21) else Color(0xFFC9B47E),
+                                tint = if (selected) WildEchoPalette.warmAccent else WildEchoPalette.warmAccent.copy(alpha = 0.55f),
                                 modifier = Modifier
                                     .padding(horizontal = 4.dp)
                                     .size(if (selected) 14.dp else 11.dp),
@@ -189,7 +189,7 @@ fun JuniorFieldGuideSection(
                                     .padding(horizontal = 4.dp)
                                     .size(width = if (selected) 20.dp else 7.dp, height = 7.dp)
                                     .clip(CircleShape)
-                                    .background(if (selected) Forest else Color(0xFFD5D9CB)),
+                                    .background(if (selected) Forest else Hairline),
                             )
                         }
                     }
@@ -243,11 +243,11 @@ private fun SpeciesFactCard(
     Card(
         shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(
-            containerColor = if (isProCard) Color(0xFFF6EED4) else Color(0xFFF5EBCB),
+            containerColor = WildEchoPalette.warmSurface,
         ),
         border = BorderStroke(
             width = 1.dp,
-            color = if (isSpeaking) Forest else Color(0xFFE7DCB7),
+            color = if (isSpeaking) Forest else WildEchoPalette.warmBorder,
         ),
         modifier = Modifier
             .fillMaxWidth()
@@ -273,13 +273,13 @@ private fun SpeciesFactCard(
                     fontSize = 10.sp,
                     letterSpacing = 1.6.sp,
                     fontWeight = FontWeight.Bold,
-                    color = if (isProCard) Color(0xFFA57B21) else Forest,
+                    color = if (isProCard) WildEchoPalette.warmAccent else Forest,
                 )
                 if (isProCard) {
                     Icon(
                         imageVector = Icons.Rounded.WorkspacePremium,
                         contentDescription = null,
-                        tint = Color(0xFFA57B21),
+                        tint = WildEchoPalette.warmAccent,
                         modifier = Modifier.size(16.dp),
                     )
                 }
@@ -300,8 +300,8 @@ private fun SpeciesFactCard(
                 onClick = onToggleReadAloud,
                 shape = CircleShape,
                 colors = ButtonDefaults.filledTonalButtonColors(
-                    containerColor = if (isSpeaking) Forest else Color.White.copy(alpha = 0.85f),
-                    contentColor = if (isSpeaking) Color.White else Forest,
+                    containerColor = if (isSpeaking) Forest else WildEchoPalette.chipBacking,
+                    contentColor = if (isSpeaking) OnForest else Forest,
                 ),
             ) {
                 Icon(
@@ -329,8 +329,8 @@ private fun LockedDeepDiveFactCard(
 ) {
     Card(
         shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFF3F1E8)),
-        border = BorderStroke(1.dp, Color(0xFFE1DFD0)),
+        colors = CardDefaults.cardColors(containerColor = SoftSurface),
+        border = BorderStroke(1.dp, Hairline),
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 178.dp),
@@ -351,12 +351,12 @@ private fun LockedDeepDiveFactCard(
                     fontSize = 10.sp,
                     letterSpacing = 1.6.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFFA57B21),
+                    color = WildEchoPalette.warmAccent,
                 )
                 Icon(
                     imageVector = Icons.Rounded.Lock,
                     contentDescription = "Locked Pro fact",
-                    tint = Color(0xFFA57B21),
+                    tint = WildEchoPalette.warmAccent,
                     modifier = Modifier.size(16.dp),
                 )
             }
@@ -377,7 +377,7 @@ private fun LockedDeepDiveFactCard(
                 shape = CircleShape,
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Forest,
-                    contentColor = Color.White,
+                    contentColor = OnForest,
                 ),
             ) {
                 Icon(

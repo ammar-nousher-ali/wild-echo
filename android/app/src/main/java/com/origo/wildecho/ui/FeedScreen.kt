@@ -165,7 +165,7 @@ fun FeedScreen(
                     ) {
                         Surface(
                             shape = RoundedCornerShape(13.dp),
-                            color = Forest,
+                            color = WildEchoPalette.brandTileBg,
                             modifier = Modifier.size(42.dp),
                         ) {
                             Box(contentAlignment = Alignment.Center) {
@@ -191,7 +191,7 @@ fun FeedScreen(
                         }
                         FilledTonalIconButton(
                             onClick = onOpenProfile,
-                            colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = Color(0xFFF1ECDD)),
+                            colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = WildEchoPalette.profileTileBg),
                             modifier = Modifier.size(48.dp),
                         ) {
                             Icon(Icons.Rounded.PersonOutline, contentDescription = "Open explorer profile", tint = Ink)
@@ -211,7 +211,7 @@ fun FeedScreen(
                             if (currentUser != null) onOpenComposer(null) else onRequireAuth()
                         },
                         shape = RoundedCornerShape(22.dp),
-                        colors = CardDefaults.elevatedCardColors(containerColor = Color.White),
+                        colors = CardDefaults.elevatedCardColors(containerColor = SurfaceCard),
                         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
@@ -224,7 +224,7 @@ fun FeedScreen(
                                     modifier = Modifier
                                         .size(40.dp)
                                         .clip(CircleShape)
-                                        .background(Color(0xFFE4EFDE)),
+                                        .background(ForestSoft),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Text(
@@ -252,7 +252,7 @@ fun FeedScreen(
                                     modifier = Modifier.size(40.dp),
                                     colors = IconButtonDefaults.filledIconButtonColors(
                                         containerColor = Forest,
-                                        contentColor = Color.White,
+                                        contentColor = OnForest,
                                     ),
                                 ) {
                                     Icon(Icons.Rounded.Add, contentDescription = "Create post")
@@ -278,11 +278,11 @@ fun FeedScreen(
                                             if (currentUser != null) onOpenComposer(cat) else onRequireAuth()
                                         },
                                         shape = CircleShape,
-                                        color = cat.badgeColor,
+                                        color = themedPastel(cat.badgeColor),
                                     ) {
                                         Text(
                                             text = "+ ${cat.label}",
-                                            color = cat.accentColor,
+                                            color = themedAccent(cat.accentColor),
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.SemiBold,
                                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
@@ -311,8 +311,8 @@ fun FeedScreen(
                         singleLine = true,
                         shape = RoundedCornerShape(18.dp),
                         colors = OutlinedTextFieldDefaults.colors(
-                            unfocusedContainerColor = Color(0xFFF3F1E8),
-                            focusedContainerColor = Color(0xFFF3F1E8),
+                            unfocusedContainerColor = SoftSurface,
+                            focusedContainerColor = SoftSurface,
                             unfocusedBorderColor = Color.Transparent,
                             focusedBorderColor = Forest,
                         ),
@@ -334,11 +334,11 @@ fun FeedScreen(
                             border = FilterChipDefaults.filterChipBorder(
                                 enabled = true,
                                 selected = allSelected,
-                                borderColor = Color(0xFFE1E3D8),
+                                borderColor = Hairline,
                             ),
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Forest,
-                                selectedLabelColor = Color.White,
+                                selectedLabelColor = OnForest,
                                 containerColor = Cream,
                             ),
                         )
@@ -353,11 +353,11 @@ fun FeedScreen(
                                 border = FilterChipDefaults.filterChipBorder(
                                     enabled = true,
                                     selected = isSelected,
-                                    borderColor = Color(0xFFE1E3D8),
+                                    borderColor = Hairline,
                                 ),
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = Forest,
-                                    selectedLabelColor = Color.White,
+                                    selectedLabelColor = OnForest,
                                     containerColor = Cream,
                                 ),
                             )
@@ -369,9 +369,9 @@ fun FeedScreen(
             if (!state.errorMessage.isNullOrBlank()) {
                 item {
                     Surface(
-                        color = Color(0xFFFBE7DC),
+                        color = WildEchoPalette.errorSurface,
                         shape = RoundedCornerShape(18.dp),
-                        border = BorderStroke(1.dp, Color(0xFFE7B69F)),
+                        border = BorderStroke(1.dp, WildEchoPalette.errorBorder),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Row(
@@ -381,13 +381,13 @@ fun FeedScreen(
                             Icon(
                                 imageVector = Icons.Rounded.ErrorOutline,
                                 contentDescription = null,
-                                tint = Color(0xFFA84625),
+                                tint = WildEchoPalette.errorInk,
                                 modifier = Modifier.size(20.dp),
                             )
                             Spacer(Modifier.width(10.dp))
                             Text(
                                 text = state.errorMessage,
-                                color = Color(0xFF7D3016),
+                                color = WildEchoPalette.errorInk,
                                 fontSize = 13.sp,
                                 lineHeight = 18.sp,
                                 modifier = Modifier.weight(1f),
@@ -415,7 +415,7 @@ fun FeedScreen(
                 item {
                     Card(
                         shape = RoundedCornerShape(24.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFFF4F3EC)),
+                        colors = CardDefaults.cardColors(containerColor = SoftSurface),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Column(
@@ -450,7 +450,7 @@ fun FeedScreen(
                                     if (currentUser != null) onOpenComposer(state.selectedCategory) else onRequireAuth()
                                 },
                                 shape = CircleShape,
-                                colors = ButtonDefaults.buttonColors(containerColor = Forest, contentColor = Color.White),
+                                colors = ButtonDefaults.buttonColors(containerColor = Forest, contentColor = OnForest),
                             ) {
                                 Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
@@ -552,9 +552,12 @@ private fun FeedPostCard(
 ) {
     val hasArtwork = remember(post.animalName) { post.animalName in knownAnimalNames }
 
+    val badgeBg = themedPastel(post.category.badgeColor)
+    val badgeFg = themedAccent(post.category.accentColor)
+
     ElevatedCard(
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.elevatedCardColors(containerColor = Color.White),
+        colors = CardDefaults.elevatedCardColors(containerColor = SurfaceCard),
         elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -568,13 +571,13 @@ private fun FeedPostCard(
                     modifier = Modifier
                         .size(40.dp)
                         .clip(CircleShape)
-                        .background(post.category.badgeColor),
+                        .background(badgeBg),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = post.authorName.firstOrNull()?.uppercase() ?: "W",
                         fontWeight = FontWeight.Bold,
-                        color = post.category.accentColor,
+                        color = badgeFg,
                         fontSize = 16.sp,
                     )
                 }
@@ -593,12 +596,12 @@ private fun FeedPostCard(
                     )
                 }
                 Surface(
-                    color = post.category.badgeColor,
+                    color = badgeBg,
                     shape = CircleShape,
                 ) {
                     Text(
                         text = post.category.label,
-                        color = post.category.accentColor,
+                        color = badgeFg,
                         fontWeight = FontWeight.Bold,
                         fontSize = 11.sp,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
@@ -620,7 +623,7 @@ private fun FeedPostCard(
 
             // Animal Spotlight Tag with Eyeless Wild Echo Art
             Surface(
-                color = Color(0xFFF6F4EC),
+                color = SoftSurface,
                 shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -632,7 +635,7 @@ private fun FeedPostCard(
                         modifier = Modifier
                             .size(42.dp)
                             .clip(CircleShape)
-                            .background(post.category.badgeColor.copy(alpha = 0.75f)),
+                            .background(badgeBg),
                         contentAlignment = Alignment.Center,
                     ) {
                         if (hasArtwork) {
@@ -641,7 +644,7 @@ private fun FeedPostCard(
                             Icon(
                                 imageVector = Icons.Rounded.Pets,
                                 contentDescription = null,
-                                tint = post.category.accentColor,
+                                tint = badgeFg,
                                 modifier = Modifier.size(22.dp),
                             )
                         }
@@ -696,9 +699,9 @@ private fun FeedPostCard(
             if (post.treatmentNotes.isNotBlank()) {
                 Spacer(Modifier.height(14.dp))
                 Surface(
-                    color = Color(0xFFF0F5EC),
+                    color = ForestSoft,
                     shape = RoundedCornerShape(16.dp),
-                    border = BorderStroke(1.dp, Color(0xFFD5E3CE)),
+                    border = BorderStroke(1.dp, Forest.copy(alpha = 0.28f)),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
@@ -741,7 +744,7 @@ private fun FeedPostCard(
 
             HorizontalDivider(
                 modifier = Modifier.padding(top = 14.dp, bottom = 6.dp),
-                color = Color(0xFFECEAE0),
+                color = Hairline,
             )
 
             // Engagement Bar
@@ -757,13 +760,13 @@ private fun FeedPostCard(
                     Icon(
                         imageVector = if (post.likedByMe) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
                         contentDescription = if (post.likedByMe) "Unlike post" else "Like post",
-                        tint = if (post.likedByMe) Color(0xFFC55E3B) else Muted,
+                        tint = if (post.likedByMe) WildEchoPalette.errorInk else Muted,
                         modifier = Modifier.size(20.dp),
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
                         text = if (post.likeCount > 0) "${post.likeCount}" else "Like",
-                        color = if (post.likedByMe) Color(0xFFC55E3B) else Ink,
+                        color = if (post.likedByMe) WildEchoPalette.errorInk else Ink,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp,
                     )
@@ -805,9 +808,9 @@ private fun FeedComposerScreen(
     onBack: () -> Unit,
 ) {
     val fieldColors = OutlinedTextFieldDefaults.colors(
-        unfocusedContainerColor = Color(0xFFF6F4EC),
-        focusedContainerColor = Color(0xFFF6F4EC),
-        unfocusedBorderColor = Color(0xFFE1E3D8),
+        unfocusedContainerColor = SoftSurface,
+        focusedContainerColor = SoftSurface,
+        unfocusedBorderColor = Hairline,
         focusedBorderColor = Forest,
     )
 
@@ -867,7 +870,7 @@ private fun FeedComposerScreen(
                         shape = RoundedCornerShape(22.dp),
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = Forest,
-                            selectedLabelColor = Color.White,
+                            selectedLabelColor = OnForest,
                             containerColor = Cream,
                         ),
                     )
@@ -896,7 +899,7 @@ private fun FeedComposerScreen(
                         label = { Text(animal) },
                         shape = RoundedCornerShape(20.dp),
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = Color(0xFFE4EFDE),
+                            selectedContainerColor = ForestSoft,
                             selectedLabelColor = Forest,
                             containerColor = Cream,
                         ),
@@ -906,7 +909,7 @@ private fun FeedComposerScreen(
 
             ElevatedCard(
                 shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.elevatedCardColors(containerColor = Color.White),
+                colors = CardDefaults.elevatedCardColors(containerColor = SurfaceCard),
                 elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -986,14 +989,14 @@ private fun FeedComposerScreen(
 
                     if (!state.composerError.isNullOrBlank()) {
                         Surface(
-                            color = Color(0xFFFBE7DC),
+                            color = WildEchoPalette.errorSurface,
                             shape = RoundedCornerShape(14.dp),
-                            border = BorderStroke(1.dp, Color(0xFFE7B69F)),
+                            border = BorderStroke(1.dp, WildEchoPalette.errorBorder),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Text(
                                 text = state.composerError,
-                                color = Color(0xFF7D3016),
+                                color = WildEchoPalette.errorInk,
                                 fontSize = 13.sp,
                                 modifier = Modifier.padding(12.dp),
                             )
@@ -1004,14 +1007,14 @@ private fun FeedComposerScreen(
                         onClick = onSubmit,
                         enabled = !state.isSubmittingPost,
                         shape = RoundedCornerShape(16.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Forest, contentColor = Color.White),
+                        colors = ButtonDefaults.buttonColors(containerColor = Forest, contentColor = OnForest),
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(54.dp),
                     ) {
                         if (state.isSubmittingPost) {
                             CircularProgressIndicator(
-                                color = Color.White,
+                                color = OnForest,
                                 strokeWidth = 2.5.dp,
                                 modifier = Modifier.size(20.dp),
                             )
@@ -1088,7 +1091,7 @@ private fun FeedCommentsSheetContent(
             ) {
                 comments.forEach { comment ->
                     Surface(
-                        color = Color(0xFFF4F3EC),
+                        color = SoftSurface,
                         shape = RoundedCornerShape(16.dp),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
@@ -1123,7 +1126,7 @@ private fun FeedCommentsSheetContent(
         if (!error.isNullOrBlank()) {
             Text(
                 text = error,
-                color = Color(0xFFA84625),
+                color = WildEchoPalette.errorInk,
                 fontSize = 12.sp,
                 modifier = Modifier.padding(top = 8.dp),
             )
@@ -1151,12 +1154,12 @@ private fun FeedCommentsSheetContent(
                     modifier = Modifier.size(48.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = Forest,
-                        contentColor = Color.White,
+                        contentColor = OnForest,
                     ),
                 ) {
                     if (isSubmitting) {
                         CircularProgressIndicator(
-                            color = Color.White,
+                            color = OnForest,
                             strokeWidth = 2.dp,
                             modifier = Modifier.size(18.dp),
                         )

@@ -72,9 +72,9 @@ fun AuthScreen(
 ) {
     val isSignUp = state.mode == AuthMode.SIGN_UP
     val fieldColors = OutlinedTextFieldDefaults.colors(
-        unfocusedContainerColor = Color(0xFFF6F4EC),
-        focusedContainerColor = Color(0xFFF6F4EC),
-        unfocusedBorderColor = Color(0xFFE1E3D8),
+        unfocusedContainerColor = SoftSurface,
+        focusedContainerColor = SoftSurface,
+        unfocusedBorderColor = Hairline,
         focusedBorderColor = Forest,
     )
 
@@ -149,7 +149,7 @@ fun AuthScreen(
 
             ElevatedCard(
                 shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.elevatedCardColors(containerColor = Color.White),
+                colors = CardDefaults.elevatedCardColors(containerColor = SurfaceCard),
                 elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -262,9 +262,9 @@ fun AuthScreen(
 
                     if (!state.errorMessage.isNullOrBlank()) {
                         Surface(
-                            color = Color(0xFFFBE7DC),
+                            color = WildEchoPalette.errorSurface,
                             shape = RoundedCornerShape(14.dp),
-                            border = BorderStroke(1.dp, Color(0xFFE7B69F)),
+                            border = BorderStroke(1.dp, WildEchoPalette.errorBorder),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Row(
@@ -274,13 +274,13 @@ fun AuthScreen(
                                 Icon(
                                     imageVector = Icons.Rounded.ErrorOutline,
                                     contentDescription = null,
-                                    tint = Color(0xFFA84625),
+                                    tint = WildEchoPalette.errorInk,
                                     modifier = Modifier.size(18.dp),
                                 )
                                 Spacer(Modifier.width(10.dp))
                                 Text(
                                     text = state.errorMessage,
-                                    color = Color(0xFF7D3016),
+                                    color = WildEchoPalette.errorInk,
                                     fontSize = 13.sp,
                                     lineHeight = 18.sp,
                                 )
@@ -294,7 +294,7 @@ fun AuthScreen(
                         shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Forest,
-                            contentColor = Color.White,
+                            contentColor = OnForest,
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -302,7 +302,7 @@ fun AuthScreen(
                     ) {
                         if (state.isLoading) {
                             CircularProgressIndicator(
-                                color = Color.White,
+                                color = OnForest,
                                 strokeWidth = 2.5.dp,
                                 modifier = Modifier.size(22.dp),
                             )
@@ -361,7 +361,7 @@ private fun AuthModeSwitcher(
     onSelect: (AuthMode) -> Unit,
 ) {
     Surface(
-        color = Color(0xFFF0F2E7),
+        color = TintedSurface,
         shape = RoundedCornerShape(18.dp),
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -387,7 +387,7 @@ private fun AuthModeSwitcher(
                     Box(contentAlignment = Alignment.Center) {
                         Text(
                             text = label,
-                            color = if (isSelected) Color.White else Ink,
+                            color = if (isSelected) OnForest else Ink,
                             fontWeight = FontWeight.Bold,
                             fontSize = 14.sp,
                         )

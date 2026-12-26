@@ -168,7 +168,7 @@ fun QuizScreen(
                         .padding(top = 12.dp)
                         .height(5.dp)
                         .clip(CircleShape),
-                    trackColor = Color(0xFFE5E9DC),
+                    trackColor = WildEchoPalette.progressTrack,
                 )
 
                 Text(
@@ -268,7 +268,7 @@ private fun QuizTopBar(
             fontSize = 19.sp,
         )
         if (started) {
-            Surface(color = Color(0xFFE8EFD9), shape = CircleShape) {
+            Surface(color = ForestSoft, shape = CircleShape) {
                 Text(
                     text = "Score: $score/$total",
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
@@ -311,10 +311,10 @@ private fun QuizSetupView(
                     shape = RoundedCornerShape(20.dp),
                     border = BorderStroke(
                         width = if (isSelected) 2.dp else 1.dp,
-                        color = if (isSelected) Forest else Color(0xFFE1E3D8),
+                        color = if (isSelected) Forest else Hairline,
                     ),
                     colors = CardDefaults.cardColors(
-                        containerColor = if (isSelected) Color(0xFFE4EFDE) else Color(0xFFF6F4EA),
+                        containerColor = if (isSelected) ForestSoft else SoftSurface,
                     ),
                 ) {
                     Row(
@@ -349,10 +349,10 @@ private fun QuizSetupView(
                     shape = RoundedCornerShape(20.dp),
                     border = BorderStroke(
                         width = if (isSelected) 2.dp else 1.dp,
-                        color = if (isSelected) Forest else Color(0xFFE1E3D8),
+                        color = if (isSelected) Forest else Hairline,
                     ),
                     colors = CardDefaults.cardColors(
-                        containerColor = if (isSelected) Color(0xFFE4EFDE) else Color(0xFFF6F4EA),
+                        containerColor = if (isSelected) ForestSoft else SoftSurface,
                     ),
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
@@ -382,11 +382,11 @@ private fun QuizSetupView(
                     border = FilterChipDefaults.filterChipBorder(
                         enabled = true,
                         selected = isSelected,
-                        borderColor = Color(0xFFE1E3D8),
+                        borderColor = Hairline,
                     ),
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = Forest,
-                        selectedLabelColor = Color.White,
+                        selectedLabelColor = OnForest,
                         containerColor = Cream,
                     ),
                 )
@@ -454,7 +454,7 @@ private fun GuessAnimalQuestion(
                 .size(86.dp),
             colors = IconButtonDefaults.filledIconButtonColors(
                 containerColor = Color(0xFFF6D05A),
-                contentColor = Ink,
+                contentColor = Color(0xFF24382C),
             ),
         ) {
             Icon(
@@ -491,15 +491,15 @@ private fun GuessAnimalQuestion(
                             width = if (isCorrect || isWrong) 2.dp else 1.dp,
                             color = when {
                                 isCorrect -> Forest
-                                isWrong -> Color(0xFFC55E3B)
-                                else -> Color(0xFFE5E5D9)
+                                isWrong -> WildEchoPalette.errorInk
+                                else -> Hairline
                             },
                         ),
                         colors = CardDefaults.cardColors(
                             containerColor = when {
-                                isCorrect -> Color(0xFFE4EFDE)
-                                isWrong -> Color(0xFFFBE7DC)
-                                else -> Color(0xFFF6F4EA)
+                                isCorrect -> ForestSoft
+                                isWrong -> WildEchoPalette.errorSurface
+                                else -> SoftSurface
                             },
                         ),
                     ) {
@@ -515,7 +515,7 @@ private fun GuessAnimalQuestion(
                                 Icon(
                                     imageVector = if (isCorrect) Icons.Rounded.CheckCircle else Icons.Rounded.Cancel,
                                     contentDescription = if (isCorrect) "Correct answer" else "Incorrect answer",
-                                    tint = if (isCorrect) Forest else Color(0xFFC55E3B),
+                                    tint = if (isCorrect) Forest else WildEchoPalette.errorInk,
                                     modifier = Modifier
                                         .align(Alignment.TopEnd)
                                         .padding(9.dp)
@@ -570,7 +570,7 @@ private fun FindVoiceQuestion(
         Box(
             modifier = Modifier
                 .size(168.dp)
-                .background(target.color, CircleShape),
+                .background(themedPastel(target.color), CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             AnimalArt(name = target.name, modifier = Modifier.size(152.dp))
@@ -599,15 +599,15 @@ private fun FindVoiceQuestion(
                         width = if (isCorrect || isWrong) 2.dp else 1.dp,
                         color = when {
                             isCorrect -> Forest
-                            isWrong -> Color(0xFFC55E3B)
-                            else -> Color(0xFFE5E5D9)
+                            isWrong -> WildEchoPalette.errorInk
+                            else -> Hairline
                         },
                     ),
                     colors = CardDefaults.cardColors(
                         containerColor = when {
-                            isCorrect -> Color(0xFFE4EFDE)
-                            isWrong -> Color(0xFFFBE7DC)
-                            else -> Color(0xFFF6F4EA)
+                            isCorrect -> ForestSoft
+                            isWrong -> WildEchoPalette.errorSurface
+                            else -> SoftSurface
                         },
                     ),
                 ) {
@@ -622,7 +622,7 @@ private fun FindVoiceQuestion(
                             modifier = Modifier.size(48.dp),
                             colors = IconButtonDefaults.filledIconButtonColors(
                                 containerColor = if (isPlayingOption) Forest else Color(0xFFF6D05A),
-                                contentColor = if (isPlayingOption) Color.White else Ink,
+                                contentColor = if (isPlayingOption) OnForest else Color(0xFF24382C),
                             ),
                         ) {
                             Icon(
@@ -666,7 +666,7 @@ private fun FindVoiceQuestion(
                             Icon(
                                 imageVector = if (isCorrect) Icons.Rounded.CheckCircle else Icons.Rounded.Cancel,
                                 contentDescription = if (isCorrect) "Correct answer" else "Incorrect answer",
-                                tint = if (isCorrect) Forest else Color(0xFFC55E3B),
+                                tint = if (isCorrect) Forest else WildEchoPalette.errorInk,
                                 modifier = Modifier.size(26.dp),
                             )
                         }
@@ -734,7 +734,7 @@ private fun QuizResultsView(
         )
         if (score == total || mode == QuizMode.FIND_VOICE) {
             Surface(
-                color = Color(0xFFE8EFD9),
+                color = ForestSoft,
                 shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.padding(bottom = 20.dp),
             ) {

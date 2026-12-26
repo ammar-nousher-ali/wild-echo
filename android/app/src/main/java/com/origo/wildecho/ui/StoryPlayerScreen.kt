@@ -132,7 +132,7 @@ fun StoryPlayerScreen(
                 Box(
                     modifier = Modifier
                         .size(if (isExpanded) 216.dp else 174.dp)
-                        .background(story.cardColor, CircleShape),
+                        .background(themedPastel(story.cardColor), CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
                     AnimalArt(name = segment.animalId, modifier = Modifier.size(if (isExpanded) 196.dp else 158.dp))
@@ -152,10 +152,10 @@ fun StoryPlayerScreen(
                         containerColor = if (state.waitingForAnimalTap || state.animalCuePlaying) {
                             Forest
                         } else {
-                            Color(0xFFE4EFDE)
+                            ForestSoft
                         },
                         contentColor = if (state.waitingForAnimalTap || state.animalCuePlaying) {
-                            Color.White
+                            OnForest
                         } else {
                             Forest
                         },
@@ -185,7 +185,7 @@ fun StoryPlayerScreen(
         Column(modifier = Modifier.fillMaxWidth()) {
             ElevatedCard(
                 shape = RoundedCornerShape(22.dp),
-                colors = CardDefaults.elevatedCardColors(containerColor = Color.White),
+                colors = CardDefaults.elevatedCardColors(containerColor = SurfaceCard),
                 elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
                 modifier = Modifier.fillMaxWidth(),
             ) {
@@ -224,10 +224,10 @@ fun StoryPlayerScreen(
                         containerColor = if (state.waitingForAnimalTap || state.animalCuePlaying) {
                             Forest
                         } else {
-                            Color(0xFFE4EFDE)
+                            ForestSoft
                         },
                         contentColor = if (state.waitingForAnimalTap || state.animalCuePlaying) {
-                            Color.White
+                            OnForest
                         } else {
                             Forest
                         },
@@ -255,8 +255,8 @@ fun StoryPlayerScreen(
 
             Card(
                 shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFFF4F3EC)),
-                border = BorderStroke(1.dp, Color(0xFFE4E4D8)),
+                colors = CardDefaults.cardColors(containerColor = SoftSurface),
+                border = BorderStroke(1.dp, Hairline),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 24.dp),
@@ -280,7 +280,7 @@ fun StoryPlayerScreen(
                             modifier = Modifier.size(70.dp),
                             colors = IconButtonDefaults.filledIconButtonColors(
                                 containerColor = Forest,
-                                contentColor = Color.White,
+                                contentColor = OnForest,
                             ),
                         ) {
                             Icon(
@@ -334,7 +334,7 @@ fun StoryPlayerScreen(
 
                     HorizontalDivider(
                         modifier = Modifier.padding(vertical = 10.dp),
-                        color = Color(0xFFE4E4D8),
+                        color = Hairline,
                     )
 
                     Text(
@@ -358,7 +358,7 @@ fun StoryPlayerScreen(
                                 shape = RoundedCornerShape(20.dp),
                                 colors = FilterChipDefaults.filterChipColors(
                                     selectedContainerColor = Forest,
-                                    selectedLabelColor = Color.White,
+                                    selectedLabelColor = OnForest,
                                     containerColor = Cream,
                                 ),
                             )
@@ -368,7 +368,7 @@ fun StoryPlayerScreen(
                     if (story.isLongTale && !story.ambientSoundscape.isNullOrBlank()) {
                         HorizontalDivider(
                             modifier = Modifier.padding(vertical = 10.dp),
-                            color = Color(0xFFE4E4D8),
+                            color = Hairline,
                         )
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -446,7 +446,7 @@ fun StoryPlayerScreen(
             }
             Surface(
                 onClick = { showTimerDialog = true },
-                color = if (state.sleepTimerOption != SleepTimerOption.OFF) Color(0xFFE4EFDE) else Color(0xFFF1ECDD),
+                color = if (state.sleepTimerOption != SleepTimerOption.OFF) ForestSoft else WildEchoPalette.profileTileBg,
                 shape = CircleShape,
             ) {
                 Row(
@@ -482,7 +482,7 @@ fun StoryPlayerScreen(
                 .padding(top = 10.dp, bottom = 14.dp)
                 .height(5.dp)
                 .clip(CircleShape),
-            trackColor = Color(0xFFE5E9DC),
+            trackColor = WildEchoPalette.progressTrack,
         )
 
         Text(
@@ -514,7 +514,7 @@ fun StoryPlayerScreen(
                 }
                 Surface(
                     onClick = { showChapterSheet = true },
-                    color = Color(0xFFF1ECDD),
+                    color = WildEchoPalette.profileTileBg,
                     shape = CircleShape,
                 ) {
                     Row(
@@ -606,8 +606,8 @@ fun StoryPlayerScreen(
                             showChapterSheet = false
                         },
                         shape = RoundedCornerShape(16.dp),
-                        color = if (isCurrent) Color(0xFFE4EFDE) else Color(0xFFF6F4EA),
-                        border = BorderStroke(1.dp, if (isCurrent) Forest else Color(0xFFE1E3D8)),
+                        color = if (isCurrent) ForestSoft else SoftSurface,
+                        border = BorderStroke(1.dp, if (isCurrent) Forest else Hairline),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Row(
@@ -674,8 +674,8 @@ private fun SleepTimerDialog(
                     Surface(
                         onClick = { onSelect(option) },
                         shape = RoundedCornerShape(14.dp),
-                        color = if (isSelected) Color(0xFFE4EFDE) else Color(0xFFF6F4EA),
-                        border = BorderStroke(1.dp, if (isSelected) Forest else Color(0xFFE1E3D8)),
+                        color = if (isSelected) ForestSoft else SoftSurface,
+                        border = BorderStroke(1.dp, if (isSelected) Forest else Hairline),
                         modifier = Modifier.fillMaxWidth(),
                     ) {
                         Text(

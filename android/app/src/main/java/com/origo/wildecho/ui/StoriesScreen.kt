@@ -93,7 +93,7 @@ fun StoriesScreen(
                 ) {
                     Surface(
                         shape = RoundedCornerShape(13.dp),
-                        color = Forest,
+                        color = WildEchoPalette.brandTileBg,
                         modifier = Modifier.size(42.dp),
                     ) {
                         Box(contentAlignment = Alignment.Center) {
@@ -112,7 +112,7 @@ fun StoriesScreen(
                     )
                     FilledTonalIconButton(
                         onClick = onOpenProfile,
-                        colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = Color(0xFFF1ECDD)),
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = WildEchoPalette.profileTileBg),
                         modifier = Modifier.size(48.dp),
                     ) {
                         Icon(Icons.Rounded.PersonOutline, contentDescription = "Open explorer profile", tint = Ink)
@@ -141,11 +141,11 @@ fun StoriesScreen(
                             border = FilterChipDefaults.filterChipBorder(
                                 enabled = true,
                                 selected = isSelected,
-                                borderColor = Color(0xFFE1E3D8),
+                                borderColor = Hairline,
                             ),
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = Forest,
-                                selectedLabelColor = Color.White,
+                                selectedLabelColor = OnForest,
                                 containerColor = Cream,
                             ),
                         )
@@ -251,7 +251,7 @@ private fun StoryCard(
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = story.cardColor),
+        colors = CardDefaults.cardColors(containerColor = themedPastel(story.cardColor)),
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
@@ -274,7 +274,7 @@ private fun StoryCard(
                 }
 
                 Surface(
-                    color = if (isLocked) Color(0xFFFFF3D6) else Color(0xFFE4EFDE),
+                    color = if (isLocked) WildEchoPalette.warmSurface else ForestSoft,
                     shape = CircleShape,
                 ) {
                     Row(
@@ -284,7 +284,7 @@ private fun StoryCard(
                         Icon(
                             imageVector = if (isLocked) Icons.Rounded.Lock else Icons.Rounded.Spa,
                             contentDescription = null,
-                            tint = if (isLocked) Color(0xFFA57B21) else Forest,
+                            tint = if (isLocked) WildEchoPalette.warmAccent else Forest,
                             modifier = Modifier.size(14.dp),
                         )
                         Spacer(Modifier.width(4.dp))
@@ -292,7 +292,7 @@ private fun StoryCard(
                             text = if (isLocked) "Pro" else "Free",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            color = if (isLocked) Color(0xFFA57B21) else Forest,
+                            color = if (isLocked) WildEchoPalette.warmAccent else Forest,
                         )
                     }
                 }
@@ -367,7 +367,7 @@ private fun StoryCard(
                         .height(5.dp)
                         .clip(CircleShape),
                     color = Forest,
-                    trackColor = Color.White.copy(alpha = 0.75f),
+                    trackColor = WildEchoPalette.chipBacking,
                 )
             }
 
@@ -387,7 +387,7 @@ private fun StoryCard(
                             modifier = Modifier
                                 .size(40.dp)
                                 .clip(CircleShape)
-                                .background(Color.White.copy(alpha = 0.85f)),
+                                .background(WildEchoPalette.chipBacking),
                             contentAlignment = Alignment.Center,
                         ) {
                             AnimalArt(name = animalName, modifier = Modifier.size(32.dp))
@@ -399,8 +399,8 @@ private fun StoryCard(
                     onClick = onClick,
                     modifier = Modifier.size(48.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(
-                        containerColor = if (isLocked) Color(0xFFA57B21) else Forest,
-                        contentColor = Color.White,
+                        containerColor = if (isLocked) WildEchoPalette.warmAccent else Forest,
+                        contentColor = OnForest,
                     ),
                 ) {
                     Icon(
@@ -419,7 +419,7 @@ private fun InfoPill(
     text: String,
 ) {
     Surface(
-        color = Color.White.copy(alpha = 0.85f),
+        color = WildEchoPalette.chipBacking,
         shape = CircleShape,
     ) {
         Row(

@@ -107,7 +107,7 @@ fun SoundMemoryScreen(
                     color = Muted,
                 )
             }
-            Surface(color = Color(0xFFE8EFD9), shape = CircleShape) {
+            Surface(color = ForestSoft, shape = CircleShape) {
                 Text(
                     text = "Moves: ${state.moves}",
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
@@ -146,7 +146,7 @@ fun SoundMemoryScreen(
                                 Icon(
                                     imageVector = Icons.Rounded.Lock,
                                     contentDescription = "Pro locked",
-                                    tint = if (isSelected) Color.White else Color(0xFFA57B21),
+                                    tint = if (isSelected) OnForest else WildEchoPalette.warmAccent,
                                     modifier = Modifier.size(14.dp),
                                 )
                             }
@@ -157,11 +157,11 @@ fun SoundMemoryScreen(
                     border = FilterChipDefaults.filterChipBorder(
                         enabled = true,
                         selected = isSelected,
-                        borderColor = Color(0xFFE1E3D8),
+                        borderColor = Hairline,
                     ),
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = Forest,
-                        selectedLabelColor = Color.White,
+                        selectedLabelColor = OnForest,
                         containerColor = Cream,
                     ),
                 )
@@ -316,15 +316,15 @@ private fun MemoryFlipCard(
     )
 
     val containerColor = when {
-        !showingFront -> Color(0xFF2E6F40)
-        card.isMatched -> Color(0xFFE4EFDE)
-        card.kind == MemoryCardKind.VISUAL -> card.animal.color
-        else -> Color(0xFFF6F4EA)
+        !showingFront -> WildEchoPalette.brandTileBg
+        card.isMatched -> ForestSoft
+        card.kind == MemoryCardKind.VISUAL -> themedPastel(card.animal.color)
+        else -> SoftSurface
     }
     val borderColor = when {
-        !showingFront -> Color(0xFF245A32)
+        !showingFront -> Forest.copy(alpha = 0.45f)
         card.isMatched -> Forest
-        else -> Color(0xFFE1E3D8)
+        else -> Hairline
     }
 
     Card(
@@ -421,7 +421,7 @@ private fun MemoryFlipCard(
                             Icon(
                                 imageVector = Icons.AutoMirrored.Rounded.VolumeUp,
                                 contentDescription = "Replay animal sound",
-                                tint = if (card.isMatched) Color.White else Ink,
+                                tint = if (card.isMatched) OnForest else Color(0xFF24382C),
                                 modifier = Modifier.size(if (compact) 24.dp else 30.dp),
                             )
                         }

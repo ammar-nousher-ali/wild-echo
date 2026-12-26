@@ -165,6 +165,7 @@ fun LivingAnimalStage(
     val combinedScale = bounceScale.value * (if (active) idleBreath else 1f)
     val voicePopLabel = remember(animal.sound) { formatVoicePopLabel(animal.sound) }
     val popHorizontalShift = if (tapCount % 2 == 1) (-42).dp else 42.dp
+    val ringColor = Forest
 
     Box(
         modifier = modifier
@@ -182,7 +183,7 @@ fun LivingAnimalStage(
                 val p2 = (playingWave + 0.5f) % 1f
                 listOf(p1, p2).forEach { p ->
                     drawCircle(
-                        color = Forest.copy(alpha = (1f - p) * 0.22f),
+                        color = ringColor.copy(alpha = (1f - p) * 0.22f),
                         radius = baseRadius + maxExpand * p,
                         style = Stroke(width = 3.dp.toPx()),
                     )
@@ -192,7 +193,7 @@ fun LivingAnimalStage(
             if (rippleProgress.value < 1f) {
                 val p = rippleProgress.value
                 drawCircle(
-                    color = Forest.copy(alpha = (1f - p) * 0.42f),
+                    color = ringColor.copy(alpha = (1f - p) * 0.42f),
                     radius = baseRadius + maxExpand * 1.15f * p,
                     style = Stroke(width = (5.dp.toPx() * (1f - p * 0.5f)).coerceAtLeast(1.5f)),
                 )
@@ -234,7 +235,7 @@ fun LivingAnimalStage(
             Box(
                 modifier = Modifier
                     .size(circleSize)
-                    .background(animal.color, CircleShape),
+                    .background(themedPastel(animal.color), CircleShape),
             )
             AnimalArt(animal.name, Modifier.size(artSize))
         }
@@ -252,7 +253,7 @@ fun LivingAnimalStage(
 
             Surface(
                 color = Forest,
-                contentColor = Color.White,
+                contentColor = OnForest,
                 shape = RoundedCornerShape(20.dp),
                 shadowElevation = 4.dp,
                 modifier = Modifier
@@ -292,7 +293,7 @@ fun LivingAnimalStage(
                 .padding(bottom = 8.dp),
         ) {
             Surface(
-                color = Color.White.copy(alpha = 0.94f),
+                color = SurfaceCard.copy(alpha = 0.94f),
                 shape = CircleShape,
                 shadowElevation = 1.dp,
             ) {
@@ -323,7 +324,7 @@ fun LivingAnimalStage(
 
         // Favorite heart button
         Surface(
-            color = Color.White,
+            color = SurfaceCard,
             shape = CircleShape,
             shadowElevation = 1.dp,
             modifier = Modifier

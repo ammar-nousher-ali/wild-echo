@@ -77,7 +77,10 @@ private sealed interface GatedAction {
 }
 
 @Composable
-fun ZooApp() {
+fun ZooApp(
+    themeMode: ThemeMode = ThemeMode.SYSTEM,
+    onSelectThemeMode: (ThemeMode) -> Unit = {},
+) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("zoosounds", Context.MODE_PRIVATE) }
     val progressStore = remember { ExplorerProgressStore(prefs) }
@@ -251,7 +254,7 @@ fun ZooApp() {
                                 icon = { Icon(navIcons[index], null) },
                                 label = { Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
                                 colors = NavigationBarItemDefaults.colors(
-                                    indicatorColor = Color(0xFFE1EBD8),
+                                    indicatorColor = ForestSoft,
                                     selectedIconColor = Forest,
                                     selectedTextColor = Forest,
                                     unselectedIconColor = Muted,
@@ -270,7 +273,7 @@ fun ZooApp() {
             ) {
                 if (isTablet) {
                     NavigationRail(
-                        containerColor = Color(0xFFF6F4EC),
+                        containerColor = WildEchoPalette.navRail,
                         contentColor = Ink,
                         modifier = Modifier.fillMaxHeight(),
                     ) {
@@ -282,7 +285,7 @@ fun ZooApp() {
                                 icon = { Icon(navIcons[index], contentDescription = label) },
                                 label = { Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
                                 colors = NavigationRailItemDefaults.colors(
-                                    indicatorColor = Color(0xFFE1EBD8),
+                                    indicatorColor = ForestSoft,
                                     selectedIconColor = Forest,
                                     selectedTextColor = Forest,
                                     unselectedIconColor = Muted,
@@ -294,7 +297,7 @@ fun ZooApp() {
                     }
                     VerticalDivider(
                         thickness = 1.dp,
-                        color = Color(0xFFE5E3D8),
+                        color = Hairline,
                     )
                 }
                 Box(
@@ -631,6 +634,8 @@ fun ZooApp() {
                 else -> SettingsScreen(
                     audio = audio,
                     favorites = favorites.size,
+                    themeMode = themeMode,
+                    onSelectThemeMode = onSelectThemeMode,
                     currentUser = authState.currentUser,
                     isAuthBusy = authState.isLoading,
                     onOpenSignIn = { pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_IN) },

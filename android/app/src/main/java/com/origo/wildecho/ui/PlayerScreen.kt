@@ -146,7 +146,7 @@ fun PlayerScreen(
         Column(modifier = Modifier.fillMaxWidth()) {
             ElevatedCard(
                 shape = RoundedCornerShape(28.dp),
-                colors = CardDefaults.elevatedCardColors(containerColor = Color.White),
+                colors = CardDefaults.elevatedCardColors(containerColor = SurfaceCard),
                 elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
             ) {
                 Column(Modifier.padding(22.dp), horizontalAlignment = Alignment.CenterHorizontally) {

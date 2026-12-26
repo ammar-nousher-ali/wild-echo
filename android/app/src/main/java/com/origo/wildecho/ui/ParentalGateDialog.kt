@@ -110,7 +110,7 @@ fun ParentalGateDialog(
                 if (showError) {
                     Text(
                         text = "That doesn't look right. Try again.",
-                        color = Color(0xFFC55E3B),
+                        color = WildEchoPalette.errorInk,
                         fontSize = 12.sp,
                         modifier = Modifier.padding(top = 6.dp),
                     )

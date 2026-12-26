@@ -139,7 +139,7 @@ fun PlayHubScreen(
         ) {
             Surface(
                 shape = RoundedCornerShape(13.dp),
-                color = Forest,
+                color = WildEchoPalette.brandTileBg,
                 modifier = Modifier.size(42.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
@@ -158,7 +158,7 @@ fun PlayHubScreen(
             )
             FilledTonalIconButton(
                 onClick = onOpenProfile,
-                colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = Color(0xFFF1ECDD)),
+                colors = IconButtonDefaults.filledTonalIconButtonColors(containerColor = WildEchoPalette.profileTileBg),
                 modifier = Modifier.size(48.dp),
             ) {
                 Icon(Icons.Rounded.PersonOutline, contentDescription = "Open explorer profile", tint = Ink)
@@ -215,12 +215,12 @@ private fun MiniGameCard(
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = containerColor),
+        colors = CardDefaults.cardColors(containerColor = themedPastel(containerColor)),
         modifier = modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(20.dp)) {
             Surface(
-                color = Color.White.copy(alpha = 0.85f),
+                color = WildEchoPalette.chipBacking,
                 shape = CircleShape,
             ) {
                 Row(
@@ -275,7 +275,7 @@ private fun MiniGameCard(
                             modifier = Modifier
                                 .size(46.dp)
                                 .clip(CircleShape)
-                                .background(Color.White.copy(alpha = 0.88f)),
+                                .background(WildEchoPalette.chipBacking),
                             contentAlignment = Alignment.Center,
                         ) {
                             AnimalArt(name = animalName, modifier = Modifier.size(38.dp))
@@ -287,7 +287,7 @@ private fun MiniGameCard(
                     modifier = Modifier.size(48.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(
                         containerColor = Forest,
-                        contentColor = Color.White,
+                        contentColor = OnForest,
                     ),
                 ) {
                     Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = "Play $title")

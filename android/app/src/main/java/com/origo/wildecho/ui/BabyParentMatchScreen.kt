@@ -126,7 +126,7 @@ fun BabyParentMatchScreen(
                     color = Muted,
                 )
             }
-            Surface(color = Color(0xFFFBE7DC), shape = CircleShape) {
+            Surface(color = WildEchoPalette.errorSurface, shape = CircleShape) {
                 Row(
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
@@ -134,7 +134,7 @@ fun BabyParentMatchScreen(
                     Icon(
                         imageVector = Icons.Rounded.Favorite,
                         contentDescription = null,
-                        tint = Color(0xFFD66A4A),
+                        tint = WildEchoPalette.errorInk,
                         modifier = Modifier.size(15.dp),
                     )
                     Spacer(Modifier.width(4.dp))
@@ -173,7 +173,7 @@ fun BabyParentMatchScreen(
                                 Icon(
                                     imageVector = Icons.Rounded.Lock,
                                     contentDescription = "Pro locked",
-                                    tint = if (isSelected) Color.White else Color(0xFFA57B21),
+                                    tint = if (isSelected) OnForest else WildEchoPalette.warmAccent,
                                     modifier = Modifier.size(14.dp),
                                 )
                             }
@@ -184,11 +184,11 @@ fun BabyParentMatchScreen(
                     border = FilterChipDefaults.filterChipBorder(
                         enabled = true,
                         selected = isSelected,
-                        borderColor = Color(0xFFE1E3D8),
+                        borderColor = Hairline,
                     ),
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = Forest,
-                        selectedLabelColor = Color.White,
+                        selectedLabelColor = OnForest,
                         containerColor = Cream,
                     ),
                 )
@@ -203,7 +203,7 @@ fun BabyParentMatchScreen(
                     .padding(top = 10.dp, bottom = 14.dp)
                     .height(5.dp)
                     .clip(CircleShape),
-                trackColor = Color(0xFFE5E9DC),
+                trackColor = WildEchoPalette.progressTrack,
             )
         }
 
@@ -220,7 +220,7 @@ fun BabyParentMatchScreen(
             ElevatedCard(
                 shape = RoundedCornerShape(28.dp),
                 colors = CardDefaults.elevatedCardColors(
-                    containerColor = if (state.isReunited) Color(0xFFE4EFDE) else parent.animal.color,
+                    containerColor = if (state.isReunited) ForestSoft else themedPastel(parent.animal.color),
                 ),
                 elevation = CardDefaults.elevatedCardElevation(defaultElevation = 2.dp),
                 modifier = Modifier.fillMaxWidth(),
@@ -248,7 +248,7 @@ fun BabyParentMatchScreen(
                             modifier = Modifier.size(44.dp),
                             colors = IconButtonDefaults.filledIconButtonColors(
                                 containerColor = if (isParentPlaying) Forest else Color(0xFFF6D05A),
-                                contentColor = if (isParentPlaying) Color.White else Ink,
+                                contentColor = if (isParentPlaying) OnForest else Color(0xFF24382C),
                             ),
                         ) {
                             Icon(
@@ -272,7 +272,7 @@ fun BabyParentMatchScreen(
                         Box(
                             modifier = Modifier
                                 .size(parentSize)
-                                .background(Color.White.copy(alpha = 0.55f), CircleShape),
+                                .background(WildEchoPalette.chipBacking.copy(alpha = 0.65f), CircleShape),
                             contentAlignment = Alignment.Center,
                         ) {
                             AnimalArt(
@@ -300,7 +300,7 @@ fun BabyParentMatchScreen(
                                 Box(
                                     modifier = Modifier
                                         .size(96.dp)
-                                        .background(Color.White.copy(alpha = 0.78f), CircleShape),
+                                        .background(WildEchoPalette.chipBacking, CircleShape),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     AnimalArt(
@@ -499,17 +499,17 @@ private fun BabyChoiceCard(
             width = if (isMatched || isWrong) 2.dp else 1.dp,
             color = when {
                 isMatched -> Forest
-                isWrong -> Color(0xFFC55E3B)
-                else -> Color(0xFFE1E3D8)
+                isWrong -> WildEchoPalette.errorInk
+                else -> Hairline
             },
         ),
         colors = CardDefaults.cardColors(
             containerColor = when {
-                isMatched -> Color(0xFFE4EFDE)
-                isWrong -> Color(0xFFFBE7DC)
-                else -> Color(0xFFF6F4EA)
+                isMatched -> ForestSoft
+                isWrong -> WildEchoPalette.errorSurface
+                else -> SoftSurface
             },
-            disabledContainerColor = if (isMatched) Color(0xFFE4EFDE) else Color(0xFFF6F4EA).copy(alpha = 0.6f),
+            disabledContainerColor = if (isMatched) ForestSoft else SoftSurface.copy(alpha = 0.65f),
         ),
     ) {
         Box(
@@ -535,7 +535,7 @@ private fun BabyChoiceCard(
                 Box(
                     modifier = Modifier
                         .size(72.dp)
-                        .background(pair.animal.color, CircleShape),
+                        .background(themedPastel(pair.animal.color), CircleShape),
                     contentAlignment = Alignment.Center,
                 ) {
                     // Scaled-down flat vector illustration for the baby animal.

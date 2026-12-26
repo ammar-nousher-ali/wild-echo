@@ -155,7 +155,7 @@ fun HideAndSeekScreen(
                                 Icon(
                                     imageVector = Icons.Rounded.Lock,
                                     contentDescription = "Pro locked",
-                                    tint = if (isSelected) Color.White else Color(0xFFA57B21),
+                                    tint = if (isSelected) OnForest else WildEchoPalette.warmAccent,
                                     modifier = Modifier.size(14.dp),
                                 )
                             }
@@ -166,11 +166,11 @@ fun HideAndSeekScreen(
                     border = FilterChipDefaults.filterChipBorder(
                         enabled = true,
                         selected = isSelected,
-                        borderColor = Color(0xFFE1E3D8),
+                        borderColor = Hairline,
                     ),
                     colors = FilterChipDefaults.filterChipColors(
                         selectedContainerColor = Forest,
-                        selectedLabelColor = Color.White,
+                        selectedLabelColor = OnForest,
                         containerColor = Cream,
                     ),
                 )
@@ -195,13 +195,14 @@ fun HideAndSeekScreen(
             )
         } else if (round != null) {
             val isCluePlaying = audio.current == round.targetAnimal.name && audio.playing
+            val stageBg = if (scene.isDarkScene) scene.stageBackground else themedPastel(scene.stageBackground)
             val stageTextColor = if (scene.isDarkScene) Color(0xFFE9F2EA) else Ink
             val stageMutedColor = if (scene.isDarkScene) Color(0xFFA3B8A8) else Muted
 
             // Replay Clue Bar + Stage Card
             Card(
                 shape = RoundedCornerShape(26.dp),
-                colors = CardDefaults.cardColors(containerColor = scene.stageBackground),
+                colors = CardDefaults.cardColors(containerColor = stageBg),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(
@@ -370,7 +371,7 @@ private fun DiscoveryBadgeStrip(
                 modifier = Modifier
                     .size(34.dp)
                     .clip(CircleShape)
-                    .background(if (found != null) found.color else Color(0xFFEEECE2)),
+                    .background(if (found != null) themedPastel(found.color) else SoftSurface),
                 contentAlignment = Alignment.Center,
             ) {
                 if (found != null) {
@@ -432,17 +433,17 @@ private fun HidingSpotTile(
     Surface(
         shape = RoundedCornerShape(22.dp),
         color = when {
-            isRevealed -> animal.color
+            isRevealed -> themedPastel(animal.color)
             scene.isDarkScene -> Color(0xFF1B271E)
-            else -> Color.White.copy(alpha = 0.62f)
+            else -> WildEchoPalette.chipBacking.copy(alpha = 0.65f)
         },
         border = BorderStroke(
             width = if (isRevealed) 2.dp else 1.dp,
             color = when {
                 isRevealed -> Forest
-                isCheckedEmpty -> Color(0xFFC55E3B).copy(alpha = 0.45f)
+                isCheckedEmpty -> WildEchoPalette.errorInk.copy(alpha = 0.55f)
                 scene.isDarkScene -> Color(0xFF2D4132)
-                else -> Color(0xFFE1E3D8)
+                else -> Hairline
             },
         ),
         modifier = modifier
@@ -500,7 +501,7 @@ private fun HidingSpotTile(
                     )
                     if (isCheckedEmpty) {
                         Surface(
-                            color = Color.White.copy(alpha = 0.88f),
+                            color = WildEchoPalette.chipBacking,
                             shape = CircleShape,
                             modifier = Modifier.align(Alignment.BottomCenter),
                         ) {
@@ -596,8 +597,8 @@ private fun HideAndSeekSummaryCard(
 ) {
     Card(
         shape = RoundedCornerShape(26.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFF6F4EA)),
-        border = BorderStroke(1.dp, Color(0xFFE1E3D8)),
+        colors = CardDefaults.cardColors(containerColor = SoftSurface),
+        border = BorderStroke(1.dp, Hairline),
         modifier = Modifier
             .fillMaxWidth()
             .padding(bottom = 24.dp),
@@ -642,7 +643,7 @@ private fun HideAndSeekSummaryCard(
                             modifier = Modifier
                                 .size(48.dp)
                                 .clip(CircleShape)
-                                .background(animal.color),
+                                .background(themedPastel(animal.color)),
                             contentAlignment = Alignment.Center,
                         ) {
                             AnimalArt(name = animal.name, modifier = Modifier.size(40.dp))
