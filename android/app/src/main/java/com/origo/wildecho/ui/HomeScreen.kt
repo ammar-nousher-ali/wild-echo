@@ -11,13 +11,16 @@ fun HomeScreen(
     open: (Animal) -> Unit,
     favorite: (String) -> Unit,
     profile: () -> Unit,
+    onlyFavorites: Boolean = false,
+    onToggleFavorites: (Boolean) -> Unit = {},
 ) {
     AnimalBrowser(
-        onlyFavorites = false,
+        onlyFavorites = onlyFavorites,
         favorites = favorites,
         audio = audio,
         open = open,
         favorite = favorite,
         profile = profile,
+        onToggleFavoritesFilter = onToggleFavorites,
     )
 }

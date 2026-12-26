@@ -24,7 +24,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.pluralStringResource
 
 @Composable
-internal fun AnimalBrowser(onlyFavorites:Boolean, favorites:Set<String>, audio:SoundEngine, open:(Animal)->Unit, favorite:(String)->Unit, profile:()->Unit) {
+internal fun AnimalBrowser(
+    onlyFavorites: Boolean,
+    favorites: Set<String>,
+    audio: SoundEngine,
+    open: (Animal) -> Unit,
+    favorite: (String) -> Unit,
+    profile: () -> Unit,
+    onToggleFavoritesFilter: ((Boolean) -> Unit)? = null,
+) {
     var search by rememberSaveable { mutableStateOf("") }; var category by rememberSaveable { mutableStateOf("All") }
     val filtered = animals.filter {
         clipsFor(it).isNotEmpty() &&
@@ -48,7 +56,40 @@ internal fun AnimalBrowser(onlyFavorites:Boolean, favorites:Set<String>, audio:S
                 Spacer(Modifier.height(26.dp))
                 Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically) { Text("Explore Sounds",fontSize=21.sp,fontWeight=FontWeight.Bold,modifier=Modifier.weight(1f)); Text(pluralStringResource(R.plurals.animal_count, filtered.size, filtered.size),color=Muted,fontSize=12.sp) }
                 Row(Modifier.horizontalScroll(rememberScrollState()).padding(top=8.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                    listOf("All","Farm","Jungle","Ocean","Birds","Pets","Grassland","Wetlands","Insects","Prehistoric").forEach { label -> FilterChip(selected=category==label,onClick={category=label},label={Text(label,modifier=Modifier.padding(horizontal=9.dp))},modifier=Modifier.heightIn(min=48.dp),shape=RoundedCornerShape(24.dp),border=FilterChipDefaults.filterChipBorder(enabled=true,selected=category==label,borderColor=Color(0xFFE1E3D8)),colors=FilterChipDefaults.filterChipColors(selectedContainerColor=Forest,selectedLabelColor=Color.White,containerColor=Cream)) }
+                    if (onToggleFavoritesFilter != null) {
+                        FilterChip(
+                            selected = onlyFavorites,
+                            onClick = { onToggleFavoritesFilter(!onlyFavorites) },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = if (onlyFavorites) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            },
+                            label = {
+                                Text(
+                                    text = if (favorites.isNotEmpty()) "Favorites (${favorites.size})" else "Favorites",
+                                    modifier = Modifier.padding(horizontal = 4.dp),
+                                )
+                            },
+                            modifier = Modifier.heightIn(min = 48.dp),
+                            shape = RoundedCornerShape(24.dp),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = onlyFavorites,
+                                borderColor = Color(0xFFE1E3D8),
+                            ),
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = Forest,
+                                selectedLabelColor = Color.White,
+                                selectedLeadingIconColor = Color.White,
+                                containerColor = Cream,
+                                iconColor = Forest,
+                            ),
+                        )
+                    }
+                    listOf("All","Farm","Jungle","Ocean","Birds","Pets","Grassland","Wetlands","Insects","Prehistoric").forEach { label -> FilterChip(selected=!onlyFavorites && category==label,onClick={ onToggleFavoritesFilter?.invoke(false); category=label },label={Text(label,modifier=Modifier.padding(horizontal=9.dp))},modifier=Modifier.heightIn(min=48.dp),shape=RoundedCornerShape(24.dp),border=FilterChipDefaults.filterChipBorder(enabled=true,selected=!onlyFavorites && category==label,borderColor=Color(0xFFE1E3D8)),colors=FilterChipDefaults.filterChipColors(selectedContainerColor=Forest,selectedLabelColor=Color.White,containerColor=Cream)) }
                 }
             }
         }

@@ -10,6 +10,8 @@ import com.origo.wildecho.data.AuthMode
 import com.origo.wildecho.data.AuthRepository
 import com.origo.wildecho.data.AuthSessionStore
 import com.origo.wildecho.data.ExplorerProgressStore
+import com.origo.wildecho.data.FeedApiClient
+import com.origo.wildecho.data.FeedRepository
 import com.origo.wildecho.data.HabitatSorterMode
 import com.origo.wildecho.data.HideAndSeekScene
 import com.origo.wildecho.data.MemoryDifficulty
@@ -22,6 +24,7 @@ import com.origo.wildecho.data.StoryRepository
 import com.origo.wildecho.data.animals
 import com.origo.wildecho.viewmodel.AuthViewModel
 import com.origo.wildecho.viewmodel.BabyParentMatchViewModel
+import com.origo.wildecho.viewmodel.FeedViewModel
 import com.origo.wildecho.viewmodel.HabitatSorterViewModel
 import com.origo.wildecho.viewmodel.HideAndSeekViewModel
 import com.origo.wildecho.viewmodel.NightFlashlightViewModel
@@ -115,6 +118,24 @@ fun ZooApp() {
         },
     )
     val authState by authViewModel.uiState.collectAsState()
+    val feedViewModel: FeedViewModel = viewModel(
+        factory = remember(context) {
+            val appContext = context.applicationContext
+            object : ViewModelProvider.Factory {
+                @Suppress("UNCHECKED_CAST")
+                override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                    val authPrefs = appContext.getSharedPreferences("wildecho_auth", Context.MODE_PRIVATE)
+                    return FeedViewModel(
+                        repository = FeedRepository(
+                            apiClient = FeedApiClient(),
+                            sessionStore = AuthSessionStore(authPrefs),
+                        ),
+                    ) as T
+                }
+            }
+        },
+    )
+    val feedState by feedViewModel.uiState.collectAsState()
     val memoryViewModel: SoundMemoryViewModel = viewModel()
     val memoryState by memoryViewModel.uiState.collectAsState()
     val habitatViewModel: HabitatSorterViewModel = viewModel()
@@ -142,10 +163,21 @@ fun ZooApp() {
         }
     }
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    var homeFavoritesOnly by rememberSaveable { mutableStateOf(false) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var activeMiniGame by rememberSaveable { mutableStateOf<String?>(null) }
     var showAuthScreen by rememberSaveable { mutableStateOf(false) }
     var pendingGatedAction by remember { mutableStateOf<GatedAction?>(null) }
+    LaunchedEffect(tab) {
+        if (tab == 1) {
+            feedViewModel.ensureLoaded()
+        }
+    }
+    LaunchedEffect(authState.currentUser?.id) {
+        if (tab == 1) {
+            feedViewModel.refresh()
+        }
+    }
     var favorites by remember {
         mutableStateOf(
             prefs.getStringSet("favorites", emptySet())!!.toSet()
@@ -175,10 +207,11 @@ fun ZooApp() {
         favorites = if (name in favorites) favorites - name else favorites + name; prefs.edit()
             .putStringSet("favorites", favorites).apply()
     }
-    BackHandler(showAuthScreen || storyState.activeStory != null || selected != null || activeMiniGame != null || tab != 0) {
+    BackHandler(showAuthScreen || feedState.isComposerOpen || storyState.activeStory != null || selected != null || activeMiniGame != null || tab != 0) {
         audio.stop()
         when {
             showAuthScreen -> showAuthScreen = false
+            feedState.isComposerOpen -> feedViewModel.closeComposer()
             storyState.activeStory != null -> storyViewModel.closeStoryPlayer()
             selected != null -> selected = null
             activeMiniGame != null -> activeMiniGame = null
@@ -186,10 +219,10 @@ fun ZooApp() {
         }
     }
     val isTablet = isTabletLayout()
-    val navLabels = listOf("Home", "Favorites", "Stories", "Play", "Settings")
+    val navLabels = listOf("Home", "Feed", "Stories", "Play", "Settings")
     val navIcons = listOf(
         Icons.Rounded.Home,
-        Icons.Rounded.FavoriteBorder,
+        Icons.Rounded.DynamicFeed,
         Icons.Rounded.AutoStories,
         Icons.Rounded.Extension,
         Icons.Rounded.Settings,
@@ -197,6 +230,8 @@ fun ZooApp() {
     fun selectTab(index: Int) {
         audio.stop()
         storyViewModel.closeStoryPlayer()
+        feedViewModel.closeComposer()
+        feedViewModel.closeComments()
         showAuthScreen = false
         selected = null
         activeMiniGame = null
@@ -319,18 +354,57 @@ fun ZooApp() {
                 )
 
                 tab == 0 -> HomeScreen(
-                    favorites,
-                    audio,
-                    { selected = it.name },
-                    { favorite(it) },
-                    { profile = true })
+                    favorites = favorites,
+                    audio = audio,
+                    open = { selected = it.name },
+                    favorite = { favorite(it) },
+                    profile = { profile = true },
+                    onlyFavorites = homeFavoritesOnly,
+                    onToggleFavorites = { homeFavoritesOnly = it },
+                )
 
-                tab == 1 -> FavoritesScreen(
-                    favorites,
-                    audio,
-                    { selected = it.name },
-                    { favorite(it) },
-                    { profile = true })
+                tab == 1 -> FeedScreen(
+                    state = feedState,
+                    currentUser = authState.currentUser,
+                    onRefresh = { feedViewModel.refresh() },
+                    onSelectCategory = { feedViewModel.selectCategory(it) },
+                    onSearchQueryChanged = { feedViewModel.onSearchQueryChanged(it) },
+                    onOpenComposer = { feedViewModel.openComposer(it) },
+                    onCloseComposer = { feedViewModel.closeComposer() },
+                    onComposerCategoryChanged = { feedViewModel.onComposerCategoryChanged(it) },
+                    onComposerAnimalNameChanged = { feedViewModel.onComposerAnimalNameChanged(it) },
+                    onComposerPetNameChanged = { feedViewModel.onComposerPetNameChanged(it) },
+                    onComposerTitleChanged = { feedViewModel.onComposerTitleChanged(it) },
+                    onComposerBodyChanged = { feedViewModel.onComposerBodyChanged(it) },
+                    onComposerTreatmentNotesChanged = { feedViewModel.onComposerTreatmentNotesChanged(it) },
+                    onSubmitPost = {
+                        feedViewModel.submitPost(
+                            onRequireAuth = { pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_IN) },
+                        )
+                    },
+                    onToggleLike = { post ->
+                        feedViewModel.toggleLike(
+                            post = post,
+                            onRequireAuth = { pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_IN) },
+                        )
+                    },
+                    onDeletePost = { postId ->
+                        feedViewModel.deletePost(
+                            postId = postId,
+                            onRequireAuth = { pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_IN) },
+                        )
+                    },
+                    onOpenComments = { feedViewModel.openComments(it) },
+                    onCloseComments = { feedViewModel.closeComments() },
+                    onCommentDraftChanged = { feedViewModel.onCommentDraftChanged(it) },
+                    onSubmitComment = {
+                        feedViewModel.submitComment(
+                            onRequireAuth = { pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_IN) },
+                        )
+                    },
+                    onRequireAuth = { pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_IN) },
+                    onOpenProfile = { profile = true },
+                )
 
                 tab == 2 -> StoriesScreen(
                     stories = storyState.stories,
@@ -616,7 +690,11 @@ fun ZooApp() {
                     pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_IN)
                 }
             },
-            onViewFavorites = { profile = false; tab = 1 },
+            onViewFavorites = {
+                profile = false
+                homeFavoritesOnly = true
+                selectTab(0)
+            },
             onDismiss = { profile = false },
         )
     }

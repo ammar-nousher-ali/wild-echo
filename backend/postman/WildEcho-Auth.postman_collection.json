@@ -1,0 +1,315 @@
+{
+  "info": {
+    "_postman_id": "7f3c8c9a-5d71-4a7a-b0c1-4c2e1c4b9e10",
+    "name": "Wild Echo API (Auth & Animal Feed)",
+    "description": "Local testing collection for the Wild Echo Go + SQLite backend.\n\n1. Start the server with demo account + starter feed posts: `cd backend && make run-dev`\n2. Run Sign Up or Sign In — `auth_token` is automatically saved for protected Auth and Animal Feed endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "auth_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "post_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "demo_name",
+      "value": "Maya Explorer",
+      "type": "string"
+    },
+    {
+      "key": "demo_email",
+      "value": "parent@wildecho.dev",
+      "type": "string"
+    },
+    {
+      "key": "demo_password",
+      "value": "wildecho123",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "1. Health Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Status is ok', function () {",
+                  "    pm.expect(pm.response.json().status).to.eql('ok');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/healthz",
+              "host": ["{{base_url}}"],
+              "path": ["healthz"]
+            }
+          }
+        },
+        {
+          "name": "2. Sign Up",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const body = pm.response.json();",
+                  "    pm.collectionVariables.set('auth_token', body.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{demo_name}}\",\n  \"email\": \"{{demo_email}}\",\n  \"password\": \"{{demo_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/signup",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "signup"]
+            }
+          }
+        },
+        {
+          "name": "3. Sign In",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "    pm.collectionVariables.set('auth_token', pm.response.json().token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{demo_email}}\",\n  \"password\": \"{{demo_password}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/signin",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "signin"]
+            }
+          }
+        },
+        {
+          "name": "4. Get Current User (Me)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{auth_token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "5. Sign Out",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{auth_token}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/signout",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "signout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Animal Feed",
+      "item": [
+        {
+          "name": "1. List Feed Posts",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{auth_token}}", "type": "string" }]
+            },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/feed/posts",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "feed", "posts"]
+            }
+          }
+        },
+        {
+          "name": "2. Filter Feed Posts (Health & Care)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/feed/posts?category=health_care",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "feed", "posts"],
+              "query": [{ "key": "category", "value": "health_care" }]
+            }
+          }
+        },
+        {
+          "name": "3. Create Animal Post",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201 Created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "if (pm.response.code === 201) {",
+                  "    pm.collectionVariables.set('post_id', pm.response.json().post.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{auth_token}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"health_care\",\n  \"animal_name\": \"Dog\",\n  \"pet_name\": \"Biscuit\",\n  \"title\": \"Treating seasonal paw irritation after park walks\",\n  \"body\": \"Biscuit started licking his paws after running through wet grass. Our vet confirmed mild grass-pollen irritation.\",\n  \"treatment_notes\": \"Vet-recommended lukewarm paw rinses and medicated wipes for 10 days cleared it right up.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/feed/posts",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "feed", "posts"]
+            }
+          }
+        },
+        {
+          "name": "4. Toggle Like on Post",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{auth_token}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/feed/posts/{{post_id}}/like",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "feed", "posts", "{{post_id}}", "like"]
+            }
+          }
+        },
+        {
+          "name": "5. Add Comment",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{auth_token}}", "type": "string" }]
+            },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"body\": \"Warm paw rinses helped our retriever too—thank you for sharing!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/feed/posts/{{post_id}}/comments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "feed", "posts", "{{post_id}}", "comments"]
+            }
+          }
+        },
+        {
+          "name": "6. List Comments",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/feed/posts/{{post_id}}/comments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "feed", "posts", "{{post_id}}", "comments"]
+            }
+          }
+        },
+        {
+          "name": "7. Delete Own Post",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [{ "key": "token", "value": "{{auth_token}}", "type": "string" }]
+            },
+            "method": "DELETE",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/feed/posts/{{post_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "feed", "posts", "{{post_id}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
