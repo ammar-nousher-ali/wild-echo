@@ -5,6 +5,10 @@ import androidx.lifecycle.ViewModelProvider
 import com.origo.wildecho.audio.SoundEngine
 import com.origo.wildecho.audio.StoryAudioController
 import com.origo.wildecho.data.AnimalFamilyPack
+import com.origo.wildecho.data.AuthApiClient
+import com.origo.wildecho.data.AuthMode
+import com.origo.wildecho.data.AuthRepository
+import com.origo.wildecho.data.AuthSessionStore
 import com.origo.wildecho.data.ExplorerProgressStore
 import com.origo.wildecho.data.HabitatSorterMode
 import com.origo.wildecho.data.HideAndSeekScene
@@ -16,6 +20,7 @@ import com.origo.wildecho.data.SpeciesInfoRepository
 import com.origo.wildecho.data.StoryBookmarkStore
 import com.origo.wildecho.data.StoryRepository
 import com.origo.wildecho.data.animals
+import com.origo.wildecho.viewmodel.AuthViewModel
 import com.origo.wildecho.viewmodel.BabyParentMatchViewModel
 import com.origo.wildecho.viewmodel.HabitatSorterViewModel
 import com.origo.wildecho.viewmodel.HideAndSeekViewModel
@@ -60,6 +65,12 @@ private sealed interface GatedAction {
         override val description: String
             get() = "Opening the Privacy Policy leaves the app in your web browser. Solve this quick question to continue."
     }
+
+    data class OpenAuth(val initialMode: AuthMode) : GatedAction {
+        override val gateKey: String get() = "auth_${initialMode.name.lowercase()}"
+        override val description: String
+            get() = "Parent accounts are for grown-ups only. Solve this quick question to continue."
+    }
 }
 
 @Composable
@@ -86,6 +97,24 @@ fun ZooApp() {
         },
     )
     val storyState by storyViewModel.uiState.collectAsState()
+    val authViewModel: AuthViewModel = viewModel(
+        factory = remember(context) {
+            val appContext = context.applicationContext
+            object : ViewModelProvider.Factory {
+                @Suppress("UNCHECKED_CAST")
+                override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                    val authPrefs = appContext.getSharedPreferences("wildecho_auth", Context.MODE_PRIVATE)
+                    return AuthViewModel(
+                        repository = AuthRepository(
+                            apiClient = AuthApiClient(),
+                            sessionStore = AuthSessionStore(authPrefs),
+                        ),
+                    ) as T
+                }
+            }
+        },
+    )
+    val authState by authViewModel.uiState.collectAsState()
     val memoryViewModel: SoundMemoryViewModel = viewModel()
     val memoryState by memoryViewModel.uiState.collectAsState()
     val habitatViewModel: HabitatSorterViewModel = viewModel()
@@ -115,6 +144,7 @@ fun ZooApp() {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var activeMiniGame by rememberSaveable { mutableStateOf<String?>(null) }
+    var showAuthScreen by rememberSaveable { mutableStateOf(false) }
     var pendingGatedAction by remember { mutableStateOf<GatedAction?>(null) }
     var favorites by remember {
         mutableStateOf(
@@ -145,9 +175,10 @@ fun ZooApp() {
         favorites = if (name in favorites) favorites - name else favorites + name; prefs.edit()
             .putStringSet("favorites", favorites).apply()
     }
-    BackHandler(storyState.activeStory != null || selected != null || activeMiniGame != null || tab != 0) {
+    BackHandler(showAuthScreen || storyState.activeStory != null || selected != null || activeMiniGame != null || tab != 0) {
         audio.stop()
         when {
+            showAuthScreen -> showAuthScreen = false
             storyState.activeStory != null -> storyViewModel.closeStoryPlayer()
             selected != null -> selected = null
             activeMiniGame != null -> activeMiniGame = null
@@ -166,6 +197,7 @@ fun ZooApp() {
     fun selectTab(index: Int) {
         audio.stop()
         storyViewModel.closeStoryPlayer()
+        showAuthScreen = false
         selected = null
         activeMiniGame = null
         tab = index
@@ -237,6 +269,21 @@ fun ZooApp() {
                 ) {
             val animal = animals.find { it.name == selected }
             when {
+                showAuthScreen -> AuthScreen(
+                    state = authState,
+                    onSelectMode = { authViewModel.selectMode(it) },
+                    onNameChanged = { authViewModel.onNameChanged(it) },
+                    onEmailChanged = { authViewModel.onEmailChanged(it) },
+                    onPasswordChanged = { authViewModel.onPasswordChanged(it) },
+                    onConfirmPasswordChanged = { authViewModel.onConfirmPasswordChanged(it) },
+                    onTogglePasswordVisibility = { authViewModel.togglePasswordVisibility() },
+                    onFillDebugSample = { authViewModel.fillDebugSampleData() },
+                    onSubmit = {
+                        authViewModel.submit(onSuccess = { showAuthScreen = false })
+                    },
+                    onBack = { showAuthScreen = false },
+                )
+
                 storyState.activeStory != null -> StoryPlayerScreen(
                     state = storyState,
                     onBack = { storyViewModel.closeStoryPlayer() },
@@ -510,6 +557,11 @@ fun ZooApp() {
                 else -> SettingsScreen(
                     audio = audio,
                     favorites = favorites.size,
+                    currentUser = authState.currentUser,
+                    isAuthBusy = authState.isLoading,
+                    onOpenSignIn = { pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_IN) },
+                    onOpenSignUp = { pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_UP) },
+                    onSignOut = { authViewModel.signOut() },
                     onOpenPrivacyPolicy = { pendingGatedAction = GatedAction.OpenPrivacyPolicy },
                 )
             }
@@ -541,6 +593,11 @@ fun ZooApp() {
                         )
                         runCatching { context.startActivity(browserIntent) }
                     }
+                    is GatedAction.OpenAuth -> {
+                        audio.stop()
+                        authViewModel.openFlow(activeGateAction.initialMode)
+                        showAuthScreen = true
+                    }
                 }
             },
         )
@@ -550,6 +607,15 @@ fun ZooApp() {
         StickerBookDialog(
             progress = explorerProgress,
             favorites = favorites,
+            currentUser = authState.currentUser,
+            onOpenAccount = {
+                profile = false
+                if (authState.isSignedIn) {
+                    selectTab(4)
+                } else {
+                    pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_IN)
+                }
+            },
             onViewFavorites = { profile = false; tab = 1 },
             onDismiss = { profile = false },
         )

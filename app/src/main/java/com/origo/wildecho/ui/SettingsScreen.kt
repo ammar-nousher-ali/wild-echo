@@ -1,6 +1,8 @@
 package com.origo.wildecho.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,10 +13,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Login
+import androidx.compose.material.icons.automirrored.rounded.Logout
+import androidx.compose.material.icons.rounded.PersonAdd
 import androidx.compose.material.icons.rounded.Policy
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Slider
@@ -25,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -36,6 +45,7 @@ import androidx.compose.ui.unit.sp
 import com.origo.wildecho.BuildConfig
 import com.origo.wildecho.R
 import com.origo.wildecho.audio.SoundEngine
+import com.origo.wildecho.data.AuthUser
 import com.origo.wildecho.data.animals
 import com.origo.wildecho.data.clipsFor
 
@@ -43,6 +53,11 @@ import com.origo.wildecho.data.clipsFor
 fun SettingsScreen(
     audio: SoundEngine,
     favorites: Int,
+    currentUser: AuthUser? = null,
+    isAuthBusy: Boolean = false,
+    onOpenSignIn: () -> Unit = {},
+    onOpenSignUp: () -> Unit = {},
+    onSignOut: () -> Unit = {},
     onOpenPrivacyPolicy: () -> Unit = {},
 ) {
     val playableAnimalCount = remember { animals.count { clipsFor(it).isNotEmpty() } }
@@ -65,6 +80,98 @@ fun SettingsScreen(
                 .padding(24.dp),
         ) {
         Heading("Settings", "Make this safari your own.", Modifier.padding(top = 22.dp, bottom = 28.dp))
+
+        Surface(color = Color(0xFFE4EFDE), shape = RoundedCornerShape(24.dp)) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(22.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Text("Parent Account", fontWeight = FontWeight.Bold, fontSize = 19.sp, color = Ink)
+                if (currentUser != null) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(46.dp)
+                                .clip(CircleShape)
+                                .background(Forest),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = currentUser.name.firstOrNull()?.uppercase() ?: "W",
+                                color = Color.White,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 19.sp,
+                            )
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = currentUser.name,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 16.sp,
+                                color = Ink,
+                            )
+                            Text(
+                                text = currentUser.email,
+                                fontSize = 13.sp,
+                                color = Muted,
+                            )
+                        }
+                    }
+                    OutlinedButton(
+                        onClick = onSignOut,
+                        enabled = !isAuthBusy,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                    ) {
+                        Icon(Icons.AutoMirrored.Rounded.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(if (isAuthBusy) "Signing out…" else "Sign Out", fontWeight = FontWeight.SemiBold)
+                    }
+                } else {
+                    Text(
+                        text = "Sign in or create a grown-up account for Wild Echo. Core animal sounds and starter stories always work offline.",
+                        fontSize = 13.sp,
+                        color = Ink.copy(alpha = 0.78f),
+                        lineHeight = 19.sp,
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Button(
+                            onClick = onOpenSignIn,
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(16.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = Forest,
+                                contentColor = Color.White,
+                            ),
+                        ) {
+                            Icon(Icons.AutoMirrored.Rounded.Login, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Sign In", fontWeight = FontWeight.Bold)
+                        }
+                        OutlinedButton(
+                            onClick = onOpenSignUp,
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(16.dp),
+                        ) {
+                            Icon(Icons.Rounded.PersonAdd, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Sign Up", fontWeight = FontWeight.Bold)
+                        }
+                    }
+                }
+            }
+        }
+
+        Spacer(Modifier.height(20.dp))
 
         Surface(color = Color(0xFFF0F2E7), shape = RoundedCornerShape(24.dp)) {
             Column(Modifier.padding(22.dp)) {
@@ -129,7 +236,7 @@ fun SettingsScreen(
                 Column {
                     Text("Parents & Privacy", fontWeight = FontWeight.Bold, fontSize = 19.sp, color = Ink)
                     Text(
-                        text = "Wild Echo works offline with no ads and no accounts. View our privacy policy with a grown-up check.",
+                        text = "Wild Echo works offline with no ads. View our privacy policy with a grown-up check.",
                         fontSize = 12.sp,
                         color = Muted,
                         lineHeight = 18.sp,

@@ -11,6 +11,10 @@ val localProps = Properties().apply {
 }
 val releaseStoreFilePath = localProps.getProperty("RELEASE_STORE_FILE", "").trim()
 val hasReleaseSigning = releaseStoreFilePath.isNotEmpty() && file(releaseStoreFilePath).exists()
+val authBaseUrl = localProps.getProperty("AUTH_BASE_URL", "http://127.0.0.1:8080")
+    .trim()
+    .ifEmpty { "http://127.0.0.1:8080" }
+    .replace("\"", "\\\"")
 
 android {
     namespace = "com.origo.wildecho"
@@ -24,6 +28,8 @@ android {
         targetSdk = 37
         versionCode = 3
         versionName = "1.0.2"
+
+        buildConfigField("String", "AUTH_BASE_URL", "\"$authBaseUrl\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

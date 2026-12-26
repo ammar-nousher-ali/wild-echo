@@ -1,5 +1,6 @@
 package com.origo.wildecho.ui
 
+import com.origo.wildecho.data.AuthUser
 import com.origo.wildecho.data.BadgeStatus
 import com.origo.wildecho.data.ExplorerProgress
 import com.origo.wildecho.data.evaluateBadges
@@ -49,6 +50,8 @@ import androidx.compose.ui.window.DialogProperties
 fun StickerBookDialog(
     progress: ExplorerProgress,
     favorites: Set<String>,
+    currentUser: AuthUser? = null,
+    onOpenAccount: () -> Unit = {},
     onViewFavorites: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -94,6 +97,14 @@ fun StickerBookDialog(
                             fontWeight = FontWeight.Bold,
                             color = Ink,
                         )
+                        if (currentUser != null) {
+                            Text(
+                                text = "Signed in as ${currentUser.name}",
+                                fontSize = 12.sp,
+                                color = Muted,
+                                modifier = Modifier.padding(top = 2.dp),
+                            )
+                        }
                     }
                     IconButton(onClick = onDismiss) {
                         Icon(Icons.Rounded.Close, contentDescription = "Close sticker book", tint = Ink)
@@ -153,13 +164,22 @@ fun StickerBookDialog(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    TextButton(onClick = onDismiss) {
-                        Text("Close")
+                    TextButton(onClick = onOpenAccount) {
+                        Text(
+                            text = if (currentUser != null) "Account" else "Parent sign in",
+                            color = Forest,
+                        )
                     }
-                    TextButton(onClick = onViewFavorites) {
-                        Text("View favorites", fontWeight = FontWeight.Bold)
+                    Row {
+                        TextButton(onClick = onDismiss) {
+                            Text("Close")
+                        }
+                        TextButton(onClick = onViewFavorites) {
+                            Text("View favorites", fontWeight = FontWeight.Bold)
+                        }
                     }
                 }
             }
