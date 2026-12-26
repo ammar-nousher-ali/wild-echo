@@ -13,6 +13,7 @@ fun HomeScreen(
     profile: () -> Unit,
     onlyFavorites: Boolean = false,
     onToggleFavorites: (Boolean) -> Unit = {},
+    onOpenDrawer: () -> Unit = {},
 ) {
     AnimalBrowser(
         onlyFavorites = onlyFavorites,
@@ -22,5 +23,6 @@ fun HomeScreen(
         favorite = favorite,
         profile = profile,
         onToggleFavoritesFilter = onToggleFavorites,
+        onOpenDrawer = onOpenDrawer,
     )
 }

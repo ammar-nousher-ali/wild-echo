@@ -34,6 +34,7 @@ import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.MedicalServices
+import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.PersonOutline
 import androidx.compose.material.icons.rounded.Pets
 import androidx.compose.material.icons.rounded.Refresh
@@ -127,6 +128,7 @@ fun FeedScreen(
     onSubmitComment: () -> Unit,
     onRequireAuth: () -> Unit,
     onOpenProfile: () -> Unit,
+    onOpenDrawer: () -> Unit = {},
 ) {
     if (state.isComposerOpen) {
         FeedComposerScreen(
@@ -163,10 +165,14 @@ fun FeedScreen(
                             .padding(bottom = 18.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
+                        IconButton(onClick = onOpenDrawer, modifier = Modifier.size(48.dp)) {
+                            Icon(Icons.Rounded.Menu, contentDescription = "Open settings menu", tint = Ink)
+                        }
+                        Spacer(Modifier.width(4.dp))
                         Surface(
                             shape = RoundedCornerShape(13.dp),
                             color = WildEchoPalette.brandTileBg,
-                            modifier = Modifier.size(42.dp),
+                            modifier = Modifier.size(40.dp),
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(

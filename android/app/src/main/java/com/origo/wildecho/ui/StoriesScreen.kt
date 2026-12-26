@@ -26,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Lock
+import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.PersonOutline
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Schedule
@@ -38,6 +39,7 @@ import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Surface
@@ -69,6 +71,7 @@ fun StoriesScreen(
     isProUnlocked: Boolean,
     onSelectStory: (BedtimeStory) -> Unit,
     onOpenProfile: () -> Unit,
+    onOpenDrawer: () -> Unit = {},
 ) {
     var filterName by rememberSaveable { mutableStateOf(StoryFilter.ALL.name) }
     val filter = StoryFilter.valueOf(filterName)
@@ -91,10 +94,14 @@ fun StoriesScreen(
                         .padding(bottom = 18.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    IconButton(onClick = onOpenDrawer, modifier = Modifier.size(48.dp)) {
+                        Icon(Icons.Rounded.Menu, contentDescription = "Open settings menu", tint = Ink)
+                    }
+                    Spacer(Modifier.width(4.dp))
                     Surface(
                         shape = RoundedCornerShape(13.dp),
                         color = WildEchoPalette.brandTileBg,
-                        modifier = Modifier.size(42.dp),
+                        modifier = Modifier.size(40.dp),
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(Icons.Rounded.Bedtime, contentDescription = null, tint = Color(0xFFF6D05A))

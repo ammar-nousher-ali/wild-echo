@@ -32,6 +32,7 @@ internal fun AnimalBrowser(
     favorite: (String) -> Unit,
     profile: () -> Unit,
     onToggleFavoritesFilter: ((Boolean) -> Unit)? = null,
+    onOpenDrawer: () -> Unit = {},
 ) {
     var search by rememberSaveable { mutableStateOf("") }; var category by rememberSaveable { mutableStateOf("All") }
     val filtered = animals.filter {
@@ -46,8 +47,10 @@ internal fun AnimalBrowser(
         item(span={GridItemSpan(maxLineSpan)}) {
             Column {
                 Row(Modifier.fillMaxWidth().padding(top=14.dp,bottom=22.dp),verticalAlignment=Alignment.CenterVertically) {
-                    Surface(shape=RoundedCornerShape(13.dp),color=WildEchoPalette.brandTileBg,modifier=Modifier.size(42.dp)) { Box(contentAlignment=Alignment.Center) { Icon(Icons.Rounded.GraphicEq,null,tint=Color(0xFFF6D05A)) } }
-                    Text("Wild Echo",Modifier.weight(1f).padding(start=10.dp),fontSize=25.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=(-1).sp)
+                    IconButton(onClick=onOpenDrawer,modifier=Modifier.size(48.dp)) { Icon(Icons.Rounded.Menu,"Open settings menu",tint=Ink) }
+                    Spacer(Modifier.width(4.dp))
+                    Surface(shape=RoundedCornerShape(13.dp),color=WildEchoPalette.brandTileBg,modifier=Modifier.size(40.dp)) { Box(contentAlignment=Alignment.Center) { Icon(Icons.Rounded.GraphicEq,null,tint=Color(0xFFF6D05A)) } }
+                    Text("Wild Echo",Modifier.weight(1f).padding(start=10.dp),fontSize=24.sp,fontWeight=FontWeight.ExtraBold,letterSpacing=(-1).sp)
                     FilledTonalIconButton(onClick=profile,colors=IconButtonDefaults.filledTonalIconButtonColors(containerColor=WildEchoPalette.profileTileBg),modifier=Modifier.size(48.dp)) { Icon(Icons.Rounded.PersonOutline,"Open explorer profile",tint=Ink) }
                 }
                 Heading(if(onlyFavorites) "Your wild favorites" else "A world of wild sounds.",if(onlyFavorites) "Keep your favorite calls close." else "Little sounds. Big discoveries.")

@@ -52,6 +52,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.origo.wildecho.WildEchoApp
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 private sealed interface GatedAction {
     val gateKey: String
@@ -169,8 +170,13 @@ fun ZooApp(
     var homeFavoritesOnly by rememberSaveable { mutableStateOf(false) }
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var activeMiniGame by rememberSaveable { mutableStateOf<String?>(null) }
+    var showSettingsScreen by rememberSaveable { mutableStateOf(false) }
     var showAuthScreen by rememberSaveable { mutableStateOf(false) }
     var pendingGatedAction by remember { mutableStateOf<GatedAction?>(null) }
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
+    val openDrawer: () -> Unit = { scope.launch { drawerState.open() } }
+    val closeDrawer: () -> Unit = { scope.launch { drawerState.close() } }
     LaunchedEffect(tab) {
         if (tab == 1) {
             feedViewModel.ensureLoaded()
@@ -210,10 +216,19 @@ fun ZooApp(
         favorites = if (name in favorites) favorites - name else favorites + name; prefs.edit()
             .putStringSet("favorites", favorites).apply()
     }
-    BackHandler(showAuthScreen || feedState.isComposerOpen || storyState.activeStory != null || selected != null || activeMiniGame != null || tab != 0) {
+    val isTopLevelScreen = !showAuthScreen &&
+        !showSettingsScreen &&
+        !feedState.isComposerOpen &&
+        storyState.activeStory == null &&
+        selected == null &&
+        activeMiniGame == null
+
+    BackHandler(drawerState.isOpen || !isTopLevelScreen || tab != 0) {
         audio.stop()
         when {
+            drawerState.isOpen -> closeDrawer()
             showAuthScreen -> showAuthScreen = false
+            showSettingsScreen -> showSettingsScreen = false
             feedState.isComposerOpen -> feedViewModel.closeComposer()
             storyState.activeStory != null -> storyViewModel.closeStoryPlayer()
             selected != null -> selected = null
@@ -222,13 +237,12 @@ fun ZooApp(
         }
     }
     val isTablet = isTabletLayout()
-    val navLabels = listOf("Home", "Feed", "Stories", "Play", "Settings")
+    val navLabels = listOf("Home", "Feed", "Stories", "Play")
     val navIcons = listOf(
         Icons.Rounded.Home,
         Icons.Rounded.DynamicFeed,
         Icons.Rounded.AutoStories,
         Icons.Rounded.Extension,
-        Icons.Rounded.Settings,
     )
     fun selectTab(index: Int) {
         audio.stop()
@@ -236,11 +250,28 @@ fun ZooApp(
         feedViewModel.closeComposer()
         feedViewModel.closeComments()
         showAuthScreen = false
+        showSettingsScreen = false
         selected = null
         activeMiniGame = null
-        tab = index
+        tab = index.coerceIn(0, navLabels.lastIndex)
     }
 
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        gesturesEnabled = isTopLevelScreen,
+        drawerContent = {
+            AppNavigationDrawerSheet(
+                currentUser = authState.currentUser,
+                isSettingsSelected = showSettingsScreen,
+                onOpenSettings = {
+                    audio.stop()
+                    closeDrawer()
+                    showSettingsScreen = true
+                },
+                onClose = closeDrawer,
+            )
+        },
+    ) {
     Box(Modifier.fillMaxSize()) {
         Scaffold(
             containerColor = Cream,
@@ -277,7 +308,11 @@ fun ZooApp(
                         contentColor = Ink,
                         modifier = Modifier.fillMaxHeight(),
                     ) {
-                        Spacer(Modifier.height(16.dp))
+                        Spacer(Modifier.height(12.dp))
+                        IconButton(onClick = openDrawer) {
+                            Icon(Icons.Rounded.Menu, contentDescription = "Open settings menu", tint = Ink)
+                        }
+                        Spacer(Modifier.height(12.dp))
                         navLabels.forEachIndexed { index, label ->
                             NavigationRailItem(
                                 selected = tab == index,
@@ -322,6 +357,21 @@ fun ZooApp(
                     onBack = { showAuthScreen = false },
                 )
 
+                showSettingsScreen -> SettingsScreen(
+                    audio = audio,
+                    favorites = favorites.size,
+                    themeMode = themeMode,
+                    onSelectThemeMode = onSelectThemeMode,
+                    currentUser = authState.currentUser,
+                    isAuthBusy = authState.isLoading,
+                    onOpenSignIn = { pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_IN) },
+                    onOpenSignUp = { pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_UP) },
+                    onSignOut = { authViewModel.signOut() },
+                    onOpenProfile = { profile = true },
+                    onOpenPrivacyPolicy = { pendingGatedAction = GatedAction.OpenPrivacyPolicy },
+                    onBack = { showSettingsScreen = false },
+                )
+
                 storyState.activeStory != null -> StoryPlayerScreen(
                     state = storyState,
                     onBack = { storyViewModel.closeStoryPlayer() },
@@ -364,6 +414,7 @@ fun ZooApp(
                     profile = { profile = true },
                     onlyFavorites = homeFavoritesOnly,
                     onToggleFavorites = { homeFavoritesOnly = it },
+                    onOpenDrawer = openDrawer,
                 )
 
                 tab == 1 -> FeedScreen(
@@ -407,6 +458,7 @@ fun ZooApp(
                     },
                     onRequireAuth = { pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_IN) },
                     onOpenProfile = { profile = true },
+                    onOpenDrawer = openDrawer,
                 )
 
                 tab == 2 -> StoriesScreen(
@@ -418,6 +470,7 @@ fun ZooApp(
                         storyViewModel.onStoryClicked(story)
                     },
                     onOpenProfile = { profile = true },
+                    onOpenDrawer = openDrawer,
                 )
 
                 tab == 3 && activeMiniGame == "memory" -> AdaptiveCenteredContainer(maxWidth = 740.dp) {
@@ -598,7 +651,7 @@ fun ZooApp(
                     )
                 }
 
-                tab == 3 -> PlayHubScreen(
+                else -> PlayHubScreen(
                     isProUnlocked = true,
                     onOpenSoundMemory = {
                         audio.stop()
@@ -630,18 +683,7 @@ fun ZooApp(
                         activeMiniGame = "quiz"
                     },
                     onOpenProfile = { profile = true },
-                )
-                else -> SettingsScreen(
-                    audio = audio,
-                    favorites = favorites.size,
-                    themeMode = themeMode,
-                    onSelectThemeMode = onSelectThemeMode,
-                    currentUser = authState.currentUser,
-                    isAuthBusy = authState.isLoading,
-                    onOpenSignIn = { pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_IN) },
-                    onOpenSignUp = { pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_UP) },
-                    onSignOut = { authViewModel.signOut() },
-                    onOpenPrivacyPolicy = { pendingGatedAction = GatedAction.OpenPrivacyPolicy },
+                    onOpenDrawer = openDrawer,
                 )
             }
                 }
@@ -682,6 +724,7 @@ fun ZooApp(
         )
     }
     }
+    }
     if (profile) {
         StickerBookDialog(
             progress = explorerProgress,
@@ -690,7 +733,7 @@ fun ZooApp(
             onOpenAccount = {
                 profile = false
                 if (authState.isSignedIn) {
-                    selectTab(4)
+                    showSettingsScreen = true
                 } else {
                     pendingGatedAction = GatedAction.OpenAuth(AuthMode.SIGN_IN)
                 }

@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Forest
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Hearing
+import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.PersonOutline
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.Card
@@ -31,6 +32,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -65,6 +67,7 @@ fun PlayHubScreen(
     onOpenNightFlashlight: () -> Unit,
     onOpenSoundQuiz: () -> Unit,
     onOpenProfile: () -> Unit,
+    onOpenDrawer: () -> Unit = {},
 ) {
     val isTablet = isTabletLayout()
     val columns = if (isTablet) 2 else 1
@@ -137,10 +140,14 @@ fun PlayHubScreen(
                 .padding(bottom = 20.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            IconButton(onClick = onOpenDrawer, modifier = Modifier.size(48.dp)) {
+                Icon(Icons.Rounded.Menu, contentDescription = "Open settings menu", tint = Ink)
+            }
+            Spacer(Modifier.width(4.dp))
             Surface(
                 shape = RoundedCornerShape(13.dp),
                 color = WildEchoPalette.brandTileBg,
-                modifier = Modifier.size(42.dp),
+                modifier = Modifier.size(40.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(Icons.Rounded.Extension, contentDescription = null, tint = Color(0xFFF6D05A))
